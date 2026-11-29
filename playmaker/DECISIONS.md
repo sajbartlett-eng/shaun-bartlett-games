@@ -2050,6 +2050,17 @@ reading and the exact answer too). · Source: Shaun, 28 Nov 2026 (fix 4g; design
   neighbouring readings a worker, and the answers go back in the batch's order (Node and the app).
 - Source: Shaun, 29 Nov 2026 (fix 4i) · **Built.**
 
+**D-321. Each two-step route names its own answers (fix 4j; replaces D-319's kind 3).** A two-step route is a look the
+number turns on whose worth reads its fake's follow-up: the closer closes out to a square, then the shooter drives, or
+passes. It names, as a race does:
+- the closeout square;
+- the squares in front of the drive after the fake (to where he drives, or in front of him when the fake's own race is
+  the drive) and their neighbours nearer the rim;
+- the helpers who reach those in time (by the race kit's rules, within the phases before its shot);
+- a step into its passing lane.
+A Move there faces the shooter. Those movements are read in full with the rest. Fix 4h's test of every movement against
+every route is gone. · Source: Shaun, 29 Nov 2026 (fix 4j) · **Built.**
+
 ## 2. Engine defaults awaiting sign-off
 
 **D-70.** The computer's setup and placement: the offence takes the placement worth most against the defence's best

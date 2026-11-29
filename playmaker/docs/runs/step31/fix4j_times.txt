@@ -1,0 +1,8 @@
+Step 31 fix 4j: kind 3 rebuilt (each two-step route names its own answers). Four cores (the Node pool), the engine and
+each worker held to 256 MB of heap. decision: a hash of the decision (the turn's results and line; the setup's answer).
+
+A turn on E13            29.1 s, 23.9 s second run   decision 404a0cf7f4 (fix 4h's and 4i's: the same)
+The defence setup (E1)  171.7 s                       decision d6a1e1d070 (fix 4h's and 4i's: the same)
+The offence setup (E15b) 1732.0 s (28.9 minutes)      decision 4a40752c6c (fix 4h and 4i never finished it inside 30 minutes)
+
+Fix 4i, for comparison: a turn 62.7 s; E1 404.8 s; E15b over 20 minutes (cut off).

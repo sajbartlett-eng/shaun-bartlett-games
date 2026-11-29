@@ -7147,6 +7147,7 @@ const PMEngine = (() => {
     // answer's first k movements. A look whose shot or fake goes up before the answer's movement k + 1 (its limit k)
     // reads its follow-up on H[k], as its contests already stand at that moment.
     const ZL = { SV0, mv: movedAt, Fm: new Map(), Gm: new Map(), UB0, ORD0, par: null };
+    let WR = null;                                       // (fix 4j: the last two-step route worth read)
     const RJ = [...raceAt.values()];                    // (the race looks)
     const zSnap = () => ({ SV0: SV0.map(r => r.slice()), mv: movedAt.slice(), Fm: new Map(), Gm: new Map(), UB0: [null, null, null, null, null], ORD0: [null, null, null, null, null], rv: null });
     // fix 4g: H[k] also keeps the races as they read on that board (rv), set once its movements are the answer's; the
@@ -7292,8 +7293,9 @@ const PMEngine = (() => {
       let ts = tmpS[0]; for (let t = 1; t < T; t++) if (tmpS[t] > ts) ts = tmpS[t];
       const ws = ts + adjv[i];
       if (!(ws > wc + 1e-9)) return wc;
-      const F = follow(i, e0, zOf(i, tk)).F;          // (fix 4f: on the board as it stood when its shot or fake went up)
+      const fo = follow(i, e0, zOf(i, tk)), F = fo.F;   // (fix 4f: on the board as it stood when its shot or fake went up)
       if (!(F > wc + 1e-9)) return wc;
+      WR = { e0, fo };                                  // (fix 4j: the route its mix reads: who closes out, to where, and what follows)
       const da = ws - wc, df = F - wc;
       return wc + da * df / (da + df);
     };
@@ -7772,15 +7774,30 @@ const PMEngine = (() => {
     };
     const raceNamed = (mapBest, bm0, before) => {
       const { rj, sq, why } = nameSquares();
-      // fix 4h, kind 3: the two-step routes the number turns on (a look whose fake's follow-up it reads), whose shot is
-      // not yet up
-      const two = [];
+      // fix 4j, kind 3: each two-step route names its own answers, as a race does. A route is a look the number turns on
+      // whose worth reads its fake's follow-up, its shot not yet up: who closes out (the closer) to which square, then
+      // what follows the fake (the shooter's drive, or a pass). It names the closeout square; the squares in front of
+      // the drive after the fake (to where he drives, or in front of him when the fake's own race is the drive) and
+      // their neighbours nearer the rim; the helpers who reach those in time (below); a step into its passing lane
+      const routes = [];
       if (NAME_KINDS >= 3) for (let x = 0; x < act.length; x += 2) {
         const j = act[x], i = act[x + 1];
         if (gone[j] || L[j].race || !mixOk[j] || !(i === K ? fkK : fkL) || (i === K ? lim : limL)[j] <= nm) continue;
-        two.push(j, i);
+        WR = null; worth(j, i >= 3 ? hist[i - 2] : 0, -1, null, i === K ? SVK[j] : SVL[j], i === K ? 0 : 1);
+        if (!WR || WR.fo.from < 0) continue;
+        const c = L[j].c, th = WR.fo.then, drive = [], lane = [];
+        const nearer = z => { for (let dd = 0; dd < 8; dd++) { const f = z + DSTEP[dd]; if (ONB[f] && DR[f] < DR[z]) drive.push(f); } };
+        if (th === -2) { const fr0 = []; for (let dd = 0; dd < 8; dd++) { const f = c + DSTEP[dd]; if (ONB[f] && DR[f] < DR[c]) fr0.push(f); } for (const z of fr0) { drive.push(z); nearer(z); } }
+        else if (th >= 0 && L[th].a === L[j].a) { const c2 = L[th].c, way = [...laneSquares(c, c2)].sort((u, v) => u - v); way.push(c2); for (const z of way) { drive.push(z); nearer(z); } }
+        else if (th >= 0) for (const z of [...laneSquares(c, L[th].c)].sort((u, v) => u - v)) lane.push(z);
+        routes.push({ j, i, c, from: WR.fo.from, drive, lane });
       }
-      if (!rj.length && !two.length) return mapBest;
+      for (const R of routes) {                         // (each square faces the shooter: a Move there turns to him)
+        if (ONB[R.from] && !sq.has(R.from)) sq.set(R.from, R.c);
+        for (const z of R.drive) if (ONB[z] && !sq.has(z)) sq.set(z, R.c);
+        for (const z of R.lane) if (ONB[z] && !sq.has(z)) sq.set(z, R.c);
+      }
+      if (!rj.length && !routes.length) return mapBest;
       const NBn = new Map();                            // (fix 4h: each defender and square, whether his body there touches what the races read)
       const qs0 = [...sq.keys()].sort((u, v) => u - v), seen = new Set(), list = [];
       // fix 4h, kind 1: a helper arriving in time, by the race's own rule: in front of the ball (a square next to its
@@ -7796,6 +7813,9 @@ const PMEngine = (() => {
           tgt.push([ph.t - t0, c, P]);
         }
       }
+      // (kind 3: the helpers who reach a route's drive squares in time, by the same rule: within the phases before its shot)
+      for (const R of routes) if (K - R.i >= 1 && R.drive.length) tgt.push([K - R.i, R.c, R.drive]);
+      const KH = KC || (routes.length ? (RK || (RK = raceKit(m, mapL, srR, Math.min(3, k + 1)))) : null);
       const hb = s.o[b], man0 = pairOf(s.x, s.o), had = man0.indexOf(b);   // (kind 1: who guards the ball now)
       for (let d = 0; d < 5; d++) {
         if (moved[d] || !ONB[s.x[d]]) continue;
@@ -7812,16 +7832,16 @@ const PMEngine = (() => {
         // (kind 1: a square he reaches now from which, by the race's own movement rules, he gets in front in time; or a
         // switch: from there the pairing of who guards whom gives the ball handler to another defender, him or the help
         // left nearest. A Move there faces that phase's ball square, or the ball handler)
-        if (NAME_KINDS >= 1 && rj.length && KC) {
+        if (NAME_KINDS >= 1 && KH && (rj.length || tgt.length)) {
           const dests = new Set();
           for (const [q, na] of fr[0]) if (na === 1) dests.add(q);
           for (const [q, arrs] of fr[1]) for (const [, na] of arrs) if (na === 1) { dests.add(q); break; }
           for (const f of [...dests].sort((u, v) => u - v)) {
             if (sq.has(f) || f === s.x[d] || taken.has(f)) continue;
             let hit = -1;
-            if (ONB[hb] && pairOf(setAt(s.x, d, f), s.o).indexOf(b) !== had) hit = hb;   // (a switch: someone else now guards the ball)
+            if (rj.length && ONB[hb] && pairOf(setAt(s.x, d, f), s.o).indexOf(b) !== had) hit = hb;   // (a switch: someone else now guards the ball)
             if (hit < 0 && tgt.length) {
-              const dist = KC.bfs(f, qs, s.x[d], false, KC.qd0 > 0, true);
+              const dist = KH.bfs(f, qs, s.x[d], false, KH.qd0 > 0, true);
               for (const [tl, c, P] of tgt) { for (const p0 of P) { const z = dist.get(p0); if (z !== undefined && z <= tl) { hit = c; break; } } if (hit >= 0) break; }
             }
             if (hit < 0) continue;
@@ -7830,46 +7850,6 @@ const PMEngine = (() => {
             const arrs = fr[1].get(f);
             if (arrs) for (const [a, na2] of arrs) if (na2 === 1) { const k = d * 100000 + f * 8 + a; if (!seen.has(k)) { seen.add(k); list.push({ d, q: f, a, cm: cmAfter(f, a, qs, mode, fixedKind(s, d, f, a), cp[1]) }); } }
           }
-        }
-      }
-      // (kind 3: every defender's movements put to each two-step route, read as the exact answer reads a look: his contests
-      // from where it leaves him, the fake's follow-up with him there and his Move spent. One that lowers a route is named:
-      // its closeout, or where the drive after the fake goes, is where he stands)
-      if (two.length) {
-        let sv = null;
-        const on = c => {
-          const d = c.d, col = new Array(n);
-          for (let i = 0; i < n; i++) { col[i] = SV0[i][d]; SV0[i][d] = sval(i, d, c.cm[lc[i]]); }
-          const qsd = s.ctx.dfn[d].qs, cp = caps(s, 'X', d);
-          sv = { d, col, mv: movedAt[d] };
-          movedAt[d] = { q: c.q, a: c.a, kind: c.cm === cmAfter(c.q, c.a, qsd, stanceMode(m.sN, d), 'move', cp[1]) ? 'move' : fixedKind(s, d, c.q, c.a) };
-          if (NAMED_DIFF) zDiff(d, col); else { sv.Fm = ZL.Fm; sv.Gm = ZL.Gm; sv.UB0 = UB0.slice(); sv.ORD0 = ORD0.slice(); sv.par = ZL.par; ZL.par = null; ZL.Fm = new Map(); ZL.Gm = new Map(); UB0.fill(null); ORD0.fill(null); }   // (fix 4i: by difference)
-        };
-        const off = () => {
-          const z = sv, d = z.d;
-          for (let i = 0; i < n; i++) SV0[i][d] = z.col[i];
-          movedAt[d] = z.mv;
-          if (NAMED_DIFF) zBack(); else { ZL.Fm = z.Fm; ZL.Gm = z.Gm; for (let e = 0; e < 5; e++) { UB0[e] = z.UB0[e]; ORD0[e] = z.ORD0[e]; } ZL.par = z.par; }
-          sv = null;
-        };
-        const lowers = c => {
-          on(c); let low = false;
-          for (let x = 0; x < two.length && !low; x += 2) {
-            const j = two[x], i = two[x + 1];
-            if (L[j].c === c.q) low = true;
-            else if (worth(j, i >= 3 ? hist[i - 2] : 0, c.d, sval(j, c.d, c.cm[lc[j]]), undefined, i === K ? 0 : 1) < rows[i][j] - 1e-9) low = true;
-          }
-          off(); return low;
-        };
-        const put = (d, q, a, cm) => { const k = d * 100000 + q * 8 + a; if (seen.has(k)) return; const c = { d, q, a, cm }; if (lowers(c)) { seen.add(k); list.push(c); PVS.twoStep = (PVS.twoStep || 0) + 1; } };
-        for (let d = 0; d < 5; d++) {
-          if (moved[d] || !ONB[s.x[d]]) continue;
-          const cp = caps(s, 'X', d);
-          if (!cp[0] && cp[1] <= 0) continue;
-          const qs = s.ctx.dfn[d].qs, mode = stanceMode(m.sN, d), fr = defenderReachExact(s, d);
-          if (cp[0]) for (let a = 0; a < 8; a++) if (a !== s.arrows[d]) put(d, s.x[d], a, cmAfter(s.x[d], a, qs, mode, 'move', cp[1]));   // (a Move on the spot: a new pair of arrows)
-          for (const [q, na] of fr[0]) if (na === 1 && !taken.has(q)) for (let a = 0; a < 8; a++) put(d, q, a, cmAfter(q, a, qs, mode, 'move', cp[1]));
-          for (const [q, arrs] of fr[1]) if (!taken.has(q)) for (const [a, na] of arrs) if (na === 1) put(d, q, a, cmAfter(q, a, qs, mode, fixedKind(s, d, q, a), cp[1]));
         }
       }
       named.push({ step: nm, squares: qs0, movements: list.length });

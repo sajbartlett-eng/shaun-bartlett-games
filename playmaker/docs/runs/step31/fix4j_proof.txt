@@ -1,0 +1,24 @@
+R1        exact  29.4224 | routes (kind 3)  29.4224 (+0.0) [[2, 'J8', 6]] | without kind 3  29.4224 (+0.0) | Python same
+R2        exact       29 | routes (kind 3)       29 (+0) [] | without kind 3       29 (+0)
+R3        exact       36 | routes (kind 3)       36 (+0) [] | without kind 3       36 (+0)
+R4        exact       29 | routes (kind 3)       29 (+0) [[3, 'F4', 2], [1, 'C7', 7]] | without kind 3       29 (+0)
+R4c       exact  29.6667 | routes (kind 3)  29.6667 (+0.0) [[3, 'F4', 2], [1, 'C7', 7]] | without kind 3  29.6667 (+0.0)
+R5a       exact       36 | routes (kind 3)       36 (+0) [] | without kind 3       36 (+0)
+R5b       exact       29 | routes (kind 3)       29 (+0) [[2, 'J8', 6]] | without kind 3       29 (+0)
+R5c       exact       29 | routes (kind 3)       29 (+0) [] | without kind 3       29 (+0)
+R5ctl     exact       29 | routes (kind 3)       29 (+0) [] | without kind 3       29 (+0) | Python same
+P1        exact       30 | routes (kind 3)       30 (+0) [] | without kind 3       30 (+0)
+P1off     exact     28.5 | routes (kind 3)     28.5 (+0.0) [[2, 'J6', 2]] | without kind 3     28.5 (+0.0)
+P2        exact     31.5 | routes (kind 3)     31.5 (+0.0) [[0, 'I2', 4]] | without kind 3     31.5 (+0.0)
+P2off     exact       30 | routes (kind 3)       30 (+0) [[0, 'K2', 3], [1, 'D9', 7]] | without kind 3     31.5 (+1.5) | Python same
+P3        exact       27 | routes (kind 3)       27 (+0) [[1, 'E8', 7]] | without kind 3       27 (+0) | Python same
+P3off     exact       27 | routes (kind 3)       27 (+0) [[1, 'E8', 7]] | without kind 3       27 (+0)
+P4        exact       30 | routes (kind 3)       30 (+0) [[1, 'D6', 7]] | without kind 3     31.5 (+1.5) | Python same
+P4off     exact   29.625 | routes (kind 3)   29.625 (+0.0) [[1, 'D7', 7]] | without kind 3     31.5 (+1.875) | Python same
+P5        exact       38 | routes (kind 3)       38 (+0) [] | without kind 3       38 (+0) | Python same
+P5off     exact       38 | routes (kind 3)       38 (+0) [] | without kind 3       38 (+0) | Python same
+P5ctl     exact       36 | routes (kind 3)       36 (+0) [] | without kind 3       36 (+0)
+P5ctloff  exact       36 | routes (kind 3)       36 (+0) [] | without kind 3       36 (+0)
+with the routes: boards with a gap 0, total gap 0.0
+without kind 3: boards with a gap 3, total gap 4.875
+JavaScript 34025 ms with the routes, 15573 ms without; Python on 8 boards (R1, R5ctl, P3, P4off, P5, P5off, P2off, P4), the same as JavaScript on all, skipped 13; 218 s

@@ -941,6 +941,7 @@ def poss_read(r, opts, s0=None, last_phase=False):
     # fix 4f (engine.js): the board the follow-up reads: ZL as it stands; H[k] as it stood after the answer's first k
     # movements. A look whose shot or fake goes up before movement k + 1 reads its follow-up on H[k].
     ZL = dict(SV0=SV0, mv=moved_at, Fm=Fm, Gm=Gm, UB0=UB0, rv=None)
+    last_route = [None]                             # (fix 4j: the last two-step route worth read)
 
     def zsnap():
         return dict(SV0=[list(x) for x in SV0], mv=list(moved_at), Fm={}, Gm={}, UB0={}, rv=None)
@@ -1116,9 +1117,11 @@ def poss_read(r, opts, s0=None, last_phase=False):
         ws = max(tmp) + o['adj']
         if not (ws > wc + 1e-9):
             return wc
-        F = follow(i, e0, zof(i, tk))[0]          # (fix 4f: on the board as it stood when its shot or fake went up)
+        fo = follow(i, e0, zof(i, tk))            # (fix 4f: on the board as it stood when its shot or fake went up)
+        F = fo[0]
         if not (F > wc + 1e-9):
             return wc
+        last_route[0] = (e0, fo)                  # (fix 4j, engine.js: the route its mix reads)
         da, df = ws - wc, F - wc
         return wc + da * df / (da + df)
     hist, vec = [0.0] * (K + 1), [NEG] * 6
@@ -1428,10 +1431,33 @@ def poss_read(r, opts, s0=None, last_phase=False):
     def race_named(map_best, bm0, before):
         from .decide import lane_squares
         rj = sorted({j for j, _i in state['act'] if L[j].get('race') and not gone[j]})
-        # fix 4h, kind 3 (engine.js raceNamed): the two-step routes the number turns on, whose shot is not yet up
-        two = [(j, i) for j, i in state['act'] if not gone[j] and not L[j].get('race') and mix_ok[j] and (fk_k if i == K else fk_l)
-               and trk(i)[0][j] > nm[0]]
-        if not rj and not two:
+        # fix 4j, kind 3 (engine.js raceNamed): each two-step route names its own answers: the closeout square, the squares
+        # in front of the drive after the fake and their neighbours nearer the rim, the helpers who reach those in time, a
+        # step into its passing lane
+        def nearer(z):
+            return [f for f in (B.add(z, B.DIRS[dd]) for dd in range(8)) if B.on_board(f) and B.dist_rim(f) < B.dist_rim(z)]
+        routes = []
+        for j, i in state['act']:
+            if gone[j] or L[j].get('race') or not mix_ok[j] or not (fk_k if i == K else fk_l) or trk(i)[0][j] <= nm[0]:
+                continue
+            last_route[0] = None
+            worth(j, hist[i - 2] if i >= 3 else 0.0, -1, None, trk(i)[1][j], 0 if i == K else 1)
+            if last_route[0] is None or last_route[0][1][1] is None:
+                continue
+            fo = last_route[0][1]
+            c, th, drive, lane = L[j]['c'], fo[2], [], []
+            if th == -2:
+                for z in nearer(c):
+                    drive.append(z)
+                    drive.extend(nearer(z))
+            elif th >= 0 and L[th]['a'] == L[j]['a']:
+                for z in sorted(lane_squares(c, L[th]['c'], 0.5)) + [L[th]['c']]:
+                    drive.append(z)
+                    drive.extend(nearer(z))
+            elif th >= 0:
+                lane = sorted(lane_squares(c, L[th]['c'], 0.5))
+            routes.append(dict(j=j, i=i, c=c, frm=fo[1], drive=drive, lane=lane))
+        if not rj and not routes:
             return map_best
         sq = {}
 
@@ -1460,6 +1486,10 @@ def poss_read(r, opts, s0=None, last_phase=False):
                 add(B.RIM, c_last)
                 for dd in range(8):
                     add(B.add(B.RIM, B.DIRS[dd]), c_last)
+        for R_ in routes:                          # (each square faces the shooter)
+            for z in [R_['frm']] + R_['drive'] + R_['lane']:
+                if B.on_board(z) and z not in sq:
+                    sq[z] = R_['c']
         qs0 = sorted(sq)
         # fix 4h, kind 1 (engine.js raceNamed): a helper arriving in time, by the race's own rule: in front of the ball
         # (a square next to its square, nearer the rim) within the phases since the race began
@@ -1476,6 +1506,14 @@ def poss_read(r, opts, s0=None, last_phase=False):
                         continue
                     P = [f for f in (B.add(c, B.DIRS[dd]) for dd in range(8)) if B.on_board(f) and B.dist_rim(f) < B.dist_rim(c)]
                     tgt.append((tt - t0, c, P))
+        for R_ in routes:                          # (kind 3: the helpers who reach a route's drive squares in time)
+            if K - R_['i'] >= 1 and R_['drive']:
+                tgt.append((K - R_['i'], R_['c'], R_['drive']))
+        kit_h = kit
+        if kit_h is None and routes:
+            if not RK:
+                RK.append(race_kit(r, mapL, srR, min(3, k + 1)))
+            kit_h = RK[0]
         hb, man0 = s.o[s.ball], _pair_of(s.x, s.o)
         had = man0.index(s.ball) if s.ball in man0 else -1
         seen, lst = set(), []
@@ -1501,17 +1539,17 @@ def poss_read(r, opts, s0=None, last_phase=False):
                         lst.append(dict(d=d, q=q, a=a, cm=_cmap2_after(rules, q, a, qs, mode, fixed_kind(s, d, q, a), qs_left)))
             # (kind 1: a square he reaches now from which, by the race's own movement rules, he reaches one of those by
             # the phase the ball gets there; a Move there faces that phase's ball square)
-            if rj and kit is not None:
+            if kit_h is not None and (rj or tgt):
                 dests = set(q for q, na in free.items() if na == 1) | set(q for q, arrs in fixed.items() if any(na == 1 for na in arrs.values()))
                 for f in sorted(dests):
                     if f in sq or f == s.x[d] or f in taken:
                         continue
                     hit = None
                     m2 = _pair_of(tuple(f if e == d else s.x[e] for e in range(5)), s.o)
-                    if B.on_board(hb) and (m2.index(s.ball) if s.ball in m2 else -1) != had:
+                    if rj and B.on_board(hb) and (m2.index(s.ball) if s.ball in m2 else -1) != had:
                         hit = hb                       # (a switch: someone else now guards the ball)
                     if hit is None and tgt:
-                        dist = kit['bfs'](f, qs, s.x[d], False, kit['qd0'] > 0, True)
+                        dist = kit_h['bfs'](f, qs, s.x[d], False, kit_h['qd0'] > 0, True)
                         for (tl, c, P) in tgt:
                             if any(dist.get(p0, 99) <= tl for p0 in P):
                                 hit = c
@@ -1527,57 +1565,6 @@ def poss_read(r, opts, s0=None, last_phase=False):
                         if na == 1 and (d, f, a) not in seen:
                             seen.add((d, f, a))
                             lst.append(dict(d=d, q=f, a=a, cm=_cmap2_after(rules, f, a, qs, mode, fixed_kind(s, d, f, a), qs_left)))
-        # (kind 3: every defender's movements put to each two-step route, read as the exact answer reads a look: his
-        # contests from where it leaves him, the fake's follow-up with him there and his Move spent)
-        if two:
-            def lowers(d, q, a, cm):
-                col = [SV0[i][d] for i in range(n)]
-                for i in range(n):
-                    SV0[i][d] = sval(i, d, cm.get(L[i]['c']))
-                kind = 'move' if cm is _cmap2_after(rules, q, a, s.ctx.dfn[d].qs, mode, 'move', _caps(s, 'X', d)[1]) else fixed_kind(s, d, q, a)
-                keep = (moved_at[d], dict(Fm), dict(Gm), dict(UB0))
-                moved_at[d] = (q, a, kind)
-                Fm.clear()
-                Gm.clear()
-                UB0.clear()
-                low = False
-                for j, i in two:
-                    if L[j]['c'] == q or worth(j, hist[i - 2] if i >= 3 else 0.0, d, sval(j, d, cm.get(L[j]['c'])), None, 0 if i == K else 1) < rows[i][j] - 1e-9:
-                        low = True
-                        break
-                for i in range(n):
-                    SV0[i][d] = col[i]
-                moved_at[d] = keep[0]
-                for z, k0 in ((Fm, keep[1]), (Gm, keep[2]), (UB0, keep[3])):
-                    z.clear()
-                    z.update(k0)
-                return low
-
-            def put(d, q, a, cm):
-                if (d, q, a) not in seen and lowers(d, q, a, cm):
-                    seen.add((d, q, a))
-                    lst.append(dict(d=d, q=q, a=a, cm=cm))
-            for d in range(5):
-                if moved[d] or not B.on_board(s.x[d]):
-                    continue
-                can_move, qs_left = _caps(s, 'X', d)
-                if not can_move and qs_left <= 0:
-                    continue
-                qs = s.ctx.dfn[d].qs
-                free, fixed = defender_map(s, d, exact=True)
-                if can_move:                       # (a Move on the spot: a new pair of arrows)
-                    for a in range(8):
-                        if a != s.arrows[d]:
-                            put(d, s.x[d], a, _cmap2_after(rules, s.x[d], a, qs, mode, 'move', qs_left))
-                for q, na in sorted(free.items()):
-                    if na == 1 and q not in taken:
-                        for a in range(8):
-                            put(d, q, a, _cmap2_after(rules, q, a, qs, mode, 'move', qs_left))
-                for q, arrs in sorted(fixed.items()):
-                    if q not in taken:
-                        for a, na in sorted(arrs.items()):
-                            if na == 1:
-                                put(d, q, a, _cmap2_after(rules, q, a, qs, mode, fixed_kind(s, d, q, a), qs_left))
         named.append(dict(step=nm[0], squares=qs0, movements=len(lst)))
         best = None
         if map_best is not None:
