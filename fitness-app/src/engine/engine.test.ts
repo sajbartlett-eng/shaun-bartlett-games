@@ -565,7 +565,7 @@ describe('plain words', () => {
       expect(p, id).toBeTruthy();
       expect(p!.what.length, id).toBeGreaterThan(15);
       expect(p!.how.length, id).toBeGreaterThan(0);
-      expect(JSON.stringify(p), id).not.toMatch(/—/);
+      expect(JSON.stringify(p), id).not.toMatch(new RegExp(String.fromCharCode(0x2014)));
     }
   });
   it('dose reads as a sentence: sets, the thing counted, and each side', () => {
