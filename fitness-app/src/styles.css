@@ -37,3 +37,20 @@ input[type=text], input[type=url], input[type=number] { font:inherit; min-height
 .demo { background:#fff; border-radius:12px; overflow:hidden; } .demo img { width:100%; display:block; }
 .clipform { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
 .tag { background:var(--accent); color:#04121c; border-radius:8px; padding:2px 8px; font-size:.8rem; }
+.wide { width:100%; margin-top:8px; }
+button.link { background:none; border:none; color:var(--dim); text-decoration:underline; min-height:44px; }
+.setrow { display:flex; align-items:flex-end; gap:8px; flex-wrap:wrap; padding:8px 0; border-top:1px solid #1e293b; }
+.setrow.done { opacity:.75; } .sn { width:22px; color:var(--dim); align-self:center; }
+.f { display:flex; flex-direction:column; font-size:.75rem; color:var(--dim); gap:2px; }
+.f input, .f select { font:inherit; min-height:48px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:var(--text); padding:6px 8px; }
+.tick { min-width:76px; margin-left:auto; } .tick.on { background:#22c55e; border-color:#22c55e; color:#04120a; font-weight:700; }
+.logitem { background:#0b1220; border-radius:12px; padding:10px 12px; margin:10px 0; } .logitem.done { outline:1px solid #22c55e55; }
+.verdict { border-left:6px solid var(--dim); } .vword { font-size:1.6rem; font-weight:700; }
+.v-declining { border-left-color:#ef4444; } .v-declining .vword { color:#f87171; }
+.v-holding { border-left-color:#f59e0b; } .v-holding .vword { color:#fbbf24; }
+.v-improving { border-left-color:#22c55e; } .v-improving .vword { color:#4ade80; }
+.fix { margin:6px 0; } .arow { padding:12px 0; border-top:1px solid #334155; } .arow:first-of-type { border-top:none; }
+.ah, .reg { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:36px; }
+.pill { border-radius:999px; padding:2px 12px; font-size:.82rem; font-weight:600; background:#334155; }
+.p-on_track { background:#14532d; color:#bbf7d0; } .p-behind { background:#78350f; color:#fde68a; } .p-failing { background:#7f1d1d; color:#fecaca; }
+.p-building { background:#334155; } .p-locked { background:#1e293b; color:var(--dim); }

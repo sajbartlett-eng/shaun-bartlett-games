@@ -291,6 +291,7 @@ Rules:
 - Overall "athletic profile" is a balance view across strength, power, speed and agility, aerobic, balance, mobility. The aim is evenness, not one big number. No aesthetic targets. Weight and waist are optional and never the headline.
 - Skip any test his ankle stage does not allow and show it as "unlocks at stage X".
 - Learning: if a test result looks off against recent session logs (large unexplained drop), ask about readiness and heat before calling it Declining.
+- CHANGED at the user's request (milestone 4): feedback is not only every 6 weeks. (1) A live scorecard recomputes every time the app opens and grades each area against his weekly targets, in plain and blunt words. Two weeks in a row under target means "failing". (2) A 2 minute quick check every 2 weeks (balance, calf raises, knee-to-wall, push-ups, talk-test pace, broad jump once allowed). (3) The full check stays every 6 weeks. A baseline of any kind starts the 6 week clock. Trends use any result of the same test, so they appear within about 4 weeks.
 
 ---
 

@@ -1,5 +1,5 @@
 import { CONFIG } from '../config';
-import type { Exercise, ExerciseLibrary, HeatRisk, Muscle, PlanContext } from '../types';
+import type { BenchmarkArea, Exercise, ExerciseLibrary, HeatRisk, Muscle, PlanContext } from '../types';
 import { effectiveStage, isRehab } from './ankle';
 import { basketballConstraints, type BasketballConstraints } from './basketball';
 import type { DeloadDecision } from './deload';
@@ -53,6 +53,7 @@ export interface PlanInput {
   spreadStillWorks: boolean;
   gamesPlayedThisWeek?: number;
   lastGameAt?: Date | null;
+  areaPriority?: Partial<Record<BenchmarkArea, number>>; // from benchmark trends (rules K nudge)
 }
 
 const ANKLE_LADDERS = ['ankle_mob', 'eversion', 'calf', 'balance', 'hop'];
@@ -389,7 +390,7 @@ function buildBlock(
   let cardioMin = 0;
   if (left > P.shortSessionMax) {
     const s = needs.strengthNeed + (needs.strengthPriority ? 0.5 : 0);
-    const a = needs.aerobicNeed;
+    const a = needs.aerobicNeed + (inp.areaPriority?.aerobic ?? 0) * 0.5;
     const share = s + a === 0 ? 0.4 : a / (s + a);
     cardioMin = Math.round((left * clamp(share, CONFIG.planner.mixedMinCardioShare, CONFIG.planner.mixedMaxCardioShare)) / 5) * 5;
     if (needs.shortfall30) cardioMin = Math.min(cardioMin, 15);
@@ -397,12 +398,15 @@ function buildBlock(
   } else if (needs.aerobicNeed > needs.strengthNeed && !needs.strengthPriority) {
     cardioMin = Math.floor(left);
   }
-  const strengthMin = left - cardioMin;
+  const mobilityWanted = mode !== 'deload' && inp.minutes >= 40
+    && (inp.state.mobilityThisWeek < CONFIG.scorecard.mobilityPerWeekMin || (inp.areaPriority?.mobility ?? 0) > 0);
+  const mobMin = mobilityWanted ? 4 : 0;
+  const strengthMin = left - cardioMin - mobMin;
 
   // 4. Power first (fresh), then strength
   const strengthItems: PlanItem[] = [];
   const includePower = stage >= CONFIG.ankle.sprintCutPlyoMinStage && bb.plyoAllowed && !bbNoLegs && mode === 'normal'
-    && inp.minutes >= 30 && !office && inp.state.jumpContacts7d < P.powerContactTarget7d;
+    && inp.minutes >= 30 && !office && inp.state.jumpContacts7d < P.powerContactTarget7d * ((inp.areaPriority?.power ?? 0) > 0 ? 2 : 1);
   let strengthBudget = strengthMin;
   if (includePower) {
     const cands = pool.filter((e) => e.type === 'power' && e.ankle_stage_min <= stage && !e.patterns.includes('cod'));
@@ -418,7 +422,19 @@ function buildBlock(
   addPending(sel.pending);
   if (strengthItems.length) blocks.push({ title: office ? 'Office strength' : 'Strength', items: strengthItems, est_min: Math.round(sumMin(strengthItems)), vigorous: false });
 
-  // 5. Cardio
+  // 5. Mobility: the least recently done stretch, a few minutes
+  if (mobilityWanted) {
+    const last = (e: Exercise) => inp.history[e.id]?.[0]?.at.getTime() ?? 0;
+    const mob = pool.filter((e) => e.type === 'mobility').sort((a, b) => last(a) - last(b))[0];
+    if (mob) {
+      const m = baseItem(mob, 'mobility');
+      m.sets = 2; m.rir = null; m.effort = 3; m.effort_cue = 'Gentle. Stretch, do not strain.'; m.rest_s = 0;
+      m.est_min = mobMin; m.counts_toward_sets = false;
+      blocks.push({ title: 'Mobility', items: [m], est_min: mobMin, vigorous: false });
+    }
+  }
+
+  // 6. Cardio
   if (cardioMin > 0) {
     const c = chooseCardio(inp, pool, cardioMin, mode, heat, stage, office);
     if (c) blocks.push({ title: c.effort >= CONFIG.weekly.vigorousEffortMin ? 'Hard cardio' : 'Easy cardio', items: [c], est_min: c.est_min, vigorous: c.effort >= CONFIG.weekly.vigorousEffortMin });

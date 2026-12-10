@@ -60,6 +60,7 @@ export interface TrainingState {
   lastSessionAt: Date | null;
   gamesThisWeek: number;
   lastDeloadAt: Date | null;
+  mobilityThisWeek: number; // sessions this calendar week with a mobility exercise done
 }
 
 const LOWER_BODY: Muscle[] = ['quads', 'glutes', 'hamstrings', 'calves', 'adductors'];
@@ -72,7 +73,7 @@ export function computeTrainingState(
   const state: TrainingState = {
     now, setsDone7d: {}, patternSets7d: {}, hoursSinceHard: {}, modEquivThisWeek: 0,
     vigorousThisWeek: 0, strengthDaysThisWeek: 0, strengthMinutesThisWeek: 0,
-    jumpContacts7d: 0, lastSessionAt: null, gamesThisWeek: 0, lastDeloadAt: null,
+    jumpContacts7d: 0, lastSessionAt: null, gamesThisWeek: 0, lastDeloadAt: null, mobilityThisWeek: 0,
   };
   const strengthDays = new Set<string>();
 
@@ -118,6 +119,7 @@ export function computeTrainingState(
       }
     }
     if (inWeek) {
+      if (rec.sets.some((x) => x.done && byId.get(x.exercise_id)?.type === 'mobility')) state.mobilityThisWeek++;
       if (counted > 0 || rec.sets.some((s) => s.done)) {
         strengthDays.add(at.toDateString());
         state.strengthMinutesThisWeek += rec.actual_min ?? 0;

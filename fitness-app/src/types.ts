@@ -94,6 +94,7 @@ export interface SetLog {
   load_kg: number | null;
   rir: number | null;
   done: boolean;
+  to_failure?: boolean; // final set taken to technical failure, used to learn his RIR rating
 }
 
 export interface CardioLog {
@@ -150,6 +151,7 @@ export interface BenchmarkResult extends LogBase {
   unit: string;
   load_kg: number | null;
   heat: HeatRisk;
+  check?: 'quick' | 'full';
 }
 
 export interface AnkleGateEntry extends LogBase {

@@ -2,13 +2,23 @@ import './styles.css';
 import { library, validateLibrary } from './data/library';
 import { addLog, loadApp, loadPrefs, remember, savePrefs, uid, type App, type TodayPrefs } from './app/state';
 import { cleanClipUrl } from './app/media';
+import { planForToday } from './app/plan';
+import { draftFromPlan, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
+import { pendingSoreness, skipSoreness, type SorenessAsk } from './app/soreness';
+import { learnFromSession } from './engine';
 import { clipsView, exerciseView, todayView, type UiState } from './ui/views';
-import type { AnkleStatus, EquipmentInventory, ReadinessLog } from './types';
+import { sessionView } from './ui/session';
+import { progressView } from './ui/progress';
+import { checkView } from './ui/check';
+import type { AnkleStatus, BenchmarkResult, EquipmentInventory, MemoryKey, MemoryValueMap, ReadinessLog, SorenessLog } from './types';
+import { testById } from './engine';
 
 const root = document.getElementById('app')!;
 let app: App;
 let prefs: TodayPrefs;
-const ui: UiState = { readinessDraft: {}, anklePain: null, editingReadiness: false, notice: null };
+let draft: Draft | null = null;
+let sore: SorenessAsk | null = null;
+const ui: UiState = { readinessDraft: {}, anklePain: null, editingReadiness: false, notice: null, sorenessDraft: {} };
 let frameTimer: number | undefined;
 let ankleSide: 'left' | 'right' | null = null;
 
@@ -17,9 +27,11 @@ function render() {
   const hash = location.hash.replace(/^#/, '') || '/';
   if (hash.startsWith('/exercise/')) root.innerHTML = exerciseView(app, hash.slice('/exercise/'.length));
   else if (hash === '/clips') root.innerHTML = clipsView(app, prefs);
-  else root.innerHTML = todayView(app, prefs, ui);
+  else if (hash === '/session') root.innerHTML = sessionView(draft);
+  else if (hash === '/progress') root.innerHTML = progressView(app);
+  else if (hash.startsWith('/check')) root.innerHTML = checkView(app, hash.endsWith('full') ? 'full' : 'quick');
+  else root.innerHTML = todayView(app, prefs, ui, { draft, sore });
   ui.notice = null;
-  // Animate the two demo frames
   const demo = root.querySelector<HTMLElement>('.demo');
   if (demo?.dataset.frames) {
     const frames = JSON.parse(demo.dataset.frames) as string[];
@@ -35,12 +47,21 @@ async function setPrefs(p: Partial<TodayPrefs>) {
   render();
 }
 
-const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null);
+const val = (id: string) => document.getElementById(id) as HTMLInputElement | null;
+const go = (hash: string) => { if (location.hash === hash) render(); else location.hash = hash; };
+const persistDraft = () => saveDraft(app, draft);
+
+async function refreshSore() { sore = await pendingSoreness(app); }
+
+async function saveMemory(updates: { key: MemoryKey; value: unknown }[]) {
+  for (const u of updates) await remember(app, u.key, u.value as MemoryValueMap[MemoryKey]);
+}
 
 root.addEventListener('click', async (ev) => {
   const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-action]');
   if (!el) return;
   const v = el.dataset.val ?? '';
+  const b = Number(el.dataset.b), i = Number(el.dataset.i), s = Number(el.dataset.s);
   switch (el.dataset.action) {
     case 'context': return setPrefs({ context: v as TodayPrefs['context'] });
     case 'minutes': return setPrefs({ minutes: Number(v) });
@@ -64,7 +85,7 @@ root.addEventListener('click', async (ev) => {
       return render();
     case 'equipment-save': {
       const weights = (val('db-weights')?.value ?? '').split(/[,\s]+/).map(Number).filter((n) => n > 0);
-      const inv: EquipmentInventory = { confirmed: true, dumbbells_kg: [...new Set(weights)].sort((a, b) => a - b),
+      const inv: EquipmentInventory = { confirmed: true, dumbbells_kg: [...new Set(weights)].sort((a, c) => a - c),
         has_step: !!val('eq-step')?.checked, has_bench: !!val('eq-bench')?.checked, has_band: !!val('eq-band')?.checked, has_doorway_bar: !!val('eq-door')?.checked };
       await remember(app, 'equipment', inv);
       return render();
@@ -79,24 +100,97 @@ root.addEventListener('click', async (ev) => {
       ui.notice = 'Clip saved.';
       return render();
     }
+
+    // ---- session logging
+    case 'start-session': {
+      draft = draftFromPlan(planForToday(app, prefs).plan, prefs);
+      await persistDraft();
+      return go('#/session');
+    }
+    case 'set-toggle': {
+      const set = draft!.blocks[b]!.items[i]!.sets[s]!;
+      set.done = !set.done;
+      await persistDraft();
+      return render();
+    }
+    case 'bout-done': {
+      const blk = draft!.blocks[b]!;
+      const all = blk.items.every((it) => it.sets.every((x) => x.done));
+      for (const it of blk.items) for (const x of it.sets) x.done = !all;
+      await persistDraft();
+      return render();
+    }
+    case 'finish-open': draft!.finishing = true; await persistDraft(); return render();
+    case 'effort': draft!.effort = Number(v); await persistDraft(); return render();
+    case 'discard':
+      if (confirm('Discard this session? Nothing will be saved.')) { draft = null; await persistDraft(); return go('#/'); }
+      return;
+    case 'finish-save': {
+      const session = sessionFromDraft(draft!);
+      const updates = learnFromSession(app.logs, session, library, app.learned);
+      await addLog(app, session);
+      await saveMemory(updates);
+      draft = null; await persistDraft();
+      ui.notice = 'Session saved. Tomorrow the app will ask how your muscles feel, so it can learn how fast you recover.';
+      return go('#/');
+    }
+
+    // ---- soreness
+    case 'sore': ui.sorenessDraft[el.dataset.key!] = Number(v); return render();
+    case 'sore-save': {
+      for (const [muscle, rating] of Object.entries(ui.sorenessDraft)) {
+        const rec: SorenessLog = { id: uid(), created_at: new Date().toISOString(), kind: 'soreness', session_id: sore!.session.id, muscle: muscle as SorenessLog['muscle'], rating };
+        await addLog(app, rec);
+      }
+      ui.sorenessDraft = {}; await refreshSore(); ui.notice = 'Thanks. That feeds your recovery times.';
+      return render();
+    }
+    case 'sore-skip': await skipSoreness(app, sore!.session.id); ui.sorenessDraft = {}; await refreshSore(); return render();
+
+    // ---- benchmark checks
+    case 'check-save': {
+      const results: BenchmarkResult[] = [];
+      const stamp = new Date().toISOString();
+      root.querySelectorAll<HTMLInputElement>('input[data-test]').forEach((inp) => {
+        if (inp.value === '') return;
+        const def = testById(inp.dataset.test!)!;
+        const load = def.withLoad ? Number(root.querySelector<HTMLInputElement>(`input[data-load-for="${def.id}"]`)?.value) || null : null;
+        results.push({ id: uid(), created_at: stamp, kind: 'benchmark', area: def.area, test: def.id, side: (inp.dataset.side || null) as BenchmarkResult['side'],
+          value: Number(inp.value), unit: def.unit, load_kg: load, heat: prefs.heat, check: v as 'quick' | 'full' });
+      });
+      if (!results.length) { ui.notice = 'Nothing entered yet.'; return render(); }
+      for (const r of results) await addLog(app, r);
+      ui.notice = `${results.length} result${results.length === 1 ? '' : 's'} saved.`;
+      return go('#/progress');
+    }
   }
 });
 
-root.addEventListener('change', (ev) => {
+root.addEventListener('change', async (ev) => {
   const el = ev.target as HTMLInputElement;
   if (el.dataset.change === 'minutes') {
     const n = Math.round(Number(el.value));
     if (n >= 5 && n <= 180) void setPrefs({ minutes: n });
+  } else if (el.dataset.change === 'field' && draft) {
+    const it = draft.blocks[Number(el.dataset.b)]!.items[Number(el.dataset.i)]!;
+    const n = el.value === '' ? null : Number(el.value);
+    const f = el.dataset.f;
+    if (f === 'minutes') it.minutes = n;
+    else if (f === 'effort') it.effort = n;
+    else { const set = it.sets[Number(el.dataset.s)]!; if (f === 'reps') set.reps = n; else if (f === 'load') set.load = n; else if (f === 'rir') set.rir = n; }
+    await persistDraft();
   }
 });
 
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', async () => { await refreshSore(); render(); });
 
 async function start() {
   const problems = validateLibrary(library);
   try {
     app = await loadApp();
     prefs = await loadPrefs(app);
+    draft = await loadDraft(app);
+    await refreshSore();
     if (problems.length) ui.notice = problems.join(' ');
     render();
   } catch (err) {

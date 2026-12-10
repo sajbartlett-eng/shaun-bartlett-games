@@ -183,6 +183,9 @@ export const CONFIG = {
     intervalWeeks: 6,
     firstTrendWeeks: 4,
     laterTrendWeeks: 8,
+    quickCheckIntervalWeeks: 2, // added at his request: regular feedback, not only every 6 weeks
+    trendTolerancePct: 3, // a change smaller than this counts as Holding (design choice)
+    bigDropPct: 10, // a drop this big prompts "was it a bad day?" before calling it Declining
     durationMin: 15,
     // Ankle stage needed per area (0 to 4)
     minAnkleStage: {
@@ -229,6 +232,15 @@ export const CONFIG = {
     addSetsOnStall: 2,
     minReadinessForStallRule: 0.5, // share of recent days at or above his mean
     spreadFirstTrendWeeks: 3,
+  },
+
+  // Scorecard: how plainly the app says you are slipping (design choice, tunable)
+  scorecard: {
+    behindFraction: 0.7, // a full week under 70 percent of target is a miss
+    failingAfterMissedWeeks: 2, // two missed weeks in a row is failing
+    mobilityPerWeekMin: 2,
+    minFullWeeksToJudge: 1,
+    ankleBlocksPerWeekRehabMin: 5,
   },
 
   // Storage

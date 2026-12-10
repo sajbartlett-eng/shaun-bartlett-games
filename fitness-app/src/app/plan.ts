@@ -1,14 +1,17 @@
 import { library } from '../data/library';
 import {
-  ankleBlockDue, ankleBlockStats, buildPlan, computeTrainingState, daysBelowMean, decideDeload, exerciseHistory,
-  gameStats, returnFactor, sessionsSinceFailureTest, spreadCompletion, todaysReadiness,
-  type Plan, type ReadinessResult,
+  ankleBlockDue, ankleBlockStats, areaPriorities, areaTrends, buildPlan, buildScorecard, computeTrainingState, daysBelowMean,
+  decideDeload, effectiveStage, exerciseHistory, gameStats, returnFactor, sessionsSinceFailureTest, spreadCompletion,
+  todaysReadiness, type Plan, type ReadinessResult, type Scorecard,
 } from '../engine';
 import { CONFIG } from '../config';
-import type { ReadinessLog } from '../types';
+import type { BenchmarkResult, ReadinessLog } from '../types';
 import type { App, TodayPrefs } from './state';
 
 export interface TodayResult { plan: Plan; readiness: ReadinessResult | null }
+
+export const stageNow = (app: App, now = new Date()) =>
+  effectiveStage(app.learned.ankleStatus, app.learned.ankleStepBackUntil, now);
 
 /** Gathers everything from saved data and asks the engine for today's plan. */
 export function planForToday(app: App, prefs: TodayPrefs, now = new Date()): TodayResult {
@@ -20,19 +23,25 @@ export function planForToday(app: App, prefs: TodayPrefs, now = new Date()): Tod
   const readinessLogs = logs.filter((l): l is ReadinessLog => l.kind === 'readiness');
   const first = logs.length ? new Date(logs.map((l) => l.created_at).sort()[0]!) : null;
   const completion = spreadCompletion(logs, now);
+  const trends = areaTrends(logs.filter((l): l is BenchmarkResult => l.kind === 'benchmark'));
+  const priority = areaPriorities(trends, stageNow(app, now));
 
   const plan = buildPlan({
     lib: library, now, context: prefs.context, minutes: prefs.minutes, format: prefs.format, readiness, heat: prefs.heat,
-    state, learned, history: exerciseHistory(logs),
+    state, learned, history: exerciseHistory(logs), areaPriority: priority,
     deload: decideDeload({
       now, lastDeloadAt: state.lastDeloadAt, firstLogAt: first, e1rmDrops: 0,
       lowReadinessDays: daysBelowMean(readinessLogs, now), effortAboveTargetConsistently: false, persistentJointPain: false,
     }),
     ret: returnFactor(state.lastSessionAt, now),
-    ankleBlockDue: ankleBlockDue(learned.ankleStatus, ankle.blocksThisWeek, ankle.daysSince),
+    ankleBlockDue: (priority.balance_ankle ?? 0) >= 1 || ankleBlockDue(learned.ankleStatus, ankle.blocksThisWeek, ankle.daysSince),
     sessionsSinceFailureTest: sessionsSinceFailureTest(logs),
     spreadStillWorks: completion === null || completion >= CONFIG.spread.fallbackCompletionRate,
     gamesPlayedThisWeek: games.thisWeek, lastGameAt: games.lastAt,
   });
   return { plan, readiness };
+}
+
+export function scorecardNow(app: App, now = new Date()): Scorecard {
+  return buildScorecard({ logs: app.logs, lib: library, now, ankleStage: stageNow(app, now), rehab: app.learned.ankleStatus !== 'cleared' });
 }

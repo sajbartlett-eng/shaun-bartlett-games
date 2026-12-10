@@ -15,3 +15,6 @@ export * from './progression';
 export * from './readiness';
 export * from './tracking';
 export * from './weekly';
+export * from './benchmarks';
+export * from './scorecard';
+export * from './learnSession';

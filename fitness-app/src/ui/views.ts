@@ -5,6 +5,13 @@ import { usesDumbbell } from '../engine';
 import { imageUrls, plainSearch, shortDemoSearch } from '../app/media';
 import { planForToday } from '../app/plan';
 import type { App, TodayPrefs } from '../app/state';
+import { tabs, verdictBanner } from './progress';
+import { scorecardNow } from '../app/plan';
+import { checkDue } from '../engine';
+import type { Draft } from '../app/session';
+import { doneCounts } from '../app/session';
+import type { SorenessAsk } from '../app/soreness';
+import type { BenchmarkResult } from '../types';
 import { bandWords, doseWords, esc, loadWords, modeWords, muscleWord, restWords } from './words';
 
 export interface UiState {
@@ -12,20 +19,19 @@ export interface UiState {
   anklePain: number | null;
   editingReadiness: boolean;
   notice: string | null;
+  sorenessDraft: Record<string, number>;
 }
 
-const nav = (active: 'today' | 'clips') => `
-  <nav class="tabs">
-    <a href="#/" class="${active === 'today' ? 'on' : ''}">Today</a>
-    <a href="#/clips" class="${active === 'clips' ? 'on' : ''}">Vet clips</a>
-  </nav>`;
+export interface TodayExtra { draft: Draft | null; sore: SorenessAsk | null }
+
+const nav = (active: 'today' | 'clips') => tabs(active);
 
 const chip = (action: string, val: string | number, label: string, on: boolean) =>
   `<button class="chip ${on ? 'on' : ''}" data-action="${action}" data-val="${val}">${label}</button>`;
 
 // ------------------------------------------------------------ Today
 
-export function todayView(app: App, prefs: TodayPrefs, ui: UiState): string {
+export function todayView(app: App, prefs: TodayPrefs, ui: UiState, extra: TodayExtra): string {
   const { learned } = app;
   const { plan, readiness } = planForToday(app, prefs);
   const needsEquipment = prefs.context === 'home' && !learned.equipment.confirmed;
@@ -37,6 +43,7 @@ export function todayView(app: App, prefs: TodayPrefs, ui: UiState): string {
   <main>
     <h1>Today</h1><p class="dim">${esc(dateLabel)}</p>
     ${ui.notice ? `<div class="card notice">${esc(ui.notice)}</div>` : ''}
+    ${verdictBanner(scorecardNow(app))}
 
     <section class="card">
       <h2>Where are you?</h2>
@@ -54,11 +61,37 @@ export function todayView(app: App, prefs: TodayPrefs, ui: UiState): string {
       <div class="row">${(['low', 'moderate', 'high', 'extreme'] as const).map((h) => chip('heat', h, h[0]!.toUpperCase() + h.slice(1), prefs.heat === h)).join('')}</div>
     </section>
 
+    ${draftCard(extra.draft)}
+    ${sorenessCard(extra.sore, ui)}
+    ${checkCard(app)}
     ${needsAnkle ? ankleCard() : ''}
     ${needsEquipment ? equipmentCard() : ''}
     ${readinessCard(app, ui, readiness?.band ?? null)}
     ${planView(plan, app)}
   </main>`;
+}
+
+function draftCard(d: Draft | null): string {
+  if (!d) return '';
+  const c = doneCounts(d);
+  return `<section class="card notice"><h2>Session in progress</h2><p>${c.done} of ${c.total} done.</p><a class="btn" href="#/session">Continue session</a></section>`;
+}
+
+function checkCard(app: App): string {
+  const due = checkDue(app.logs.filter((l): l is BenchmarkResult => l.kind === 'benchmark'), new Date());
+  if (!due) return '';
+  const text = { baseline: 'Set your baseline so the app can tell you if you are improving. About 2 minutes.', quick: 'Quick check due. About 2 minutes, and it keeps your trend honest.', full: 'Full benchmark check due. About 15 minutes.' }[due];
+  return `<section class="card"><h2>Checks</h2><p>${text}</p><a class="btn" href="#/check/${due === 'full' ? 'full' : 'quick'}">Do the check</a></section>`;
+}
+
+function sorenessCard(ask: SorenessAsk | null, ui: UiState): string {
+  if (!ask) return '';
+  const when = new Date(ask.session.created_at).toLocaleDateString('en-AU', { weekday: 'long' });
+  const complete = ask.muscles.every((m) => ui.sorenessDraft[m] !== undefined);
+  return `<section class="card"><h2>How do you feel after ${when}?</h2>
+    <p class="dim small">0 is nothing, 10 is very sore. This teaches the app how long you really need to recover.</p>
+    ${ask.muscles.map((m) => `<div class="q"><div class="qh">${muscleWord(m)}</div><div class="scale wrap">${Array.from({ length: 11 }, (_, n) => `<button class="num ${ui.sorenessDraft[m] === n ? 'on' : ''}" data-action="sore" data-key="${m}" data-val="${n}">${n}</button>`).join('')}</div></div>`).join('')}
+    <div class="row"><button class="primary" data-action="sore-save" ${complete ? '' : 'disabled'}>Save</button><button data-action="sore-skip">Skip</button></div></section>`;
 }
 
 function ankleCard(): string {
@@ -126,6 +159,7 @@ function planView(plan: Plan, app: App): string {
     ${plan.notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}
     ${blocks || '<p>Nothing fits those settings. Try more time or a different place.</p>'}
     <p class="dim small">About ${plan.est_total_min} min in total.</p>
+    ${plan.blocks.length ? '<button class="primary wide" data-action="start-session">Start session</button>' : ''}
   </section>`;
 }
 

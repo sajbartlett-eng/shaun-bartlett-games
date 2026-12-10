@@ -262,3 +262,140 @@ describe('planner', () => {
     for (const it of itemsOf(E.buildPlan(input()))) expect(it.hr_target).toBeNull();
   });
 });
+
+// ------------------------------------------------------------------ milestone 4
+import type { BenchmarkResult, SorenessLog } from '../types';
+
+const bench = (test: string, value: number, daysAgo: number, over: Partial<BenchmarkResult> = {}): BenchmarkResult => ({
+  id: `${test}${daysAgo}${over.side ?? ''}`, created_at: new Date(now.getTime() - daysAgo * 86_400_000).toISOString(), kind: 'benchmark',
+  area: E.testById(test)!.area, test, side: null, value, unit: '', load_kg: null, heat: 'low', ...over,
+});
+
+describe('benchmarks and trajectory', () => {
+  const push = E.testById('push_up_max')!;
+  it('needs a second result, then 4 weeks, before it calls a trend', () => {
+    expect(E.trendOf(E.seriesFor([bench('push_up_max', 20, 0)], 'push_up_max', null), push).trend).toBe('building');
+    expect(E.trendOf(E.seriesFor([bench('push_up_max', 20, 14), bench('push_up_max', 25, 0)], 'push_up_max', null), push).trend).toBe('building');
+  });
+  it('improving, holding, declining against his own history', () => {
+    const t = (a: number, b: number) => E.trendOf(E.seriesFor([bench('push_up_max', a, 35), bench('push_up_max', b, 0)], 'push_up_max', null), push).trend;
+    expect(t(20, 25)).toBe('improving');
+    expect(t(20, 21)).toBe('holding');
+    expect(t(25, 20)).toBe('declining');
+  });
+  it('lower is better for sprint times, and hot-day results are left out', () => {
+    const sprint = E.testById('sprint_10m')!;
+    const s = E.seriesFor([bench('sprint_10m', 2.0, 40), bench('sprint_10m', 1.8, 0)], 'sprint_10m', null);
+    expect(E.trendOf(s, sprint).trend).toBe('improving');
+    const hot = E.seriesFor([bench('push_up_max', 30, 40), bench('push_up_max', 10, 0, { heat: 'extreme' })], 'push_up_max', null);
+    expect(hot).toHaveLength(1);
+  });
+  it('a big drop asks whether it was a bad day', () => {
+    const r = E.trendOf(E.seriesFor([bench('push_up_max', 30, 35), bench('push_up_max', 20, 0)], 'push_up_max', null), push);
+    expect([r.trend, r.askContext]).toEqual(['declining', true]);
+  });
+  it('quick check every 2 weeks, full every 6, baseline first', () => {
+    expect(E.checkDue([], now)).toBe('baseline');
+    expect(E.checkDue([bench('push_up_max', 20, 3, { check: 'full' })], now)).toBeNull();
+    expect(E.checkDue([bench('push_up_max', 20, 16, { check: 'full' })], now)).toBe('quick');
+    expect(E.checkDue([bench('push_up_max', 20, 16, { check: 'quick' })], now)).toBe('quick'); // a quick baseline does not demand a full check
+    expect(E.checkDue([bench('push_up_max', 20, 50, { check: 'quick' })], now)).toBe('full');
+    expect(E.checkDue([bench('push_up_max', 20, 50, { check: 'full' })], now)).toBe('full');
+  });
+  it('tests unlock by ankle stage', () => {
+    const early = E.testsForStage(1, false);
+    expect(early.locked.some((t) => t.id === 'sprint_10m')).toBe(true);
+    expect(early.allowed.some((t) => t.id === 'knee_to_wall')).toBe(true);
+    expect(E.testsForStage(4, false).locked).toHaveLength(0);
+  });
+  it('a declining area gets priority; otherwise the area with most room', () => {
+    const declining = E.areaTrends([bench('push_up_max', 30, 35), bench('push_up_max', 20, 0)]);
+    expect(E.areaPriorities(declining, 2).strength).toBe(1);
+    expect(E.areaPriorities(E.areaTrends([]), 3).power).toBe(0.5);
+    expect(E.areaPriorities(E.areaTrends([]), 4).speed_agility).toBe(0.5);
+  });
+});
+
+describe('scorecard (live feedback)', () => {
+  const card = (logs: LogRecord[], stage: 0 | 1 | 2 | 3 | 4 = 2) => E.buildScorecard({ logs, lib: library, now, ankleStage: stage, rehab: stage < 4 });
+  const oldCheckin: ReadinessLog = { id: 'c', created_at: hoursAgo(24 * 21), kind: 'readiness', sleep: 4, soreness: 4, stress: 4, energy: 4, ankle_pain: null };
+
+  it('says "building" with nothing logged', () => {
+    expect(card([]).verdict).toBe('building');
+  });
+  it('calls out failing plainly after two empty weeks', () => {
+    const c = card([oldCheckin]);
+    expect(c.verdict).toBe('declining');
+    expect(c.rows.find((r) => r.area === 'aerobic')!.status).toBe('failing');
+    expect(c.rows.find((r) => r.area === 'strength')!.status).toBe('failing');
+    expect(c.verdictText).toMatch(/Cardio is failing/);
+    expect(c.topFix).toBeTruthy();
+    expect(c.verdictText).not.toMatch(/\u2014/);
+  });
+  it('is on track when the targets are met, and improving when benchmarks improve', () => {
+    const logs: LogRecord[] = [oldCheckin];
+    for (const d of [1, 2, 3, 8, 9, 10, 15, 16, 17]) {
+      logs.push(session({ hoursAgo: d * 24, sets: [set('goblet_squat', 12, 1, 16), set('push_up', 12, 1)], cardio: [{ exercise_id: 'bike_z2', minutes: 80, effort: 4, outdoor: false }], jump_contacts: 40 }));
+    }
+    for (const d of [1, 8, 15]) logs.push(session({ hoursAgo: d * 24 + 1, sets: [set('sl_calf_raise_step', 15, 2), set('double_calf_raise', 20, 2), set('hip_flexor_stretch', 40, null)] }));
+    for (const d of [2, 9, 16]) logs.push(session({ hoursAgo: d * 24 + 1, sets: [set('thoracic_rotation', 10, null), set('double_calf_raise', 20, 2)] }));
+    const c = card(logs, 4);
+    expect(c.rows.find((r) => r.area === 'strength')!.status).toBe('on_track');
+    expect(c.rows.find((r) => r.area === 'aerobic')!.status).toBe('on_track');
+    expect(c.verdict).toBe('holding');
+    const better = card([...logs, bench('push_up_max', 20, 40), bench('push_up_max', 28, 0)], 4);
+    expect(better.verdict).toBe('improving');
+  });
+  it('locks power and speed until the ankle allows them', () => {
+    const c = card([oldCheckin], 2);
+    expect(c.rows.find((r) => r.area === 'power')!.status).toBe('locked');
+    expect(c.rows.find((r) => r.area === 'speed_agility')!.status).toBe('locked');
+  });
+  it('a declining benchmark makes the area fail even if sessions look fine', () => {
+    const c = card([oldCheckin, bench('push_up_max', 30, 35), bench('push_up_max', 20, 0)]);
+    const r = c.rows.find((x) => x.area === 'strength')!;
+    expect(r.status).toBe('failing');
+    expect(r.headline).toMatch(/declining/i);
+  });
+});
+
+describe('learning from a finished session', () => {
+  const learned = E.readLearned([]);
+  const sore = (sessionId: string, muscle: 'quads', rating: number): SorenessLog => ({ id: `s${rating}`, created_at: hoursAgo(40), kind: 'soreness', session_id: sessionId, muscle, rating });
+
+  it('saves last working load and a progression rate', () => {
+    const old = session({ hoursAgo: 24 * 8, sets: [set('goblet_squat', 10, 2, 12)] });
+    const now1 = session({ hoursAgo: 1, sets: [set('goblet_squat', 12, 2, 16)] });
+    const out = E.learnFromSession([old], now1, library, learned);
+    expect(out.find((u) => u.key === 'load:goblet_squat')!.value).toEqual({ load_kg: 16, reps: 12 });
+    expect(out.find((u) => u.key === 'progression_rate:goblet_squat')!.value as number).toBeGreaterThan(0);
+  });
+  it('shortens quads recovery after a good return with little soreness, lengthens after high soreness', () => {
+    const prev = session({ hoursAgo: 24 * 4, sets: [set('goblet_squat', 10, 2, 16)] });
+    const cur = session({ hoursAgo: 1, sets: [set('goblet_squat', 12, 2, 16)] });
+    const good = E.learnFromSession([prev, sore(prev.id, 'quads', 2)], cur, library, learned).find((u) => u.key === 'recovery_hours:quads');
+    expect(good!.value).toBe(66);
+    const bad = E.learnFromSession([prev, sore(prev.id, 'quads', 8)], cur, library, learned).find((u) => u.key === 'recovery_hours:quads');
+    expect(bad!.value).toBe(84);
+    expect(E.learnFromSession([prev], cur, library, learned).find((u) => u.key === 'recovery_hours:quads')).toBeUndefined();
+  });
+  it('learns his RIR bias from a final to-failure set', () => {
+    const cur = session({ hoursAgo: 1, sets: [set('push_up', 15, 2), set('push_up', 15, 2), { ...set('push_up', 22, 0), to_failure: true }] });
+    const u = E.learnFromSession([], cur, library, learned).find((x) => x.key === 'rir_bias:chest');
+    expect(u!.value as number).toBeGreaterThan(0); // predicted 17, got 22
+  });
+});
+
+describe('planner nudges', () => {
+  it('adds a short mobility block when none is done this week, and a power block when power has priority', () => {
+    const p = E.buildPlan(input({ minutes: 45 }));
+    expect(itemsOf(p).some((i) => i.kind === 'mobility')).toBe(true); // 45 min
+    const base = E.buildPlan(input({ minutes: 60, learned: { ankleStatus: 'stage4' } }));
+    const withContacts = input({ minutes: 60, learned: { ankleStatus: 'stage4' } });
+    withContacts.state = { ...withContacts.state, jumpContacts7d: 90 };
+    expect(itemsOf(E.buildPlan(withContacts)).some((i) => i.kind === 'power')).toBe(false);
+    withContacts.areaPriority = { power: 1 };
+    expect(itemsOf(E.buildPlan(withContacts)).some((i) => i.kind === 'power')).toBe(true);
+    expect(itemsOf(base).length).toBeGreaterThan(0);
+  });
+});
