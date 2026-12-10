@@ -62,3 +62,4 @@ select, input[type=date], input[type=text], input[type=url], input[type=password
 .itemrow { margin:8px 0; }
 .itemrow .item { margin:0; }
 .swap { margin-top:6px; min-height:44px; }
+#update-banner { position:fixed; left:12px; right:12px; bottom:12px; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--card); border:2px solid var(--accent); border-radius:14px; padding:12px 14px; max-width:616px; margin:0 auto; }

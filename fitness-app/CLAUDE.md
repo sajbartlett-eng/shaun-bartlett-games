@@ -1,7 +1,7 @@
 # Project rules (keep in force for the whole project)
 
 ## What this is
-A personal daily exercise PWA for one user (35 year old male, Perth). Health first, basketball second. Offline-first, static, no backend. Full brief is in the first message (PROMPT.md). Training rules are in `docs/rules.md`. User profile is in `docs/profile.md`. Starter exercise data is in `data/exercises_seed.json`.
+A personal daily exercise PWA for one user. Health first, basketball second. Offline-first, static, no backend. Full brief is in the first message (PROMPT.md). Training rules are in `docs/rules.md`. User profile is in `docs/profile.md`. Starter exercise data is in `data/exercises_seed.json`.
 
 ## What he is chasing
 Health trajectory (declining, holding or improving) and feeling athletic again like his elite athlete years. Athletic and practically healthy, not muscular or six-pack. No aesthetic targets. Demo clips must be short and get to the movement fast.

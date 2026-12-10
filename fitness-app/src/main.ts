@@ -1,4 +1,5 @@
 import './styles.css';
+import { registerServiceWorker } from './pwa';
 import { library, validateLibrary } from './data/library';
 import { addLog, loadApp, loadPrefs, remember, savePrefs, uid, updateSettings, type App, type TodayPrefs } from './app/state';
 import { cleanClipUrl } from './app/media';
@@ -342,3 +343,4 @@ async function start() {
   }
 }
 void start();
+registerServiceWorker();
