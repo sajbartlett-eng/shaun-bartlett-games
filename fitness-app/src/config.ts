@@ -16,6 +16,8 @@ export const CONFIG = {
     shortfallCheckDay: 5,
     plateauWeeksRaiseIntervals: 8,
     noWorkWeekday: 5, // Friday, user can change which days are office, home, gym
+    vigorousEffortMin: 7, // effort 7+ counts double (talk test: few words only)
+    moderateEffortMin: 3, // effort 3 to 6 counts once (full sentences up to short sentences)
   },
 
   // B. Resistance dose per muscle
@@ -192,6 +194,41 @@ export const CONFIG = {
       balance_ankle: 0,
       mobility: 0,
     },
+  },
+
+  // Planner constants (not from the research report: practical build choices, tunable)
+  planner: {
+    defaultSets: 3,
+    maxSets: 4,
+    workSetSec: 40,
+    restCompoundSec: 120,
+    restIsolationSec: 75,
+    ankleBlockMin: 7,
+    ankleBlockMinShort: 5,
+    maxStrengthExercises: 8,
+    cardioMinMinutes: 10,
+    shortSessionMax: 15, // at or below this, one focus only
+    snackBoutMinutesDefault: 5,
+    defaultRir: 2,
+    powerSets: 3,
+    startingLoadFraction: 0.5, // of the dumbbell range, first time only
+    mixedMinCardioShare: 0.15,
+    mixedMaxCardioShare: 0.7,
+    gymLoadStepKg: 2.5,
+    powerContactTarget7d: 60,
+    failureTestEverySessions: 6,
+    spreadBoutMax: { office: 8, other: 15 },
+    zone2ChunkMin: 10,
+    rirToEffort: [10, 9, 8, 7, 6] as const, // index = RIR 0 to 4
+  },
+
+  // Learning updates (small, readable, tunable)
+  learn: {
+    rirBiasAlpha: 0.3, // weight of the newest technical-failure result
+    stallWeeksAddSets: [6, 8] as const,
+    addSetsOnStall: 2,
+    minReadinessForStallRule: 0.5, // share of recent days at or above his mean
+    spreadFirstTrendWeeks: 3,
   },
 
   // Storage

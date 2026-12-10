@@ -96,6 +96,13 @@ export interface SetLog {
   done: boolean;
 }
 
+export interface CardioLog {
+  exercise_id: string;
+  minutes: number;
+  effort: number; // 1 to 10
+  outdoor: boolean;
+}
+
 export interface SessionLog extends LogBase {
   kind: 'session';
   context: PlanContext;
@@ -103,6 +110,11 @@ export interface SessionLog extends LogBase {
   planned_min: number;
   actual_min: number | null;
   sets: SetLog[];
+  cardio: CardioLog[]; // cardio and interval work, with minutes and effort
+  jump_contacts: number;
+  bouts_planned: number | null; // spread mode only
+  bouts_done: number | null;
+  deload: boolean;
   session_effort: number | null; // 1 to 10
   heat: HeatRisk;
   heart_rate_avg: number | null; // hidden unless device setting is on
@@ -150,6 +162,13 @@ export interface AnkleGateEntry extends LogBase {
   eyes_closed_balance_s: Partial<Record<Side, number>>;
   hop_distance_cm: Partial<Record<Side, number>>;
   side_hop_count: Partial<Record<Side, number>>;
+  hop_confident: boolean | null;
+  full_practice_ok: boolean | null; // full practice without pain or giving way
+}
+
+export interface ScheduledGame {
+  date: string; // YYYY-MM-DD
+  type: 'game' | 'practice' | 'shooting';
 }
 
 export interface GameLog extends LogBase {
@@ -171,6 +190,8 @@ type FixedMemory = {
   settings: Settings;
   equipment: EquipmentInventory;
   ankle_status: AnkleStatus;
+  ankle_step_back_until: string; // ISO time, set when pain or swelling forces a step back
+  basketball_schedule: ScheduledGame[];
 };
 type PerMuscleMemory =
   & { [M in Muscle as `recovery_hours:${M}`]: number }
