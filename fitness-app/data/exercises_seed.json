@@ -1,0 +1,3497 @@
+{
+ "schema_version": 1,
+ "notes": "Starter library. image_ref and video_url are null on purpose: the app maps images from free-exercise-db and the user pastes vetted videos. ankle_stage_min is the lowest ankle stage (0 to 4) at which the exercise may be scheduled.",
+ "muscles": [
+  "quads",
+  "glutes",
+  "hamstrings",
+  "adductors",
+  "calves",
+  "chest",
+  "upper_back_lats",
+  "front_delts",
+  "side_delts",
+  "rear_delts",
+  "biceps",
+  "triceps",
+  "trunk",
+  "rotator_cuff",
+  "forearms_grip",
+  "tibialis_peroneals"
+ ],
+ "exercises": [
+  {
+   "id": "goblet_squat",
+   "name": "Goblet squat",
+   "patterns": [
+    "squat"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "trunk",
+    "adductors"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "squat",
+   "rung": 2,
+   "rep_range": [
+    8,
+    20
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hold one dumbbell at chest, sit between your hips, chest tall.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Goblet squat exercise form"
+  },
+  {
+   "id": "heels_elevated_goblet_squat",
+   "name": "Heels-elevated goblet squat",
+   "patterns": [
+    "squat"
+   ],
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "trunk"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "squat",
+   "rung": 3,
+   "rep_range": [
+    8,
+    20
+   ],
+   "tempo": "lower 3 counts, pause 1, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "small plate or step"
+   ],
+   "cue": "Heels on a plate, knees travel forward, torso upright.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Heels-elevated goblet squat exercise form"
+  },
+  {
+   "id": "bw_squat",
+   "name": "Bodyweight squat",
+   "patterns": [
+    "squat"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "trunk"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "squat",
+   "rung": 1,
+   "rep_range": [
+    12,
+    30
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "low",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Slow lowering makes it hard enough.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Bodyweight squat exercise form"
+  },
+  {
+   "id": "wall_sit",
+   "name": "Wall sit",
+   "patterns": [
+    "squat"
+   ],
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "squat",
+   "rung": 1,
+   "rep_range": [
+    30,
+    60
+   ],
+   "tempo": "hold (seconds)",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Thighs near parallel, back flat on wall.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Wall sit exercise form"
+  },
+  {
+   "id": "back_squat",
+   "name": "Barbell back squat",
+   "patterns": [
+    "squat"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "trunk",
+    "adductors",
+    "hamstrings"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "squat",
+   "rung": 4,
+   "rep_range": [
+    5,
+    12
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Brace, sit down between hips, drive up.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Barbell back squat exercise form"
+  },
+  {
+   "id": "leg_press",
+   "name": "Leg press",
+   "patterns": [
+    "squat"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "squat",
+   "rung": 3,
+   "rep_range": [
+    8,
+    20
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Full comfortable range, do not lock knees hard.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Leg press exercise form"
+  },
+  {
+   "id": "db_rdl",
+   "name": "Dumbbell Romanian deadlift",
+   "patterns": [
+    "hinge"
+   ],
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "trunk",
+    "forearms_grip"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "hinge",
+   "rung": 2,
+   "rep_range": [
+    8,
+    20
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hips back, soft knees, dumbbells slide down thighs.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell Romanian deadlift exercise form"
+  },
+  {
+   "id": "sl_rdl",
+   "name": "Single-leg Romanian deadlift",
+   "patterns": [
+    "hinge",
+    "single_leg"
+   ],
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "trunk",
+    "calves"
+   ],
+   "contexts": [
+    "dumbbell",
+    "none",
+    "gym"
+   ],
+   "ladder": "hinge",
+   "rung": 3,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 3 counts, lift smooth",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hinge on one leg, back leg reaches behind. Also trains ankle balance.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg Romanian deadlift exercise form"
+  },
+  {
+   "id": "barbell_rdl",
+   "name": "Barbell Romanian deadlift",
+   "patterns": [
+    "hinge"
+   ],
+   "primary": [
+    "hamstrings",
+    "glutes"
+   ],
+   "secondary": [
+    "trunk",
+    "forearms_grip"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "hinge",
+   "rung": 4,
+   "rep_range": [
+    6,
+    12
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Bar close to legs, flat back.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Barbell Romanian deadlift exercise form"
+  },
+  {
+   "id": "trap_bar_deadlift",
+   "name": "Trap bar deadlift",
+   "patterns": [
+    "hinge",
+    "squat"
+   ],
+   "primary": [
+    "glutes",
+    "quads",
+    "hamstrings"
+   ],
+   "secondary": [
+    "trunk",
+    "forearms_grip"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "hinge",
+   "rung": 5,
+   "rep_range": [
+    4,
+    10
+   ],
+   "tempo": "lower 2 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Push the floor away, stand tall.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Trap bar deadlift exercise form"
+  },
+  {
+   "id": "hip_thrust",
+   "name": "Barbell hip thrust",
+   "patterns": [
+    "hinge"
+   ],
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "bridge",
+   "rung": 4,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lift fast, pause 1 at top",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Chin tucked, ribs down, squeeze at top.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Barbell hip thrust exercise form"
+  },
+  {
+   "id": "db_hip_thrust",
+   "name": "Dumbbell hip thrust",
+   "patterns": [
+    "hinge"
+   ],
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "bridge",
+   "rung": 3,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "lift fast, pause 1 at top",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Back on a couch or bench, dumbbell on hips.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell hip thrust exercise form"
+  },
+  {
+   "id": "glute_bridge",
+   "name": "Glute bridge",
+   "patterns": [
+    "hinge"
+   ],
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "bridge",
+   "rung": 1,
+   "rep_range": [
+    12,
+    30
+   ],
+   "tempo": "lift fast, pause 1",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Feet flat, drive hips up.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Glute bridge exercise form"
+  },
+  {
+   "id": "sl_glute_bridge",
+   "name": "Single-leg glute bridge",
+   "patterns": [
+    "hinge",
+    "single_leg"
+   ],
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "bridge",
+   "rung": 2,
+   "rep_range": [
+    8,
+    20
+   ],
+   "tempo": "lift fast, pause 1",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "One foot on the floor, hips level.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg glute bridge exercise form"
+  },
+  {
+   "id": "bw_split_squat",
+   "name": "Bodyweight split squat",
+   "patterns": [
+    "lunge",
+    "single_leg"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "trunk"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "lunge",
+   "rung": 1,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Long stance, drop the back knee straight down.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Bodyweight split squat exercise form"
+  },
+  {
+   "id": "reverse_lunge",
+   "name": "Dumbbell reverse lunge",
+   "patterns": [
+    "lunge",
+    "single_leg"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "trunk"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "lunge",
+   "rung": 2,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 2 counts, drive up",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Step back, front shin vertical.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell reverse lunge exercise form"
+  },
+  {
+   "id": "step_up",
+   "name": "Dumbbell step-up",
+   "patterns": [
+    "lunge",
+    "single_leg"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves",
+    "trunk"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "lunge",
+   "rung": 2,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lift fast, lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "sturdy step or bench"
+   ],
+   "cue": "Drive through the front heel, do not push off the back foot.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell step-up exercise form"
+  },
+  {
+   "id": "rfe_split_squat",
+   "name": "Rear-foot-elevated split squat (dumbbells)",
+   "patterns": [
+    "lunge",
+    "single_leg"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "trunk"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "lunge",
+   "rung": 3,
+   "rep_range": [
+    8,
+    20
+   ],
+   "tempo": "lower 3 counts, lift fast",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "sturdy bench or couch"
+   ],
+   "cue": "Back foot on a bench, most load on the front leg. The best home leg builder.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Rear-foot-elevated split squat (dumbbells) exercise form"
+  },
+  {
+   "id": "walking_lunge",
+   "name": "Walking lunge",
+   "patterns": [
+    "lunge",
+    "single_leg"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "trunk"
+   ],
+   "contexts": [
+    "gym",
+    "dumbbell"
+   ],
+   "ladder": "lunge",
+   "rung": 3,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "steady",
+   "type": "strength",
+   "ankle_stage_min": 3,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Alternate legs with control.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Walking lunge exercise form"
+  },
+  {
+   "id": "step_down",
+   "name": "Step-down (slow)",
+   "patterns": [
+    "lunge",
+    "single_leg"
+   ],
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "calves"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "lunge",
+   "rung": 1,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 4 counts",
+   "type": "rehab",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "step"
+   ],
+   "cue": "Lower the free heel to the floor slowly.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Step-down (slow) exercise form"
+  },
+  {
+   "id": "incline_push_up",
+   "name": "Incline push-up (desk or wall)",
+   "patterns": [
+    "push_h"
+   ],
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts",
+    "trunk"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "push_h",
+   "rung": 1,
+   "rep_range": [
+    10,
+    25
+   ],
+   "tempo": "lower 3 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Hands on a desk, body in one line.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Incline push-up (desk or wall) exercise form"
+  },
+  {
+   "id": "push_up",
+   "name": "Push-up",
+   "patterns": [
+    "push_h"
+   ],
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts",
+    "trunk"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "push_h",
+   "rung": 2,
+   "rep_range": [
+    8,
+    30
+   ],
+   "tempo": "lower 3 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Body in one line, chest to floor.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Push-up exercise form"
+  },
+  {
+   "id": "deficit_push_up",
+   "name": "Deficit push-up (hands on dumbbells or books)",
+   "patterns": [
+    "push_h"
+   ],
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "push_h",
+   "rung": 3,
+   "rep_range": [
+    8,
+    25
+   ],
+   "tempo": "lower 3 counts, pause 1",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hands raised so the chest drops lower.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Deficit push-up (hands on dumbbells or books) exercise form"
+  },
+  {
+   "id": "db_bench_press",
+   "name": "Dumbbell bench press (or floor press)",
+   "patterns": [
+    "push_h"
+   ],
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "push_h",
+   "rung": 3,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 3 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Floor press works at home without a bench.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell bench press (or floor press) exercise form"
+  },
+  {
+   "id": "barbell_bench",
+   "name": "Barbell bench press",
+   "patterns": [
+    "push_h"
+   ],
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "push_h",
+   "rung": 4,
+   "rep_range": [
+    5,
+    12
+   ],
+   "tempo": "lower 2 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Shoulder blades back and down.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Barbell bench press exercise form"
+  },
+  {
+   "id": "machine_chest_press",
+   "name": "Machine chest press",
+   "patterns": [
+    "push_h"
+   ],
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delts"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "push_h",
+   "rung": 3,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 3 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Safe to take to near failure.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Machine chest press exercise form"
+  },
+  {
+   "id": "one_arm_db_row",
+   "name": "One-arm dumbbell row",
+   "patterns": [
+    "pull_h"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delts",
+    "forearms_grip"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "pull_h",
+   "rung": 2,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lift fast, lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hand on a bench or chair, pull elbow to hip.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "One-arm dumbbell row exercise form"
+  },
+  {
+   "id": "chest_supported_db_row",
+   "name": "Chest-supported dumbbell row",
+   "patterns": [
+    "pull_h"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delts"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "pull_h",
+   "rung": 3,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lift fast, lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "incline bench or stacked pillows on a couch"
+   ],
+   "cue": "Chest on an incline, no swinging.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Chest-supported dumbbell row exercise form"
+  },
+  {
+   "id": "cable_row",
+   "name": "Seated cable row",
+   "patterns": [
+    "pull_h"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delts"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "pull_h",
+   "rung": 3,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lift fast, lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Squeeze shoulder blades together.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Seated cable row exercise form"
+  },
+  {
+   "id": "chest_supported_row_machine",
+   "name": "Chest-supported row machine",
+   "patterns": [
+    "pull_h"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delts"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "pull_h",
+   "rung": 3,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lift fast, lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Safe to take to near failure.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Chest-supported row machine exercise form"
+  },
+  {
+   "id": "doorframe_isometric_row",
+   "name": "Doorframe isometric row",
+   "patterns": [
+    "pull_h"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delts"
+   ],
+   "contexts": [
+    "none"
+   ],
+   "ladder": "pull_h",
+   "rung": 1,
+   "rep_range": [
+    20,
+    30
+   ],
+   "tempo": "hold (seconds)",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Hold a doorframe and lean back, pull yourself in and hold.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Doorframe isometric row exercise form"
+  },
+  {
+   "id": "db_shoulder_press",
+   "name": "Dumbbell shoulder press",
+   "patterns": [
+    "push_v"
+   ],
+   "primary": [
+    "front_delts",
+    "side_delts"
+   ],
+   "secondary": [
+    "triceps",
+    "trunk"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "push_v",
+   "rung": 2,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 3 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Ribs down, press straight up.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell shoulder press exercise form"
+  },
+  {
+   "id": "barbell_ohp",
+   "name": "Barbell overhead press",
+   "patterns": [
+    "push_v"
+   ],
+   "primary": [
+    "front_delts",
+    "side_delts"
+   ],
+   "secondary": [
+    "triceps",
+    "trunk"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "push_v",
+   "rung": 4,
+   "rep_range": [
+    5,
+    10
+   ],
+   "tempo": "lower 2 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Squeeze glutes, do not lean back.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Barbell overhead press exercise form"
+  },
+  {
+   "id": "landmine_press",
+   "name": "Landmine press",
+   "patterns": [
+    "push_v",
+    "push_h"
+   ],
+   "primary": [
+    "front_delts",
+    "chest"
+   ],
+   "secondary": [
+    "triceps",
+    "trunk"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "push_v",
+   "rung": 3,
+   "rep_range": [
+    8,
+    12
+   ],
+   "tempo": "lower 3 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "landmine or barbell in a corner"
+   ],
+   "cue": "Shoulder-friendly angle.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Landmine press exercise form"
+  },
+  {
+   "id": "pike_push_up",
+   "name": "Pike push-up",
+   "patterns": [
+    "push_v"
+   ],
+   "primary": [
+    "front_delts",
+    "side_delts"
+   ],
+   "secondary": [
+    "triceps",
+    "chest"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "push_v",
+   "rung": 2,
+   "rep_range": [
+    6,
+    15
+   ],
+   "tempo": "lower 3 counts, press fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hips high, head toward the floor.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Pike push-up exercise form"
+  },
+  {
+   "id": "db_lateral_raise",
+   "name": "Dumbbell lateral raise",
+   "patterns": [
+    "push_v"
+   ],
+   "primary": [
+    "side_delts"
+   ],
+   "secondary": [],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "delts",
+   "rung": 1,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "lift smooth, lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Light weight, lead with the elbows.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell lateral raise exercise form"
+  },
+  {
+   "id": "pull_up",
+   "name": "Pull-up or chin-up",
+   "patterns": [
+    "pull_v"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "biceps",
+    "forearms_grip"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "pull_v",
+   "rung": 4,
+   "rep_range": [
+    4,
+    12
+   ],
+   "tempo": "lower 3 counts, pull fast",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Full hang to chin over bar.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Pull-up or chin-up exercise form"
+  },
+  {
+   "id": "lat_pulldown",
+   "name": "Lat pulldown",
+   "patterns": [
+    "pull_v"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "biceps",
+    "forearms_grip"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "pull_v",
+   "rung": 3,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lift fast, lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Pull the elbows down and back.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Lat pulldown exercise form"
+  },
+  {
+   "id": "db_pullover",
+   "name": "Dumbbell pullover",
+   "patterns": [
+    "pull_v"
+   ],
+   "primary": [
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "chest",
+    "triceps"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "pull_v",
+   "rung": 2,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Home substitute for lat work. Doorway bar or band is better if you add one.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell pullover exercise form"
+  },
+  {
+   "id": "suitcase_carry",
+   "name": "Suitcase carry (one dumbbell)",
+   "patterns": [
+    "carry",
+    "core_antilateral"
+   ],
+   "primary": [
+    "trunk",
+    "forearms_grip"
+   ],
+   "secondary": [
+    "glutes",
+    "upper_back_lats"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "carry",
+   "rung": 1,
+   "rep_range": [
+    20,
+    40
+   ],
+   "tempo": "walk tall (metres or seconds)",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Do not lean. Swap hands.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Suitcase carry (one dumbbell) exercise form"
+  },
+  {
+   "id": "farmer_carry",
+   "name": "Farmer carry",
+   "patterns": [
+    "carry"
+   ],
+   "primary": [
+    "trunk",
+    "forearms_grip"
+   ],
+   "secondary": [
+    "glutes",
+    "upper_back_lats"
+   ],
+   "contexts": [
+    "gym",
+    "dumbbell"
+   ],
+   "ladder": "carry",
+   "rung": 2,
+   "rep_range": [
+    20,
+    40
+   ],
+   "tempo": "walk tall (metres or seconds)",
+   "type": "strength",
+   "ankle_stage_min": 1,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Heavy, tall posture, short steps.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Farmer carry exercise form"
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "patterns": [
+    "core_antiext"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 1,
+   "rep_range": [
+    20,
+    60
+   ],
+   "tempo": "hold (seconds)",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Ribs down, squeeze glutes.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Plank exercise form"
+  },
+  {
+   "id": "side_plank",
+   "name": "Side plank",
+   "patterns": [
+    "core_antilateral"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 2,
+   "rep_range": [
+    20,
+    45
+   ],
+   "tempo": "hold (seconds)",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Hips stacked, long line.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Side plank exercise form"
+  },
+  {
+   "id": "dead_bug",
+   "name": "Dead bug",
+   "patterns": [
+    "core_antiext"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 1,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Low back stays flat as arm and opposite leg lower.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dead bug exercise form"
+  },
+  {
+   "id": "bird_dog",
+   "name": "Bird dog",
+   "patterns": [
+    "core_antirot"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 1,
+   "rep_range": [
+    8,
+    12
+   ],
+   "tempo": "slow, pause 2",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Do not let the hips rotate.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Bird dog exercise form"
+  },
+  {
+   "id": "renegade_row",
+   "name": "Renegade row",
+   "patterns": [
+    "core_antirot",
+    "pull_h"
+   ],
+   "primary": [
+    "trunk",
+    "upper_back_lats"
+   ],
+   "secondary": [
+    "chest",
+    "biceps"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 3,
+   "rep_range": [
+    6,
+    12
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hold a plank on dumbbells, row without twisting.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Renegade row exercise form"
+  },
+  {
+   "id": "pallof_press",
+   "name": "Pallof press",
+   "patterns": [
+    "core_antirot"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 2,
+   "rep_range": [
+    10,
+    15
+   ],
+   "tempo": "slow, pause 2",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "cable or band"
+   ],
+   "cue": "Resist the twist.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Pallof press exercise form"
+  },
+  {
+   "id": "cable_chop",
+   "name": "Cable chop",
+   "patterns": [
+    "core_antirot"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 2,
+   "rep_range": [
+    10,
+    15
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "cable"
+   ],
+   "cue": "Turn from the trunk, arms stay long.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Cable chop exercise form"
+  },
+  {
+   "id": "ab_wheel",
+   "name": "Ab wheel rollout",
+   "patterns": [
+    "core_antiext"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [
+    "upper_back_lats"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "core",
+   "rung": 4,
+   "rep_range": [
+    6,
+    12
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "ab wheel"
+   ],
+   "cue": "Stop before the low back sags.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Ab wheel rollout exercise form"
+  },
+  {
+   "id": "double_calf_raise",
+   "name": "Double-leg calf raise",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "calf",
+   "rung": 1,
+   "rep_range": [
+    15,
+    30
+   ],
+   "tempo": "lift 1, pause 1, lower 3",
+   "type": "rehab",
+   "ankle_stage_min": 1,
+   "ankle_load": "low",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [
+    "step (optional)"
+   ],
+   "cue": "Full range, slow lowering.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Double-leg calf raise exercise form"
+  },
+  {
+   "id": "sl_calf_raise_step",
+   "name": "Single-leg calf raise (straight knee)",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "calf",
+   "rung": 2,
+   "rep_range": [
+    12,
+    25
+   ],
+   "tempo": "lift 1, pause 1, lower 3",
+   "type": "rehab",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [
+    "step"
+   ],
+   "cue": "Off a step edge, full range.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg calf raise (straight knee) exercise form"
+  },
+  {
+   "id": "sl_calf_raise_bent",
+   "name": "Single-leg calf raise (bent knee)",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "calf_bent",
+   "rung": 2,
+   "rep_range": [
+    12,
+    25
+   ],
+   "tempo": "lift 1, pause 1, lower 3",
+   "type": "rehab",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Knee slightly bent hits the deeper calf muscle.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg calf raise (bent knee) exercise form"
+  },
+  {
+   "id": "db_sl_calf_raise",
+   "name": "Single-leg calf raise with dumbbell",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "calf",
+   "rung": 3,
+   "rep_range": [
+    10,
+    25
+   ],
+   "tempo": "lift 1, pause 1, lower 3",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "step"
+   ],
+   "cue": "Hold a dumbbell in the same-side hand.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg calf raise with dumbbell exercise form"
+  },
+  {
+   "id": "standing_calf_machine",
+   "name": "Standing calf raise machine",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "calf",
+   "rung": 3,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "lift 1, pause 1, lower 3",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Stretch fully at the bottom.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Standing calf raise machine exercise form"
+  },
+  {
+   "id": "seated_calf_raise",
+   "name": "Seated calf raise",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "calf_bent",
+   "rung": 3,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "lift 1, pause 1, lower 3",
+   "type": "strength",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Trains the deeper calf muscle.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Seated calf raise exercise form"
+  },
+  {
+   "id": "isometric_eversion_wall",
+   "name": "Isometric eversion against a wall",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "eversion",
+   "rung": 1,
+   "rep_range": [
+    5,
+    10
+   ],
+   "tempo": "hold 5 seconds",
+   "type": "rehab",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Push the outside of the foot into a wall and hold.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Isometric eversion against a wall exercise form"
+  },
+  {
+   "id": "banded_eversion",
+   "name": "Banded eversion",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "eversion",
+   "rung": 2,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "slow",
+   "type": "rehab",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "light resistance band"
+   ],
+   "cue": "Turn the foot outward against the band, slow return.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Banded eversion exercise form"
+  },
+  {
+   "id": "ankle_alphabet",
+   "name": "Ankle alphabet",
+   "patterns": [
+    "calf_ankle"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "ankle_mob",
+   "rung": 1,
+   "rep_range": [
+    1,
+    2
+   ],
+   "tempo": "slow",
+   "type": "rehab",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Trace the alphabet with your toes, 1 to 2 rounds.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Ankle alphabet exercise form"
+  },
+  {
+   "id": "knee_to_wall",
+   "name": "Knee-to-wall ankle mobilisation",
+   "patterns": [
+    "mobility"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "ankle_mob",
+   "rung": 2,
+   "rep_range": [
+    10,
+    15
+   ],
+   "tempo": "hold 2 seconds",
+   "type": "rehab",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Keep the heel down, push the knee past the toes toward a wall.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Knee-to-wall ankle mobilisation exercise form"
+  },
+  {
+   "id": "side_lying_er",
+   "name": "Side-lying external rotation",
+   "patterns": [
+    "cuff"
+   ],
+   "primary": [
+    "rotator_cuff"
+   ],
+   "secondary": [
+    "rear_delts"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "cuff",
+   "rung": 1,
+   "rep_range": [
+    12,
+    20
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Light dumbbell, elbow pinned to side.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Side-lying external rotation exercise form"
+  },
+  {
+   "id": "prone_ytw",
+   "name": "Prone Y-T-W",
+   "patterns": [
+    "cuff"
+   ],
+   "primary": [
+    "rotator_cuff",
+    "rear_delts"
+   ],
+   "secondary": [
+    "upper_back_lats"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "cuff",
+   "rung": 1,
+   "rep_range": [
+    8,
+    12
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Lie face down, lift arms in Y, T and W shapes.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Prone Y-T-W exercise form"
+  },
+  {
+   "id": "wall_slides",
+   "name": "Wall slides",
+   "patterns": [
+    "cuff"
+   ],
+   "primary": [
+    "rotator_cuff"
+   ],
+   "secondary": [
+    "side_delts"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "cuff",
+   "rung": 1,
+   "rep_range": [
+    10,
+    15
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Forearms on the wall, slide up with control.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Wall slides exercise form"
+  },
+  {
+   "id": "face_pull",
+   "name": "Face pull",
+   "patterns": [
+    "cuff"
+   ],
+   "primary": [
+    "rear_delts",
+    "rotator_cuff"
+   ],
+   "secondary": [
+    "upper_back_lats"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "cuff",
+   "rung": 2,
+   "rep_range": [
+    12,
+    20
+   ],
+   "tempo": "slow",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "cable or band"
+   ],
+   "cue": "Pull to the eyes, elbows high.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Face pull exercise form"
+  },
+  {
+   "id": "db_curl",
+   "name": "Dumbbell curl",
+   "patterns": [
+    "arms"
+   ],
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms_grip"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "arms",
+   "rung": 1,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "No swinging.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell curl exercise form"
+  },
+  {
+   "id": "db_triceps_ext",
+   "name": "Overhead dumbbell triceps extension",
+   "patterns": [
+    "arms"
+   ],
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "arms",
+   "rung": 1,
+   "rep_range": [
+    8,
+    15
+   ],
+   "tempo": "lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Elbows pointing forward.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Overhead dumbbell triceps extension exercise form"
+  },
+  {
+   "id": "cable_pushdown",
+   "name": "Cable triceps pushdown",
+   "patterns": [
+    "arms"
+   ],
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "arms",
+   "rung": 1,
+   "rep_range": [
+    10,
+    15
+   ],
+   "tempo": "lower 3 counts",
+   "type": "strength",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Elbows pinned.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Cable triceps pushdown exercise form"
+  },
+  {
+   "id": "pogo_jumps",
+   "name": "Pogo jumps (small, quick)",
+   "patterns": [
+    "power",
+    "jump"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quads"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "power",
+   "rung": 1,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "fast, stiff ankles",
+   "type": "power",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Short ground contact, tall posture. Counts as jump contacts.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Pogo jumps (small, quick) exercise form"
+  },
+  {
+   "id": "broad_jump",
+   "name": "Broad jump",
+   "patterns": [
+    "power",
+    "jump"
+   ],
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "hamstrings",
+    "calves"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "power",
+   "rung": 2,
+   "rep_range": [
+    3,
+    6
+   ],
+   "tempo": "explosive, stick the landing",
+   "type": "power",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Stop well before reps slow down.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Broad jump exercise form"
+  },
+  {
+   "id": "db_jump_squat",
+   "name": "Light dumbbell jump squat",
+   "patterns": [
+    "power",
+    "jump"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "power",
+   "rung": 3,
+   "rep_range": [
+    3,
+    6
+   ],
+   "tempo": "explosive",
+   "type": "power",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Light weight, land softly.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Light dumbbell jump squat exercise form"
+  },
+  {
+   "id": "db_push_press",
+   "name": "Dumbbell push press",
+   "patterns": [
+    "power",
+    "push_v"
+   ],
+   "primary": [
+    "front_delts",
+    "side_delts"
+   ],
+   "secondary": [
+    "quads",
+    "triceps"
+   ],
+   "contexts": [
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "power_upper",
+   "rung": 2,
+   "rep_range": [
+    4,
+    8
+   ],
+   "tempo": "explosive",
+   "type": "power",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Dip and drive, press fast.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Dumbbell push press exercise form"
+  },
+  {
+   "id": "med_ball_throw",
+   "name": "Medicine ball throw",
+   "patterns": [
+    "power"
+   ],
+   "primary": [
+    "trunk",
+    "chest"
+   ],
+   "secondary": [
+    "front_delts"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "power_upper",
+   "rung": 2,
+   "rep_range": [
+    3,
+    6
+   ],
+   "tempo": "explosive",
+   "type": "power",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "medicine ball"
+   ],
+   "cue": "Chest pass or rotational throw.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Medicine ball throw exercise form"
+  },
+  {
+   "id": "trap_bar_jump",
+   "name": "Trap bar jump",
+   "patterns": [
+    "power",
+    "jump"
+   ],
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "power",
+   "rung": 4,
+   "rep_range": [
+    3,
+    5
+   ],
+   "tempo": "explosive",
+   "type": "power",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Light load, fast.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Trap bar jump exercise form"
+  },
+  {
+   "id": "skips",
+   "name": "Skipping",
+   "patterns": [
+    "power",
+    "jump"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quads"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "power",
+   "rung": 1,
+   "rep_range": [
+    20,
+    40
+   ],
+   "tempo": "rhythmic",
+   "type": "power",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Light, bouncy rhythm. Good first plyometric.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Skipping exercise form"
+  },
+  {
+   "id": "sl_balance_open",
+   "name": "Single-leg balance, eyes open",
+   "patterns": [
+    "balance"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "balance",
+   "rung": 1,
+   "rep_range": [
+    30,
+    60
+   ],
+   "tempo": "hold (seconds)",
+   "type": "rehab",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Stand near a wall. Soft knee.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg balance, eyes open exercise form"
+  },
+  {
+   "id": "sl_balance_closed",
+   "name": "Single-leg balance, eyes closed",
+   "patterns": [
+    "balance"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "balance",
+   "rung": 2,
+   "rep_range": [
+    20,
+    45
+   ],
+   "tempo": "hold (seconds)",
+   "type": "rehab",
+   "ankle_stage_min": 1,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Near a wall for safety.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg balance, eyes closed exercise form"
+  },
+  {
+   "id": "sl_balance_soft",
+   "name": "Single-leg balance on a cushion",
+   "patterns": [
+    "balance"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "balance",
+   "rung": 3,
+   "rep_range": [
+    20,
+    45
+   ],
+   "tempo": "hold (seconds)",
+   "type": "rehab",
+   "ankle_stage_min": 2,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "folded towel or cushion"
+   ],
+   "cue": "Harder surface, same focus.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg balance on a cushion exercise form"
+  },
+  {
+   "id": "sl_balance_catch",
+   "name": "Single-leg balance with ball catch",
+   "patterns": [
+    "balance"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [
+    "trunk"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "balance",
+   "rung": 4,
+   "rep_range": [
+    10,
+    20
+   ],
+   "tempo": "catches",
+   "type": "rehab",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [
+    "ball"
+   ],
+   "cue": "Toss a ball against a wall and catch it on one leg.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg balance with ball catch exercise form"
+  },
+  {
+   "id": "star_excursion",
+   "name": "Star excursion reach",
+   "patterns": [
+    "balance"
+   ],
+   "primary": [
+    "tibialis_peroneals"
+   ],
+   "secondary": [
+    "glutes",
+    "quads"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "balance",
+   "rung": 4,
+   "rep_range": [
+    3,
+    6
+   ],
+   "tempo": "slow, per direction",
+   "type": "rehab",
+   "ankle_stage_min": 2,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Stand on one leg, reach the other foot in different directions.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Star excursion reach exercise form"
+  },
+  {
+   "id": "hop_forward_sl",
+   "name": "Single-leg forward hop",
+   "patterns": [
+    "jump",
+    "power"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quads",
+    "glutes"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "hop",
+   "rung": 2,
+   "rep_range": [
+    3,
+    6
+   ],
+   "tempo": "hop and stick",
+   "type": "rehab",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Land softly and hold 2 seconds.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Single-leg forward hop exercise form"
+  },
+  {
+   "id": "hop_lateral",
+   "name": "Lateral hop",
+   "patterns": [
+    "jump",
+    "power"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "glutes",
+    "tibialis_peroneals"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "hop",
+   "rung": 3,
+   "rep_range": [
+    4,
+    8
+   ],
+   "tempo": "hop and stick",
+   "type": "rehab",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Hop sideways over a line and hold the landing.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Lateral hop exercise form"
+  },
+  {
+   "id": "side_hop_test",
+   "name": "Side-hop test (gate check)",
+   "patterns": [
+    "jump"
+   ],
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "hop",
+   "rung": 3,
+   "rep_range": [
+    1,
+    1
+   ],
+   "tempo": "as many as you can in 10 seconds",
+   "type": "rehab",
+   "ankle_stage_min": 3,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Use for the stage gate. Compare sides.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Side-hop test (gate check) exercise form"
+  },
+  {
+   "id": "lateral_bound",
+   "name": "Lateral bound",
+   "patterns": [
+    "jump",
+    "power"
+   ],
+   "primary": [
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "quads"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "hop",
+   "rung": 4,
+   "rep_range": [
+    4,
+    8
+   ],
+   "tempo": "explosive, stick",
+   "type": "power",
+   "ankle_stage_min": 4,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Push off one leg, land on the other.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Lateral bound exercise form"
+  },
+  {
+   "id": "lateral_shuffle",
+   "name": "Lateral shuffle",
+   "patterns": [
+    "cod"
+   ],
+   "primary": [
+    "glutes",
+    "adductors"
+   ],
+   "secondary": [
+    "quads",
+    "calves"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "cod",
+   "rung": 1,
+   "rep_range": [
+    20,
+    30
+   ],
+   "tempo": "seconds",
+   "type": "power",
+   "ankle_stage_min": 4,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Stay low, do not cross the feet.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Lateral shuffle exercise form"
+  },
+  {
+   "id": "cut_drill",
+   "name": "45 and 90 degree cuts",
+   "patterns": [
+    "cod"
+   ],
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "calves",
+    "adductors"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "cod",
+   "rung": 2,
+   "rep_range": [
+    4,
+    8
+   ],
+   "tempo": "controlled then faster",
+   "type": "power",
+   "ankle_stage_min": 4,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Plant the outside foot, brace, go.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "45 and 90 degree cuts exercise form"
+  },
+  {
+   "id": "deceleration_drill",
+   "name": "Deceleration stops",
+   "patterns": [
+    "cod"
+   ],
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "cod",
+   "rung": 2,
+   "rep_range": [
+    4,
+    8
+   ],
+   "tempo": "sprint 10 m, stop in 2 steps",
+   "type": "power",
+   "ankle_stage_min": 4,
+   "ankle_load": "high",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Sink the hips to stop.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Deceleration stops exercise form"
+  },
+  {
+   "id": "hip_flexor_stretch",
+   "name": "Hip flexor stretch",
+   "patterns": [
+    "mobility"
+   ],
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "mobility",
+   "rung": 1,
+   "rep_range": [
+    30,
+    60
+   ],
+   "tempo": "hold (seconds)",
+   "type": "mobility",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Tuck the pelvis, tall chest.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Hip flexor stretch exercise form"
+  },
+  {
+   "id": "thoracic_rotation",
+   "name": "Thoracic rotation (open book)",
+   "patterns": [
+    "mobility"
+   ],
+   "primary": [
+    "trunk"
+   ],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "mobility",
+   "rung": 1,
+   "rep_range": [
+    8,
+    12
+   ],
+   "tempo": "slow",
+   "type": "mobility",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Lie on side, open the top arm.",
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Thoracic rotation (open book) exercise form"
+  },
+  {
+   "id": "walk_z2",
+   "name": "Easy walk (Zone 2)",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "dumbbell",
+    "gym"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "cardio",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Brisk but conversational.",
+   "rpe_target": [
+    3,
+    4
+   ],
+   "talk_test": "Full sentences",
+   "duration_min": [
+    20,
+    60
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Easy walk (Zone 2) how to"
+  },
+  {
+   "id": "bike_z2",
+   "name": "Easy bike (Zone 2)",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "gym",
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "cardio",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Stationary or road bike. Ankle friendly.",
+   "rpe_target": [
+    3,
+    4
+   ],
+   "talk_test": "Full sentences",
+   "duration_min": [
+    30,
+    60
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Easy bike (Zone 2) how to"
+  },
+  {
+   "id": "run_z2",
+   "name": "Easy run (Zone 2)",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "none",
+    "gym"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "cardio",
+   "ankle_stage_min": 3,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Only once jogging gate is met.",
+   "rpe_target": [
+    3,
+    4
+   ],
+   "talk_test": "Full sentences",
+   "duration_min": [
+    20,
+    45
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Easy run (Zone 2) how to"
+  },
+  {
+   "id": "stairs_snack",
+   "name": "Stair climb snack",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "cardio",
+   "ankle_stage_min": 2,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "2 to 4 flights fast, walk down. Repeat 2 to 3 times.",
+   "rpe_target": [
+    7,
+    8
+   ],
+   "talk_test": "A few words",
+   "duration_min": [
+    1,
+    2
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Stair climb snack how to"
+  },
+  {
+   "id": "brisk_walk_snack",
+   "name": "Brisk walk snack",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "cardio",
+   "ankle_stage_min": 0,
+   "ankle_load": "none",
+   "office_ok": true,
+   "snack_ok": true,
+   "needs": [],
+   "cue": "Walk like you are late for the bus.",
+   "rpe_target": [
+    5,
+    6
+   ],
+   "talk_test": "Short sentences",
+   "duration_min": [
+    2,
+    3
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Brisk walk snack how to"
+  },
+  {
+   "id": "intervals_4x4",
+   "name": "4 x 4 minute intervals",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "gym",
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "interval",
+   "ankle_stage_min": 2,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "4 min hard, 3 min easy, x4. Start at 7, build to 8. Bike is best while the ankle heals.",
+   "rpe_target": [
+    8,
+    9
+   ],
+   "talk_test": "One or two words by minute 3",
+   "duration_min": [
+    30,
+    40
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "4 x 4 minute intervals how to"
+  },
+  {
+   "id": "intervals_30_30",
+   "name": "30/30 intervals",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "gym",
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "interval",
+   "ankle_stage_min": 2,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "10 to 20 rounds of 30 s hard, 30 s easy.",
+   "rpe_target": [
+    8,
+    9
+   ],
+   "talk_test": "Cannot chat during hard part",
+   "duration_min": [
+    15,
+    25
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "30/30 intervals how to"
+  },
+  {
+   "id": "threshold_2x10",
+   "name": "Threshold 2 x 10 minutes",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "gym",
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "interval",
+   "ankle_stage_min": 2,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "2 to 3 min easy between.",
+   "rpe_target": [
+    7
+   ],
+   "talk_test": "A few words",
+   "duration_min": [
+    25,
+    35
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Threshold 2 x 10 minutes how to"
+  },
+  {
+   "id": "sprint_intervals",
+   "name": "Sprint intervals",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "gym",
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "interval",
+   "ankle_stage_min": 4,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "4 to 8 x 20 to 30 s all-out, 2 to 4 min easy. Ankle must be at stage 4.",
+   "rpe_target": [
+    10
+   ],
+   "talk_test": "None",
+   "duration_min": [
+    15,
+    20
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Sprint intervals how to"
+  },
+  {
+   "id": "rower_intervals",
+   "name": "Rowing machine intervals",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "gym"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "interval",
+   "ankle_stage_min": 2,
+   "ankle_load": "none",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Ankle friendly alternative to running.",
+   "rpe_target": [
+    8,
+    9
+   ],
+   "talk_test": "One or two words",
+   "duration_min": [
+    20,
+    30
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Rowing machine intervals how to"
+  },
+  {
+   "id": "court_conditioning",
+   "name": "Basketball court conditioning",
+   "patterns": [
+    "cardio"
+   ],
+   "primary": [],
+   "secondary": [],
+   "contexts": [
+    "none"
+   ],
+   "ladder": "cardio",
+   "rung": 1,
+   "rep_range": null,
+   "tempo": null,
+   "type": "interval",
+   "ankle_stage_min": 4,
+   "ankle_load": "low",
+   "office_ok": false,
+   "snack_ok": false,
+   "needs": [],
+   "cue": "Shuttles and game-like intervals, per the return program.",
+   "rpe_target": [
+    8,
+    9
+   ],
+   "talk_test": "Few words",
+   "duration_min": [
+    20,
+    30
+   ],
+   "hr_target": null,
+   "image_ref": null,
+   "video_url": null,
+   "video_query": "Basketball court conditioning how to"
+  }
+ ]
+}

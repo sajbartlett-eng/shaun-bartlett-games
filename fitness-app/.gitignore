@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.*
+*.local
+# Personal data never goes in the repo
+docs/profile.md
+exports/
+*-export*.json
+daily-app-data*.json
