@@ -552,3 +552,27 @@ describe('settings are separate saved items', () => {
     expect(L.settings.basketball_switch).toBe(true);
   });
 });
+
+// ------------------------------------------------------------------ plain words
+import plainJson from '../../data/plain_words.json';
+import { doseWords } from '../ui/words';
+
+describe('plain words', () => {
+  const table = plainJson as Record<string, { what: string; how: string[]; rep?: string; side?: boolean }>;
+  it('every exercise has a plain description and steps, with no em dashes', () => {
+    for (const id of byId.keys()) {
+      const p = table[id];
+      expect(p, id).toBeTruthy();
+      expect(p!.what.length, id).toBeGreaterThan(15);
+      expect(p!.how.length, id).toBeGreaterThan(0);
+      expect(JSON.stringify(p), id).not.toMatch(/—/);
+    }
+  });
+  it('dose reads as a sentence: sets, the thing counted, and each side', () => {
+    const p = E.buildPlan(input({ minutes: 30, learned: { ankleStatus: 'stage2' }, ankleBlockDue: true }));
+    const alpha = itemsOf(p).find((i) => i.exercise_id === 'ankle_alphabet');
+    if (alpha) expect(doseWords(alpha)).toMatch(/sets? of .* alphabets? each side/);
+    const hold = itemsOf(p).find((i) => i.exercise_id === 'isometric_eversion_wall');
+    if (hold) expect(doseWords(hold)).toMatch(/seconds each side/);
+  });
+});

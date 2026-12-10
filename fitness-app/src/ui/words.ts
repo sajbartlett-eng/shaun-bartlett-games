@@ -1,5 +1,6 @@
 import type { Muscle } from '../types';
 import type { PlanItem } from '../engine';
+import { plain, repWord } from '../data/plain';
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
@@ -20,12 +21,14 @@ export function restWords(s: number): string {
   return `${Number.isInteger(m) ? m : m.toFixed(1)} min`;
 }
 
-/** "3 sets of 8 to 12", "2 x 30 seconds", "20 min". */
+/** "3 sets of 8 to 12 reps", "2 sets of 5 to 10 seconds each side", "20 min". */
 export function doseWords(it: PlanItem): string {
   if (it.unit === 'minutes') return it.sets > 1 ? `${it.sets} rounds of ${it.minutes} min` : `${it.minutes} min`;
-  const reps = it.reps ? (it.reps[0] === it.reps[1] ? `${it.reps[0]}` : `${it.reps[0]} to ${it.reps[1]}`) : '';
-  if (it.unit === 'seconds') return `${plural(it.sets, 'set')} of ${reps} seconds`;
-  return `${plural(it.sets, 'set')} of ${reps}${it.jump_contacts ? ' (jumps)' : ''}`;
+  const lo = it.reps?.[0] ?? 0, hi = it.reps?.[1] ?? 0;
+  const reps = it.reps ? (lo === hi ? `${lo}` : `${lo} to ${hi}`) : '';
+  const side = plain(it.exercise_id).side ? ' each side' : '';
+  if (it.unit === 'seconds') return `${plural(it.sets, 'set')} of ${reps} seconds${side}`;
+  return `${plural(it.sets, 'set')} of ${reps} ${repWord(it.exercise_id, hi)}${side}`;
 }
 
 export function loadWords(it: PlanItem, perHand: boolean): string | null {

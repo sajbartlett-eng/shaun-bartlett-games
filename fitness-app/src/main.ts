@@ -4,7 +4,7 @@ import { library, validateLibrary } from './data/library';
 import { addLog, loadApp, loadPrefs, remember, savePrefs, uid, updateSettings, type App, type TodayPrefs } from './app/state';
 import { cleanClipUrl } from './app/media';
 import { planForToday } from './app/plan';
-import { draftFromPlan, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
+import { draftFromPlan, flatItems, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
 import { pendingSoreness, skipSoreness, type SorenessAsk } from './app/soreness';
 import { checkStepBack, learnFromSession } from './engine';
 import { clipsView, exerciseView, todayView, type UiState } from './ui/views';
@@ -144,6 +144,15 @@ root.addEventListener('click', async (ev) => {
       await persistDraft();
       return render();
     }
+    case 'step': {
+      const n = flatItems(draft!).length;
+      const cur = Math.min(Math.max(draft!.step ?? 0, 0), n - 1);
+      if (v === 'next' && cur === n - 1) draft!.finishing = true;
+      else draft!.step = v === 'back' ? Math.max(0, cur - 1) : Math.min(n - 1, cur + 1);
+      await persistDraft(); render(); window.scrollTo(0, 0); return;
+    }
+    case 'view': draft!.list = v === 'list'; await persistDraft(); render(); window.scrollTo(0, 0); return;
+    case 'finish-back': draft!.finishing = false; await persistDraft(); return render();
     case 'finish-open': draft!.finishing = true; await persistDraft(); return render();
     case 'effort': draft!.effort = Number(v); await persistDraft(); return render();
     case 'discard':

@@ -1,5 +1,6 @@
 import { byId, library } from '../data/library';
-import type { Plan } from '../engine';
+import { usesDumbbell, type Plan } from '../engine';
+import { doseWords } from '../ui/words';
 import type { PlanContext, SessionLog, SetLog } from '../types';
 import { getMeta, putMeta } from '../storage/db';
 import type { App, TodayPrefs } from './state';
@@ -10,11 +11,16 @@ export interface DraftItem {
   exercise_id: string; name: string; kind: string; unit: string; planned: string;
   sets: DraftSet[]; minutes: number | null; rounds: number; effort: number | null; outdoor: boolean;
   to_failure_last_set: boolean; jump_per_set: number; est_min: number;
+  // Plain-words help carried from the plan. Optional so a draft saved by an older version still opens.
+  dose?: string; effort_cue?: string | null; talk?: string | null; tempo?: string | null; rest_s?: number;
+  has_load?: boolean; rir_input?: boolean;
 }
 export interface DraftBlock { title: string; items: DraftItem[] }
 export interface Draft {
   started_at: string; format: 'block' | 'spread'; context: PlanContext; minutes: number; heat: TodayPrefs['heat'];
   mode: string; reason: string; blocks: DraftBlock[]; effort: number | null; finishing: boolean;
+  step?: number; // which exercise the guided view is on
+  list?: boolean; // true shows every exercise at once
 }
 
 const OUTDOOR = new Set(['walk_z2', 'run_z2', 'brisk_walk_snack', 'sprint_intervals', 'court_conditioning']);
@@ -24,17 +30,21 @@ export function draftFromPlan(plan: Plan, prefs: TodayPrefs): Draft {
   return {
     started_at: new Date().toISOString(), format: plan.format, context: plan.context, minutes: plan.minutes_requested,
     heat: prefs.heat, mode: plan.mode, reason: plan.reason, effort: null, finishing: false,
+    step: 0, list: false,
     blocks: plan.blocks.map((b) => ({
       title: b.title,
       items: b.items.map((it) => {
         const cardio = it.kind === 'cardio';
         return {
           exercise_id: it.exercise_id, name: it.name, kind: it.kind, unit: it.unit,
-          planned: cardio ? `${it.sets > 1 ? `${it.sets} rounds of ` : ''}${it.minutes} min` : `${it.sets} x ${it.reps ? (it.reps[0] === it.reps[1] ? it.reps[0] : `${it.reps[0]} to ${it.reps[1]}`) : ''}`,
+          planned: doseWords(it),
           sets: Array.from({ length: cardio ? 1 : it.sets }, () => ({ done: false, reps: it.reps ? it.reps[0] : null, load: it.load_kg, rir: it.rir })),
           minutes: cardio ? it.minutes : null, rounds: cardio ? it.sets : 1, effort: cardio ? it.effort : null,
           outdoor: OUTDOOR.has(it.exercise_id), to_failure_last_set: it.to_failure_last_set, jump_per_set: it.jump_contacts && it.sets ? it.jump_contacts / it.sets : 0,
           est_min: it.est_min,
+          dose: doseWords(it), effort_cue: it.effort_cue, talk: it.talk_test, tempo: it.tempo, rest_s: it.rest_s,
+          has_load: it.load_kg !== null || (!!byId.get(it.exercise_id) && usesDumbbell(byId.get(it.exercise_id)!)),
+          rir_input: it.kind === 'strength' && it.unit === 'reps',
         };
       }),
     })),
@@ -83,3 +93,7 @@ export const doneCounts = (d: Draft) => {
   return { done, total };
 };
 export { library };
+
+/** Every exercise in order, as block and item positions. The guided view steps through this. */
+export const flatItems = (d: Draft) => d.blocks.flatMap((blk, b) => blk.items.map((_, i) => ({ b, i })));
+export const itemDone = (it: DraftItem) => it.sets.every((s) => s.done);

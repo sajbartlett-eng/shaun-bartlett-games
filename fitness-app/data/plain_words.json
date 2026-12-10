@@ -1,0 +1,850 @@
+{
+ "goblet_squat": {
+  "what": "A squat while holding one dumbbell at your chest. Builds the front of your thighs and your glutes.",
+  "how": [
+   "Hold one end of a dumbbell against your chest with both hands.",
+   "Feet a little wider than your hips. Sit down between your hips and keep your chest tall.",
+   "Go as low as is comfortable, then stand up fast."
+  ]
+ },
+ "heels_elevated_goblet_squat": {
+  "what": "A goblet squat with your heels on something small and flat, so your knees can travel forward. Hits the front of the thighs.",
+  "how": [
+   "Stand with both heels on a small plate or step. Hold a dumbbell at your chest.",
+   "Sit straight down so your knees travel forward over your toes.",
+   "Stand up fast."
+  ]
+ },
+ "bw_squat": {
+  "what": "A squat with no weight. Lowering slowly is what makes it work.",
+  "how": [
+   "Feet about shoulder width apart, chest tall.",
+   "Take 3 counts to sit down as low as is comfortable.",
+   "Stand up quickly."
+  ]
+ },
+ "wall_sit": {
+  "what": "Holding a sitting position with your back against a wall. Makes your thighs burn.",
+  "how": [
+   "Slide down a wall until your thighs are close to level with the floor.",
+   "Keep your back flat on the wall and hold for the time shown."
+  ],
+  "rep": "second"
+ },
+ "back_squat": {
+  "what": "A squat with a barbell resting across your upper back. Gym only.",
+  "how": [
+   "Set the bar across your upper back, not on your neck.",
+   "Tighten your stomach, then sit down between your hips.",
+   "Drive up through your whole foot."
+  ]
+ },
+ "leg_press": {
+  "what": "A machine where you push a weight away with your legs. Gym only.",
+  "how": [
+   "Sit with your feet shoulder width apart on the plate.",
+   "Lower until your knees are bent comfortably, back flat on the seat.",
+   "Push up without snapping your knees straight."
+  ]
+ },
+ "db_rdl": {
+  "what": "Bending forward from the hips with dumbbells sliding down your thighs. Works the back of your thighs and glutes.",
+  "how": [
+   "Stand holding dumbbells in front of your thighs, knees slightly soft.",
+   "Push your hips back and slide the dumbbells down your legs, back flat, until you feel a stretch behind your thighs.",
+   "Stand tall by driving your hips forward."
+  ]
+ },
+ "sl_rdl": {
+  "what": "The same hip hinge on one leg, with the other leg reaching behind. Also trains ankle balance.",
+  "how": [
+   "Stand on one leg with a soft knee. A light dumbbell in the opposite hand is optional.",
+   "Lean forward from the hips as your other leg reaches straight back.",
+   "Stand back up. Finish your reps, then swap legs."
+  ],
+  "side": true
+ },
+ "barbell_rdl": {
+  "what": "The same hip hinge holding a barbell. Gym.",
+  "how": [
+   "Hold the bar close to your thighs, knees slightly soft.",
+   "Push your hips back and slide the bar down your legs with a flat back.",
+   "Stand up by driving your hips forward."
+  ]
+ },
+ "trap_bar_deadlift": {
+  "what": "Lifting a hexagon-shaped bar from the floor by standing up. Gym.",
+  "how": [
+   "Stand inside the bar and grip the handles, chest up.",
+   "Push the floor away as you stand tall.",
+   "Lower it under control."
+  ]
+ },
+ "hip_thrust": {
+  "what": "Driving your hips up with a barbell across them and your upper back on a bench. Works the glutes. Gym.",
+  "how": [
+   "Rest your upper back on a bench with the bar over your hips.",
+   "Tuck your chin, push through your heels and lift your hips until your body is level.",
+   "Squeeze for a moment, then lower."
+  ]
+ },
+ "db_hip_thrust": {
+  "what": "The same hip drive with a dumbbell on your hips and your back on a couch or bench.",
+  "how": [
+   "Rest your upper back on a couch or bench, dumbbell across your hips.",
+   "Push through your heels and lift your hips until your body is level.",
+   "Squeeze for a second, then lower."
+  ]
+ },
+ "glute_bridge": {
+  "what": "Lying on your back and lifting your hips. Works your glutes.",
+  "how": [
+   "Lie on your back with knees bent and feet flat.",
+   "Push through your heels and lift your hips until your body makes a straight line.",
+   "Pause for 1 second at the top, then lower."
+  ]
+ },
+ "sl_glute_bridge": {
+  "what": "A glute bridge on one leg. Works your glutes harder.",
+  "how": [
+   "Lie on your back, one foot flat, the other leg held up.",
+   "Push through the planted heel and lift your hips, keeping them level.",
+   "Lower, finish your reps, then swap legs."
+  ],
+  "side": true
+ },
+ "bw_split_squat": {
+  "what": "A lunge position where you drop straight down and up without stepping. Works thighs and glutes.",
+  "how": [
+   "Step one foot well forward, back heel lifted.",
+   "Lower your back knee straight down toward the floor.",
+   "Push up through the front foot. Finish your reps, then swap legs."
+  ],
+  "side": true
+ },
+ "reverse_lunge": {
+  "what": "Stepping backward into a lunge, holding dumbbells at your sides.",
+  "how": [
+   "Stand tall with a dumbbell in each hand.",
+   "Step one foot back and lower until both knees are bent, front shin upright.",
+   "Push through the front foot to come back. Alternate legs, or finish one side first."
+  ],
+  "side": true
+ },
+ "step_up": {
+  "what": "Stepping up onto a bench or step while holding dumbbells.",
+  "how": [
+   "Put one whole foot on a sturdy step.",
+   "Drive through that front heel to stand up, without pushing off the back foot.",
+   "Lower slowly. Finish your reps, then swap legs."
+  ],
+  "side": true
+ },
+ "rfe_split_squat": {
+  "what": "A lunge with your back foot raised on a bench or couch, so most of the work is in the front leg. A great home leg builder.",
+  "how": [
+   "Rest the top of your back foot on a bench or couch, front foot a long step forward.",
+   "Lower your back knee toward the floor, dumbbells at your sides.",
+   "Push up through the front foot. Finish your reps, then swap legs."
+  ],
+  "side": true
+ },
+ "walking_lunge": {
+  "what": "Lunging forward step after step across the room.",
+  "how": [
+   "Step forward into a lunge, both knees bent.",
+   "Push off the front foot into the next step, alternating legs.",
+   "Keep your steps controlled."
+  ]
+ },
+ "step_down": {
+  "what": "Standing on a step and slowly lowering the other heel toward the floor. Builds leg strength and control.",
+  "how": [
+   "Stand on one leg on the edge of a step, the other foot hanging off.",
+   "Bend the standing knee and take 4 counts to lower the free heel to the floor.",
+   "Tap lightly, then stand back up. Finish your reps, then swap legs."
+  ],
+  "side": true
+ },
+ "incline_push_up": {
+  "what": "A push-up with your hands raised on a desk or wall, which makes it easier.",
+  "how": [
+   "Put your hands on a desk or wall a bit wider than your shoulders.",
+   "Keep your body in one straight line and lower your chest toward it.",
+   "Press back up."
+  ]
+ },
+ "push_up": {
+  "what": "The classic push-up from the floor.",
+  "how": [
+   "Hands under your shoulders, body in one straight line.",
+   "Lower your chest toward the floor, taking 3 counts.",
+   "Press back up fast."
+  ]
+ },
+ "deficit_push_up": {
+  "what": "A push-up with your hands raised on books or dumbbells so your chest goes lower.",
+  "how": [
+   "Put your hands on two stable books or dumbbells.",
+   "Lower your chest below your hands, 3 counts, pause 1.",
+   "Press back up."
+  ]
+ },
+ "db_bench_press": {
+  "what": "Pressing dumbbells up from your chest while lying on your back. Floor works fine at home.",
+  "how": [
+   "Lie on a bench or the floor, a dumbbell in each hand at chest height.",
+   "Press them straight up over your chest.",
+   "Lower for 3 counts."
+  ]
+ },
+ "barbell_bench": {
+  "what": "Pressing a barbell up from your chest on a bench. Gym.",
+  "how": [
+   "Lie on the bench with shoulder blades pinched back and down.",
+   "Lower the bar to your chest for 2 counts.",
+   "Press it up fast."
+  ]
+ },
+ "machine_chest_press": {
+  "what": "A machine where you push handles away from your chest. Safe to take close to your limit.",
+  "how": [
+   "Sit with the handles at chest height, back against the pad.",
+   "Push the handles straight out.",
+   "Return slowly for 3 counts."
+  ]
+ },
+ "one_arm_db_row": {
+  "what": "Pulling a dumbbell up toward your hip with one arm, the other hand resting on a bench or chair.",
+  "how": [
+   "Rest one hand and knee on a bench or chair, back flat.",
+   "Pull the dumbbell toward your hip, elbow close to your body.",
+   "Lower for 3 counts. Finish your reps, then swap arms."
+  ],
+  "side": true
+ },
+ "chest_supported_db_row": {
+  "what": "Rowing two dumbbells while lying chest down on an incline bench so your back is supported.",
+  "how": [
+   "Lie chest down on an incline, a dumbbell in each hand.",
+   "Pull both elbows up and back, no swinging.",
+   "Lower for 3 counts."
+  ]
+ },
+ "cable_row": {
+  "what": "Pulling a handle toward your belly on a seated cable machine. Gym.",
+  "how": [
+   "Sit tall with your feet braced and arms straight.",
+   "Pull the handle to your belly, squeezing your shoulder blades together.",
+   "Return slowly for 3 counts."
+  ]
+ },
+ "chest_supported_row_machine": {
+  "what": "A seated rowing machine where your chest rests on a pad. Safe to take close to your limit.",
+  "how": [
+   "Rest your chest on the pad and grip the handles.",
+   "Pull your elbows back.",
+   "Return slowly for 3 counts."
+  ]
+ },
+ "doorframe_isometric_row": {
+  "what": "Holding on to a sturdy doorframe, leaning back, and pulling yourself in without moving. A no-equipment back exercise.",
+  "how": [
+   "Hold both sides of a sturdy doorframe and lean back with straight arms.",
+   "Pull yourself toward the frame as if rowing, then hold still for the time shown."
+  ],
+  "rep": "second"
+ },
+ "db_shoulder_press": {
+  "what": "Pressing dumbbells from shoulder height up over your head.",
+  "how": [
+   "Hold a dumbbell at each shoulder, ribs pulled down.",
+   "Press them straight up.",
+   "Lower for 3 counts."
+  ]
+ },
+ "barbell_ohp": {
+  "what": "Pressing a barbell from your shoulders up over your head. Gym.",
+  "how": [
+   "Hold the bar at your shoulders and squeeze your glutes.",
+   "Press it straight up without leaning back.",
+   "Lower for 2 counts."
+  ]
+ },
+ "landmine_press": {
+  "what": "Pressing the end of a barbell anchored in a corner. Easier on the shoulder. Gym.",
+  "how": [
+   "Hold the end of the bar at your shoulder.",
+   "Press it up and forward at an angle.",
+   "Lower under control."
+  ],
+  "side": true
+ },
+ "pike_push_up": {
+  "what": "A push-up with your hips high in an upside-down V, which works your shoulders.",
+  "how": [
+   "Start on hands and feet with hips high, making a V shape.",
+   "Bend your elbows and lower the top of your head toward the floor.",
+   "Press back up."
+  ]
+ },
+ "db_lateral_raise": {
+  "what": "Lifting light dumbbells out to your sides. Works the side of your shoulders.",
+  "how": [
+   "Stand with a light dumbbell in each hand.",
+   "Lift your arms out to the sides, leading with your elbows, up to shoulder height.",
+   "Lower for 3 counts."
+  ]
+ },
+ "pull_up": {
+  "what": "Pulling yourself up on a bar until your chin is over it.",
+  "how": [
+   "Hang from the bar with your arms straight.",
+   "Pull your chest toward the bar until your chin is over it.",
+   "Lower yourself slowly."
+  ]
+ },
+ "lat_pulldown": {
+  "what": "Pulling a bar down to your chest on a cable machine. Gym.",
+  "how": [
+   "Sit with your thighs under the pad and grip the bar wide.",
+   "Pull your elbows down and back until the bar reaches your upper chest.",
+   "Return slowly."
+  ]
+ },
+ "db_pullover": {
+  "what": "Lying on your back and moving one dumbbell in an arc from over your chest to behind your head. Works your upper back at home.",
+  "how": [
+   "Lie on a bench or the floor holding one dumbbell over your chest with both hands.",
+   "Lower it back past your head, arms nearly straight.",
+   "Pull it back over your chest."
+  ]
+ },
+ "suitcase_carry": {
+  "what": "Walking while holding one heavy dumbbell at your side. Works your core and grip.",
+  "how": [
+   "Hold one dumbbell at your side and stand tall without leaning.",
+   "Walk with steady steps for the distance or time shown.",
+   "Swap hands and repeat."
+  ],
+  "side": true,
+  "rep": "walk"
+ },
+ "farmer_carry": {
+  "what": "Walking while holding a heavy weight in each hand. Works grip, core and legs.",
+  "how": [
+   "Hold a heavy dumbbell in each hand, standing tall.",
+   "Walk with short, steady steps for the distance or time shown."
+  ],
+  "rep": "walk"
+ },
+ "plank": {
+  "what": "Holding your body in a straight line on your forearms and toes.",
+  "how": [
+   "Forearms on the floor, body in one line from head to heels.",
+   "Pull your ribs down and squeeze your glutes.",
+   "Hold for the time shown."
+  ],
+  "rep": "second"
+ },
+ "side_plank": {
+  "what": "Holding your body in a straight line on one forearm, side on to the floor.",
+  "how": [
+   "Lie on your side, forearm under your shoulder, hips stacked.",
+   "Lift your hips so your body is a straight line.",
+   "Hold for the time shown, then swap sides."
+  ],
+  "side": true,
+  "rep": "second"
+ },
+ "dead_bug": {
+  "what": "Lying on your back and slowly lowering one arm and the opposite leg while your lower back stays flat.",
+  "how": [
+   "Lie on your back with arms up and knees bent over your hips.",
+   "Lower one arm and the opposite leg toward the floor slowly.",
+   "Come back and switch sides. Keep your lower back pressed down."
+  ]
+ },
+ "bird_dog": {
+  "what": "On hands and knees, reaching one arm and the opposite leg straight out.",
+  "how": [
+   "Start on hands and knees, back flat.",
+   "Reach one arm forward and the opposite leg back, hips staying level.",
+   "Pause for 2 counts, return, then switch sides."
+  ],
+  "side": true
+ },
+ "renegade_row": {
+  "what": "Holding a push-up position on two dumbbells and rowing one up at a time without twisting.",
+  "how": [
+   "Hold a push-up position with your hands on two dumbbells, feet wide.",
+   "Row one dumbbell to your hip without letting your body twist.",
+   "Lower it slowly and row the other side."
+  ]
+ },
+ "pallof_press": {
+  "what": "Pressing a band or cable straight out from your chest while resisting its sideways pull.",
+  "how": [
+   "Stand side on to the band, holding it at your chest.",
+   "Press your hands straight out and hold 2 counts without letting the band twist you.",
+   "Bring it back in. Finish your reps, then swap sides."
+  ],
+  "side": true
+ },
+ "cable_chop": {
+  "what": "Turning your trunk to pull a cable across your body, arms staying long.",
+  "how": [
+   "Stand side on to the cable, arms reaching up and across.",
+   "Turn from your trunk to pull the handle down and across.",
+   "Return slowly. Finish your reps, then swap sides."
+  ],
+  "side": true
+ },
+ "ab_wheel": {
+  "what": "Rolling a small wheel forward from your knees and pulling it back. Hard core work.",
+  "how": [
+   "Kneel holding the wheel under your shoulders.",
+   "Roll forward until you stop just before your lower back sags.",
+   "Pull back in using your core."
+  ]
+ },
+ "double_calf_raise": {
+  "what": "Rising up on to your toes on both feet. Builds the calves and protects the ankle.",
+  "how": [
+   "Stand with your feet hip width, on the edge of a step if you have one.",
+   "Rise up on to your toes, pause 1 second.",
+   "Take 3 counts to lower all the way down."
+  ]
+ },
+ "sl_calf_raise_step": {
+  "what": "Rising up on to your toes on one foot, with the heel dropping below a step.",
+  "how": [
+   "Stand on one foot on the edge of a step, holding a wall for balance.",
+   "Rise up on to your toes, pause 1 second.",
+   "Take 3 counts to lower below the step. Finish your reps, then swap feet."
+  ],
+  "side": true
+ },
+ "sl_calf_raise_bent": {
+  "what": "A one-foot calf raise with the knee slightly bent, which works the deeper calf muscle.",
+  "how": [
+   "Stand on one foot with the knee slightly bent, holding a wall.",
+   "Rise up on to your toes, pause 1 second.",
+   "Take 3 counts to lower. Finish your reps, then swap feet."
+  ],
+  "side": true
+ },
+ "db_sl_calf_raise": {
+  "what": "A one-foot calf raise holding a dumbbell for extra load.",
+  "how": [
+   "Stand on one foot on a step edge, a dumbbell in the same-side hand, other hand on a wall.",
+   "Rise up on to your toes, pause 1 second.",
+   "Take 3 counts to lower. Finish your reps, then swap feet."
+  ],
+  "side": true
+ },
+ "standing_calf_machine": {
+  "what": "A machine where you rise on to your toes with weight on your shoulders. Gym.",
+  "how": [
+   "Place your shoulders under the pads, balls of your feet on the platform.",
+   "Rise on to your toes, pause 1 second.",
+   "Lower for 3 counts to a full stretch."
+  ]
+ },
+ "seated_calf_raise": {
+  "what": "Rising on to your toes while seated with weight on your knees. Works the deeper calf muscle. Gym.",
+  "how": [
+   "Sit with the pad on your knees and the balls of your feet on the platform.",
+   "Rise up, pause 1 second.",
+   "Lower for 3 counts."
+  ]
+ },
+ "isometric_eversion_wall": {
+  "what": "Pushing the outside edge of your foot against a wall and holding still. Wakes up the muscles that stop your ankle rolling outward, with no movement and little strain.",
+  "how": [
+   "Sit or stand so the outside edge of your foot is against a wall or a sturdy table leg.",
+   "Press the outside of your foot into it, gently to start, as if turning the sole outward.",
+   "Hold for the seconds shown, then relax. Do both feet unless told otherwise."
+  ],
+  "side": true,
+  "rep": "second hold"
+ },
+ "banded_eversion": {
+  "what": "Turning your foot outward against a light elastic band. Strengthens the muscles on the outside of your ankle.",
+  "how": [
+   "Sit with your leg straight and loop a light band around the front of your foot, anchored to something sturdy on the inside.",
+   "Turn your foot outward against the band.",
+   "Take a slow count back to the start. Finish your reps, then swap feet."
+  ],
+  "side": true
+ },
+ "ankle_alphabet": {
+  "what": "Drawing the alphabet in the air with your big toe. A gentle way to get your ankle moving in every direction.",
+  "how": [
+   "Sit with your leg out so your foot is off the floor.",
+   "Using your big toe like a pen, draw each letter from A to Z in the air, moving only your ankle.",
+   "One full A to Z is one rep. Do the other foot as well."
+  ],
+  "side": true,
+  "rep": "alphabet"
+ },
+ "knee_to_wall": {
+  "what": "Stretching the ankle by pushing your knee forward over your toes to touch a wall, keeping your heel down.",
+  "how": [
+   "Face a wall with your foot about a hand width from it.",
+   "Keep your heel flat and bend your knee forward to touch the wall.",
+   "Hold 2 seconds, come back. Move your foot back from the wall as it gets easy. Do both sides."
+  ],
+  "side": true
+ },
+ "side_lying_er": {
+  "what": "Lying on your side, rotating a light dumbbell outward while your elbow stays tucked. Protects the shoulder.",
+  "how": [
+   "Lie on one side, elbow bent at 90 degrees and tucked against your ribs, a light dumbbell in your top hand.",
+   "Rotate your forearm up toward the ceiling.",
+   "Lower slowly. Finish your reps, then swap sides."
+  ],
+  "side": true
+ },
+ "prone_ytw": {
+  "what": "Lying face down and lifting your arms into Y, T and W shapes. Strengthens the muscles between your shoulder blades.",
+  "how": [
+   "Lie face down, forehead resting on the floor.",
+   "Lift your arms up in a Y shape, then a T shape, then a W shape.",
+   "Move slowly. One Y, T and W together is one rep."
+  ],
+  "rep": "round"
+ },
+ "wall_slides": {
+  "what": "Sliding your forearms up a wall while keeping them against it. Helps shoulder movement.",
+  "how": [
+   "Stand facing a wall with your forearms on it, elbows at shoulder height.",
+   "Slide your arms up the wall, keeping them in contact.",
+   "Slide back down slowly."
+  ]
+ },
+ "face_pull": {
+  "what": "Pulling a band or cable toward your face with your elbows high. Builds the back of your shoulders.",
+  "how": [
+   "Hold the band or cable at face height with both hands.",
+   "Pull the handles toward your eyes, elbows high and out wide.",
+   "Return slowly."
+  ]
+ },
+ "db_curl": {
+  "what": "Bending your elbows to lift dumbbells toward your shoulders. Works your biceps.",
+  "how": [
+   "Stand with a dumbbell in each hand, arms at your sides.",
+   "Curl them up without swinging your body.",
+   "Lower for 3 counts."
+  ]
+ },
+ "db_triceps_ext": {
+  "what": "Lowering one dumbbell behind your head and pressing it back up overhead. Works the back of your arm.",
+  "how": [
+   "Hold one dumbbell overhead with both hands, elbows pointing forward.",
+   "Bend your elbows to lower it behind your head, 3 counts.",
+   "Press back up."
+  ]
+ },
+ "cable_pushdown": {
+  "what": "Pushing a cable handle down by straightening your elbows. Works the back of your arms. Gym.",
+  "how": [
+   "Stand at the cable with your elbows pinned to your sides.",
+   "Push the handle down until your arms are straight.",
+   "Return slowly for 3 counts."
+  ]
+ },
+ "pogo_jumps": {
+  "what": "Small, quick bounces on the balls of your feet with stiff ankles. Trains springiness.",
+  "how": [
+   "Stand tall, then bounce on the balls of your feet with barely bent knees.",
+   "Spend as little time on the ground as possible.",
+   "Each bounce counts as one jump."
+  ],
+  "rep": "jump"
+ },
+ "broad_jump": {
+  "what": "Jumping forward as far as you can and landing steadily.",
+  "how": [
+   "Swing your arms and jump forward as far as you can.",
+   "Land softly on both feet and hold the landing.",
+   "Walk back and repeat. Stop while every jump is still strong."
+  ],
+  "rep": "jump"
+ },
+ "db_jump_squat": {
+  "what": "A squat that you jump out of, holding light dumbbells.",
+  "how": [
+   "Hold light dumbbells at your sides and squat down.",
+   "Jump up as fast as you can.",
+   "Land softly and go again."
+  ],
+  "rep": "jump"
+ },
+ "db_push_press": {
+  "what": "Using a small knee dip to help drive dumbbells overhead fast.",
+  "how": [
+   "Hold dumbbells at your shoulders.",
+   "Dip your knees a little, then drive up and press the dumbbells overhead in one fast move.",
+   "Lower under control."
+  ]
+ },
+ "med_ball_throw": {
+  "what": "Throwing a medicine ball as hard as you can, either forward from your chest or turning to the side.",
+  "how": [
+   "Stand tall holding the ball.",
+   "Throw it as hard as you can against a wall or to a partner.",
+   "Catch or fetch it and repeat."
+  ],
+  "rep": "throw"
+ },
+ "trap_bar_jump": {
+  "what": "Jumping while holding a light hexagon bar at your sides. Gym.",
+  "how": [
+   "Stand inside a light trap bar.",
+   "Squat a little and jump straight up fast.",
+   "Land softly."
+  ],
+  "rep": "jump"
+ },
+ "skips": {
+  "what": "Skipping in a light, bouncy rhythm. A gentle first jumping exercise.",
+  "how": [
+   "Skip forward with a light, springy rhythm.",
+   "Stay relaxed and tall.",
+   "Each skip counts as a jump."
+  ],
+  "rep": "skip"
+ },
+ "sl_balance_open": {
+  "what": "Standing on one leg with your eyes open. Retrains your ankle's balance sensing.",
+  "how": [
+   "Stand next to a wall or sturdy chair for safety.",
+   "Lift one foot and balance on the other with a soft knee.",
+   "Hold for the time shown, then swap legs."
+  ],
+  "side": true,
+  "rep": "second"
+ },
+ "sl_balance_closed": {
+  "what": "Standing on one leg with your eyes closed. A harder test of ankle balance.",
+  "how": [
+   "Stand next to a wall for safety.",
+   "Lift one foot, close your eyes, and balance with a soft knee.",
+   "Hold for the time shown, then swap legs."
+  ],
+  "side": true,
+  "rep": "second"
+ },
+ "sl_balance_soft": {
+  "what": "Standing on one leg on a cushion or folded towel, so your ankle has to work harder.",
+  "how": [
+   "Fold a towel or use a cushion on the floor next to a wall.",
+   "Balance on one leg on it with a soft knee.",
+   "Hold for the time shown, then swap legs."
+  ],
+  "side": true,
+  "rep": "second"
+ },
+ "sl_balance_catch": {
+  "what": "Balancing on one leg while tossing a ball against a wall and catching it.",
+  "how": [
+   "Stand on one leg a short step from a wall.",
+   "Throw the ball at the wall and catch it without putting your other foot down.",
+   "Count each catch. Swap legs after your catches."
+  ],
+  "side": true,
+  "rep": "catch"
+ },
+ "star_excursion": {
+  "what": "Standing on one leg and reaching the other foot as far as you can in different directions, like points on a star.",
+  "how": [
+   "Stand on one leg near a wall, knee soft.",
+   "Reach your other foot forward, then out to the side, then behind you, tapping the floor lightly each time without putting weight on it.",
+   "Return to the start between reaches. One reach in each direction is one rep. Then swap legs."
+  ],
+  "side": true,
+  "rep": "round"
+ },
+ "hop_forward_sl": {
+  "what": "Hopping forward on one leg and holding the landing.",
+  "how": [
+   "Stand on one leg and hop forward a short distance.",
+   "Land softly and hold still for 2 seconds.",
+   "Swap legs after your reps."
+  ],
+  "side": true,
+  "rep": "hop"
+ },
+ "hop_lateral": {
+  "what": "Hopping sideways over a line on one leg and holding the landing.",
+  "how": [
+   "Stand on one leg beside a line on the floor.",
+   "Hop sideways over it and hold the landing for 2 seconds.",
+   "Hop back. Swap legs after your reps."
+  ],
+  "side": true,
+  "rep": "hop"
+ },
+ "side_hop_test": {
+  "what": "A test: count how many sideways hops over a line you can do in 10 seconds on one leg. Used to compare your two ankles.",
+  "how": [
+   "Stand on one leg beside a line.",
+   "Hop sideways back and forth over it as fast as you can for 10 seconds.",
+   "Count the hops, then do the other leg."
+  ],
+  "side": true,
+  "rep": "test"
+ },
+ "lateral_bound": {
+  "what": "A big sideways jump from one leg to the other, sticking the landing.",
+  "how": [
+   "Stand on one leg and push off to the side as far as you can.",
+   "Land on the other leg and hold still.",
+   "Bound back the other way."
+  ],
+  "rep": "bound"
+ },
+ "lateral_shuffle": {
+  "what": "Moving sideways in a low stance without crossing your feet. A basketball defence move.",
+  "how": [
+   "Get low, knees bent and chest up.",
+   "Step sideways without crossing your feet.",
+   "Go for the time shown, changing direction."
+  ],
+  "rep": "second"
+ },
+ "cut_drill": {
+  "what": "Running and planting your outside foot to change direction sharply, first at 45 degrees then 90 degrees.",
+  "how": [
+   "Jog toward a marker.",
+   "Plant the outside foot firmly and push off in the new direction.",
+   "Start slow and build speed as it feels solid."
+  ],
+  "rep": "cut"
+ },
+ "deceleration_drill": {
+  "what": "Sprinting 10 metres and stopping within two steps. Trains braking.",
+  "how": [
+   "Sprint about 10 metres.",
+   "Sink your hips and stop within two steps.",
+   "Walk back and repeat."
+  ],
+  "rep": "stop"
+ },
+ "hip_flexor_stretch": {
+  "what": "A kneeling stretch for the front of your hip.",
+  "how": [
+   "Kneel on one knee, other foot in front.",
+   "Tuck your pelvis under and lift your chest.",
+   "Gently shift forward until you feel a stretch at the front of the hip. Hold for the time shown, then swap sides."
+  ],
+  "side": true,
+  "rep": "second"
+ },
+ "thoracic_rotation": {
+  "what": "Lying on your side and opening your top arm to turn your upper back.",
+  "how": [
+   "Lie on your side with knees bent and arms out in front.",
+   "Open your top arm across your body and follow it with your eyes.",
+   "Come back slowly. Finish your reps, then swap sides."
+  ],
+  "side": true
+ },
+ "walk_z2": {
+  "what": "Walking fast enough to raise your heart rate, but easy enough to hold a conversation.",
+  "how": [
+   "Walk briskly but comfortably.",
+   "You should be able to speak in full sentences."
+  ],
+  "rep": "minute"
+ },
+ "bike_z2": {
+  "what": "Easy cycling where you could chat the whole time. Gentle on the ankle.",
+  "how": [
+   "Pedal at an easy, steady pace.",
+   "You should be able to speak in full sentences."
+  ],
+  "rep": "minute"
+ },
+ "run_z2": {
+  "what": "Easy jogging where you could chat the whole time. Only once your ankle allows jogging.",
+  "how": [
+   "Jog at an easy, steady pace.",
+   "You should be able to speak in full sentences."
+  ],
+  "rep": "minute"
+ },
+ "stairs_snack": {
+  "what": "A short burst of stair climbing to raise your heart rate.",
+  "how": [
+   "Climb 2 to 4 flights briskly.",
+   "Walk down slowly.",
+   "Repeat 2 to 3 times."
+  ],
+  "rep": "climb"
+ },
+ "brisk_walk_snack": {
+  "what": "A short, faster-than-usual walk.",
+  "how": [
+   "Walk like you are late for the bus.",
+   "Keep it up for the time shown."
+  ],
+  "rep": "minute"
+ },
+ "intervals_4x4": {
+  "what": "Four hard efforts of 4 minutes each, with easy recovery between. Builds your heart and lungs.",
+  "how": [
+   "Warm up easily for 5 to 10 minutes.",
+   "Go hard for 4 minutes, at an effort where you can only say a few words.",
+   "Go easy for 3 minutes, then repeat. Bike is best while your ankle heals."
+  ],
+  "rep": "round"
+ },
+ "intervals_30_30": {
+  "what": "Short hard efforts: 30 seconds hard, 30 seconds easy, repeated.",
+  "how": [
+   "Warm up easily.",
+   "Go hard for 30 seconds, then easy for 30 seconds.",
+   "Repeat for the rounds shown."
+  ],
+  "rep": "round"
+ },
+ "threshold_2x10": {
+  "what": "Two 10-minute stretches at a hard but steady pace.",
+  "how": [
+   "Warm up easily.",
+   "Hold a hard, steady effort for 10 minutes. You can say only short phrases.",
+   "Take 2 to 3 minutes easy, then repeat."
+  ],
+  "rep": "round"
+ },
+ "sprint_intervals": {
+  "what": "Short all-out sprints with long easy recovery. Only once your ankle is at stage 4.",
+  "how": [
+   "Warm up well.",
+   "Sprint all out for 20 to 30 seconds.",
+   "Walk or jog easy for 2 to 4 minutes, then repeat."
+  ],
+  "rep": "sprint"
+ },
+ "rower_intervals": {
+  "what": "Hard efforts on a rowing machine with easy rowing between. Kind to the ankle.",
+  "how": [
+   "Warm up with easy rowing.",
+   "Row hard for the time shown, then easy for recovery.",
+   "Repeat for the rounds shown."
+  ],
+  "rep": "round"
+ },
+ "court_conditioning": {
+  "what": "Basketball-style shuttles and game-like intervals, following your return program.",
+  "how": [
+   "Warm up with easy movement.",
+   "Do the shuttles or intervals shown in your return plan, then rest.",
+   "Stop if your ankle hurts."
+  ],
+  "rep": "round"
+ }
+}

@@ -63,3 +63,17 @@ select, input[type=date], input[type=text], input[type=url], input[type=password
 .itemrow .item { margin:0; }
 .swap { margin-top:6px; min-height:44px; }
 #update-banner { position:fixed; left:12px; right:12px; bottom:12px; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--card); border:2px solid var(--accent); border-radius:14px; padding:12px 14px; max-width:616px; margin:0 auto; }
+
+.guided h1 { font-size:1.7rem; margin:10px 0 4px; }
+.steps-head { display:flex; justify-content:space-between; align-items:center; color:var(--dim); }
+.progressbar { height:6px; background:#1e293b; border-radius:3px; margin:6px 0 10px; } .progressbar div { height:100%; background:var(--accent); border-radius:3px; }
+.what { font-size:1.1rem; margin:0 0 12px; }
+.how { padding-left:22px; margin:6px 0; } .how li { margin:8px 0; }
+.big { font-size:1.2rem; font-weight:600; margin:4px 0 8px; }
+.settitle { width:100%; font-weight:600; }
+.setrow .f { font-size:.85rem; }
+.guided .tick { min-height:52px; font-size:1.05rem; }
+.navrow { display:flex; gap:10px; margin:14px 0; } .navrow button { flex:1; min-height:56px; font-size:1.05rem; }
+.terms { margin-top:10px; color:var(--dim); } .terms summary { cursor:pointer; color:var(--accent); }
+.pill { background:#1e293b; border-radius:999px; padding:2px 10px; font-size:.85rem; }
+.whatline { color:var(--dim); font-size:.95rem; margin:2px 0 6px; }

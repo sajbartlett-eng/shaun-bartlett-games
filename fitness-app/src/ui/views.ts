@@ -9,6 +9,7 @@ import { tabs, verdictBanner } from './progress';
 import { scorecardNow } from '../app/plan';
 import { checkDue } from '../engine';
 import { HEAT_SEARCH_URL } from './settings';
+import { plain } from '../data/plain';
 import type { Draft } from '../app/session';
 import { doneCounts } from '../app/session';
 import type { SorenessAsk } from '../app/soreness';
@@ -182,6 +183,7 @@ function itemCard(it: PlanItem, showHr: boolean, _db: boolean, canSwap: boolean)
   ].filter(Boolean);
   return `<div class="itemrow"><a class="item" href="#/exercise/${it.exercise_id}">
     <div class="ih"><strong>${esc(it.name)}</strong><span class="dose">${esc(doseWords(it))}</span></div>
+    <div class="whatline">${esc(plain(it.exercise_id, ex.cue).what)}</div>
     <div class="lines">${lines.map((l) => `<div>${l}</div>`).join('')}</div></a>
     ${canSwap ? `<button class="chip swap" data-action="swap" data-val="${it.exercise_id}">Swap this exercise</button>` : ''}</div>`;
 }
@@ -201,7 +203,8 @@ export function exerciseView(app: App, id: string): string {
     ${imgs.length ? `<div class="demo" data-frames='${esc(JSON.stringify(imgs))}'><img src="${imgs[0]}" alt="${esc(ex.name)} demonstration" /></div>
       <p class="dim small">Pictures from the free-exercise-db project.</p>` : '<div class="card dim">No picture for this one yet. Use the demo search below.</div>'}
     <section class="card">
-      <p class="big">${esc(ex.cue)}</p>
+      <p class="big">${esc(plain(id, ex.cue).what)}</p>
+      ${plain(id, ex.cue).how.length ? `<h3>How to do it</h3><ol class="how">${plain(id, ex.cue).how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}
       ${ex.tempo ? `<p>Speed: ${esc(ex.tempo)}</p>` : ''}
       ${muscles ? `<p>Works: ${muscles}</p>` : ''}
       ${ex.needs.length ? `<p>You need: ${esc(ex.needs.join(', '))}</p>` : ''}
