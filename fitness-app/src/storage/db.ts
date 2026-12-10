@@ -1,5 +1,5 @@
 import { CONFIG } from '../config';
-import { SCHEMA_VERSION } from './schema';
+import { DB_VERSION, SCHEMA_VERSION } from './schema';
 import type { LogRecord, MemoryItem, MemoryKey, MemoryValueMap } from '../types';
 
 // IndexedDB layout (structure version = SCHEMA_VERSION):
@@ -17,7 +17,7 @@ const req = <T>(r: IDBRequest<T>) =>
 
 export function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open(CONFIG.storage.dbName, SCHEMA_VERSION);
+    const open = indexedDB.open(CONFIG.storage.dbName, DB_VERSION);
     open.onupgradeneeded = () => {
       const db = open.result;
       if (!db.objectStoreNames.contains('logs')) {
@@ -104,6 +104,11 @@ export async function putMemoryIfNewer(db: IDBDatabase, item: MemoryItem): Promi
 export async function clearData(db: IDBDatabase): Promise<void> {
   for (const s of ['logs', 'memory', 'snapshots'] as const) await req(db.transaction(s, 'readwrite').objectStore(s).clear());
   await req(db.transaction('meta', 'readwrite').objectStore('meta').clear());
+  await putMeta(db, 'data_version', String(SCHEMA_VERSION));
+}
+
+export async function deleteMemory(db: IDBDatabase, key: string): Promise<void> {
+  await req(db.transaction('memory', 'readwrite').objectStore('memory').delete(key));
 }
 
 export interface Snapshot { day: string; saved_at: string; json: string }

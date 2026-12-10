@@ -55,6 +55,7 @@ export interface PlanInput {
   lastGameAt?: Date | null;
   areaPriority?: Partial<Record<BenchmarkArea, number>>; // from benchmark trends (rules K nudge)
   contactBudget?: number | null; // jump contacts left this week from the return program, if active
+  exclude?: string[]; // exercise ids he swapped out today
 }
 
 const ANKLE_LADDERS = ['ankle_mob', 'eversion', 'calf', 'balance', 'hop'];
@@ -155,12 +156,20 @@ const sumMin = (items: PlanItem[]) => items.reduce((a, i) => a + i.est_min, 0);
 
 // ------------------------------------------------------------------ ankle block
 
-function buildAnkleItems(pool: Exercise[], stage: number, minutes: number): PlanItem[] {
+/**
+ * One exercise per ankle ladder. Within the newest stage of a ladder the choice rotates:
+ * the one done longest ago goes first, so the block changes from day to day at the same difficulty.
+ * `lastDone` returns a timestamp, 0 for never done.
+ */
+function buildAnkleItems(pool: Exercise[], stage: number, minutes: number, lastDone: (e: Exercise) => number): PlanItem[] {
   const picks: Exercise[] = [];
   for (const ladder of ANKLE_LADDERS) {
     const cands = pool.filter((e) => e.ladder === ladder && (e.type === 'rehab' || e.type === 'mobility') && e.ankle_stage_min <= stage);
-    cands.sort((a, b) => b.ankle_stage_min - a.ankle_stage_min || a.rung - b.rung); // newest stage first, gentlest rung within it
-    if (cands[0]) picks.push(cands[0]);
+    if (!cands.length) continue;
+    const top = Math.max(...cands.map((e) => e.ankle_stage_min));
+    const tier = cands.filter((e) => e.ankle_stage_min === top);
+    tier.sort((a, b) => lastDone(a) - lastDone(b) || a.rung - b.rung || a.id.localeCompare(b.id));
+    picks.push(tier[0]!);
   }
   const items: PlanItem[] = [];
   for (const ex of picks) {
@@ -293,7 +302,8 @@ export function buildPlan(inp: PlanInput): Plan {
   const lastGame = inp.lastGameAt ?? null;
   const bb = basketballConstraints(learned.settings.basketball_switch, learned.schedule, inp.now, inp.gamesPlayedThisWeek ?? 0, lastGame);
   const fctx: FilterCtx = { context: inp.context, equipment: learned.equipment, ankleStage: stage, bb, heat };
-  const pool = availablePool(inp.lib, fctx);
+  const skipped = new Set(inp.exclude ?? []);
+  const pool = availablePool(inp.lib, fctx).filter((e) => !skipped.has(e.id));
 
   let mode: PlanMode = 'normal';
   if (inp.deload.deload) mode = 'deload';
@@ -368,7 +378,7 @@ function buildBlock(
   const ankleOn = inp.ankleBlockDue;
   if (ankleOn) {
     const mins = left < 20 ? P.ankleBlockMinShort : P.ankleBlockMin;
-    const items = buildAnkleItems(pool, stage, mins);
+    const items = buildAnkleItems(pool, stage, mins, (e) => inp.history[e.id]?.[0]?.at.getTime() ?? 0);
     if (items.length) {
       blocks.push({ title: 'Ankle block', items, est_min: Math.round(sumMin(items)), vigorous: false });
       left -= sumMin(items);
@@ -496,7 +506,7 @@ function buildSpread(
     const items: PlanItem[] = [];
     let left = boutMin;
     if (!ankleDone) {
-      const a = buildAnkleItems(pool.filter((e) => e.snack_ok || !office), stage, Math.min(left, 4));
+      const a = buildAnkleItems(pool.filter((e) => e.snack_ok || !office), stage, Math.min(left, 4), (e) => inp.history[e.id]?.[0]?.at.getTime() ?? 0);
       items.push(...a); left -= sumMin(a); ankleDone = a.length > 0 ? true : ankleDone;
     }
     if (!calm && left >= 2) {

@@ -44,6 +44,7 @@ export function planForToday(app: App, prefs: TodayPrefs, now = new Date()): Tod
     sessionsSinceFailureTest: sessionsSinceFailureTest(logs),
     spreadStillWorks: completion === null || completion >= CONFIG.spread.fallbackCompletionRate,
     gamesPlayedThisWeek: games.thisWeek, lastGameAt: games.lastAt,
+    exclude: prefs.swapped ?? [],
     contactBudget: contactBudget(learned.rtb, stageNow(app, now), state.jumpContacts7d, now),
   });
   return { plan, readiness };

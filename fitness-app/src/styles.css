@@ -59,3 +59,6 @@ button.link { background:none; border:none; color:var(--dim); text-decoration:un
 .tabs a { padding:12px 4px; font-size:.95rem; }
 .statusline { text-align:center; padding:8px 16px 24px; max-width:640px; margin:0 auto; }
 select, input[type=date], input[type=text], input[type=url], input[type=password] { background:var(--card); color:var(--text); border:1px solid #3a4150; border-radius:10px; padding:12px; min-height:44px; font-size:1rem; }
+.itemrow { margin:8px 0; }
+.itemrow .item { margin:0; }
+.swap { margin-top:6px; min-height:44px; }

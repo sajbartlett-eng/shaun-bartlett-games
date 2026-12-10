@@ -69,7 +69,7 @@ export function todayView(app: App, prefs: TodayPrefs, ui: UiState, extra: Today
     ${needsAnkle ? ankleCard() : ''}
     ${needsEquipment ? equipmentCard() : ''}
     ${readinessCard(app, ui, readiness?.band ?? null)}
-    ${planView(plan, app)}
+    ${planView(plan, app, prefs, !extra.draft)}
   </main>`;
 }
 
@@ -148,24 +148,25 @@ function readinessCard(app: App, ui: UiState, band: string | null): string {
 
 // ------------------------------------------------------------ plan
 
-function planView(plan: Plan, app: App): string {
+function planView(plan: Plan, app: App, prefs: TodayPrefs, canSwap: boolean): string {
   const hr = app.learned.settings.heart_rate_device;
   const dumbbellsKnown = app.learned.equipment.confirmed;
   const blocks = plan.blocks.map((b) => `
     <div class="block"><div class="bh"><h3>${esc(b.title)}</h3><span class="dim">about ${b.est_min} min</span></div>
-      ${b.items.map((it) => itemCard(it, hr, dumbbellsKnown)).join('')}</div>`).join('');
+      ${b.items.map((it) => itemCard(it, hr, dumbbellsKnown, canSwap)).join('')}</div>`).join('');
   return `<section class="card plan">
     <h2>Your plan</h2>
     <p class="mode">${esc(modeWords[plan.mode]!)}</p>
     <p class="reason">${esc(plan.reason)}</p>
     ${plan.notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}
     ${blocks || '<p>Nothing fits those settings. Try more time or a different place.</p>'}
-    <p class="dim small">About ${plan.est_total_min} min in total.</p>
+    <p class="dim small">About ${plan.est_total_min} min in total.${canSwap && plan.blocks.length ? ' Not feeling one? Tap Swap and the plan picks something else for the same job.' : ''}</p>
+    ${prefs.swapped?.length ? '<p><button class="chip" data-action="swap-undo">Put swapped exercises back</button></p>' : ''}
     ${plan.blocks.length ? '<button class="primary wide" data-action="start-session">Start session</button>' : ''}
   </section>`;
 }
 
-function itemCard(it: PlanItem, showHr: boolean, _db: boolean): string {
+function itemCard(it: PlanItem, showHr: boolean, _db: boolean, canSwap: boolean): string {
   const ex = byId.get(it.exercise_id)!;
   const load = loadWords(it, usesDumbbell(ex));
   const rest = it.kind === 'cardio' ? '' : restWords(it.rest_s);
@@ -179,9 +180,10 @@ function itemCard(it: PlanItem, showHr: boolean, _db: boolean): string {
     it.load_note ? `<em>${esc(it.load_note)}</em>` : '',
     it.note ? `<em>${esc(it.note)}</em>` : '',
   ].filter(Boolean);
-  return `<a class="item" href="#/exercise/${it.exercise_id}">
+  return `<div class="itemrow"><a class="item" href="#/exercise/${it.exercise_id}">
     <div class="ih"><strong>${esc(it.name)}</strong><span class="dose">${esc(doseWords(it))}</span></div>
-    <div class="lines">${lines.map((l) => `<div>${l}</div>`).join('')}</div></a>`;
+    <div class="lines">${lines.map((l) => `<div>${l}</div>`).join('')}</div></a>
+    ${canSwap ? `<button class="chip swap" data-action="swap" data-val="${it.exercise_id}">Swap this exercise</button>` : ''}</div>`;
 }
 
 // ------------------------------------------------------------ exercise detail

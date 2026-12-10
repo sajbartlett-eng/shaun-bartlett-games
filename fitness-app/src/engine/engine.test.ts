@@ -489,3 +489,66 @@ describe('merge and import', () => {
     expect(_b64.dec(_b64.enc(t))).toBe(t);
   });
 });
+
+// ------------------------------------------------------------------ rotation, swap, split settings
+import { migrate } from '../storage/schema';
+import { readLearned } from './learned';
+
+describe('ankle block rotation', () => {
+  const ankleIds = (p: ReturnType<typeof E.buildPlan>) => p.blocks.filter((b) => b.title === 'Ankle block').flatMap((b) => b.items.map((i) => i.exercise_id));
+  it('changes the exercise within a ladder once one was done recently, at the same stage tier', () => {
+    const base = input({ minutes: 30, learned: { ankleStatus: 'stage3' }, ankleBlockDue: true });
+    const first = ankleIds(E.buildPlan(base));
+    expect(first.length).toBeGreaterThan(1);
+    const next = input({ minutes: 30, learned: { ankleStatus: 'stage3' }, ankleBlockDue: true });
+    next.history = Object.fromEntries(first.map((id) => [id, [{ at: new Date(next.now.getTime() - 86_400_000), sets: [] }]])) as never;
+    const second = ankleIds(E.buildPlan(next));
+    const changed = second.filter((id) => !first.includes(id));
+    expect(changed.length).toBeGreaterThan(0); // a ladder with two or more equal options rotates
+    for (const id of second) expect(byId.get(id)!.ankle_stage_min).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('swap', () => {
+  it('an excluded exercise never shows up and the plan still fits', () => {
+    const base = E.buildPlan(input({ minutes: 45 }));
+    const first = itemsOf(base).find((i) => i.kind === 'strength')!;
+    const inp = input({ minutes: 45 });
+    inp.exclude = [first.exercise_id];
+    const swapped = E.buildPlan(inp);
+    expect(itemsOf(swapped).some((i) => i.exercise_id === first.exercise_id)).toBe(false);
+    expect(itemsOf(swapped).filter((i) => i.kind === 'strength').length).toBeGreaterThan(1);
+    expect(swapped.est_total_min).toBeLessThanOrEqual(50);
+  });
+});
+
+describe('settings are separate saved items', () => {
+  const v1: ExportFile = { schema_version: 1, exported_at: '', logs: [], memory: [
+    { key: 'settings', updated_at: '2026-03-01T00:00:00Z', value: { basketball_switch: true, heart_rate_device: false, heat_source: 'manual', injured_side: 'left',
+      day_defaults: { 1: 'gym', 2: 'home', 3: 'home', 4: 'home', 5: 'office', 6: 'home', 7: 'home' }, can_change_clothes: true } },
+    { key: 'equipment', updated_at: '2026-03-01T00:00:00Z', value: { confirmed: true, dumbbells_kg: [8], has_step: false, has_bench: false, has_band: false, has_doorway_bar: false } },
+  ] as never };
+
+  it('migration splits the old item, keeps every value, drops the old key, and is safe to run twice', () => {
+    const v2 = migrate(v1);
+    expect(v2.schema_version).toBe(2);
+    expect(v2.memory.some((m) => (m.key as string) === 'settings')).toBe(false);
+    const L = readLearned(v2.memory);
+    expect(L.settings.basketball_switch).toBe(true);
+    expect(L.settings.injured_side).toBe('left');
+    expect(L.settings.day_defaults[1]).toBe('gym');
+    expect(L.settings.day_defaults[5]).toBe('office');
+    expect(L.settings.can_change_clothes).toBe(true);
+    expect(L.equipment.dumbbells_kg).toEqual([8]);
+    expect(migrate(v2).memory.length).toBe(v2.memory.length);
+  });
+  it('edits to different settings on two devices both survive a merge', () => {
+    const base = migrate(v1);
+    const phone: ExportFile = { ...base, memory: [...base.memory, { key: 'setting:heart_rate_device', value: true, updated_at: '2026-04-01T00:00:00Z' } as never] };
+    const laptop: ExportFile = { ...base, memory: [...base.memory, { key: 'setting:day_default:3', value: 'gym', updated_at: '2026-04-02T00:00:00Z' } as never] };
+    const L = readLearned(mergeData(phone, laptop).memory);
+    expect(L.settings.heart_rate_device).toBe(true);
+    expect(L.settings.day_defaults[3]).toBe('gym');
+    expect(L.settings.basketball_switch).toBe(true);
+  });
+});

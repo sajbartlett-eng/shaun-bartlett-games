@@ -189,8 +189,13 @@ export type LogKind = LogRecord['kind'];
 
 // ---------- Learned memory (keyed, newest updated_at wins) ----------
 
+// Each setting is its own item, so changing one on the phone and another on the laptop both survive a sync.
+export type SettingField = Exclude<keyof Settings, 'day_defaults'>;
+type SettingMemory =
+  & { [K in SettingField as `setting:${K}`]: Exclude<Settings[K], undefined> }
+  & { [D in 1 | 2 | 3 | 4 | 5 | 6 | 7 as `setting:day_default:${D}`]: DayKind };
+
 type FixedMemory = {
-  settings: Settings;
   equipment: EquipmentInventory;
   ankle_status: AnkleStatus;
   ankle_step_back_until: string; // ISO time, set when pain or swelling forces a step back
@@ -207,7 +212,7 @@ type OpenMemory = {
   [k: `video_clip:${string}`]: string; // exercise id to pasted url
   [k: `load:${string}`]: { load_kg: number; reps: number }; // last working load per exercise
 };
-export type MemoryValueMap = FixedMemory & PerMuscleMemory & PerAreaMemory & OpenMemory;
+export type MemoryValueMap = FixedMemory & SettingMemory & PerMuscleMemory & PerAreaMemory & OpenMemory;
 export type MemoryKey = keyof MemoryValueMap;
 
 export interface MemoryItem<K extends MemoryKey = MemoryKey> {

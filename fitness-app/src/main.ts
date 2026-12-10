@@ -1,6 +1,6 @@
 import './styles.css';
 import { library, validateLibrary } from './data/library';
-import { addLog, loadApp, loadPrefs, remember, savePrefs, uid, type App, type TodayPrefs } from './app/state';
+import { addLog, loadApp, loadPrefs, remember, savePrefs, uid, updateSettings, type App, type TodayPrefs } from './app/state';
 import { cleanClipUrl } from './app/media';
 import { planForToday } from './app/plan';
 import { draftFromPlan, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
@@ -101,7 +101,7 @@ root.addEventListener('click', async (ev) => {
     case 'side': ankleSide = v as 'left' | 'right'; el.parentElement?.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === el)); return;
     case 'ankle':
       await remember(app, 'ankle_status', v as AnkleStatus);
-      if (ankleSide) await remember(app, 'settings', { ...app.learned.settings, injured_side: ankleSide });
+      if (ankleSide) await updateSettings(app, { injured_side: ankleSide });
       return render();
     case 'equipment-save': {
       const weights = (val('db-weights')?.value ?? '').split(/[,\s]+/).map(Number).filter((n) => n > 0);
@@ -120,6 +120,9 @@ root.addEventListener('click', async (ev) => {
       ui.notice = 'Clip saved.';
       return render();
     }
+
+    case 'swap': return setPrefs({ swapped: [...(prefs.swapped ?? []), v] });
+    case 'swap-undo': return setPrefs({ swapped: [] });
 
     // ---- session logging
     case 'start-session': {
@@ -171,7 +174,7 @@ root.addEventListener('click', async (ev) => {
     case 'ag-scale': au.scales[el.dataset.key!] = Number(v); return render();
     case 'ag-swell': au.swelling = v as 'better' | 'same' | 'worse'; return render();
     case 'ag-yn': au.yn[el.dataset.key!] = v === 'yes'; return render();
-    case 'ankle-side': await remember(app, 'settings', { ...app.learned.settings, injured_side: v as 'left' | 'right' }); return render();
+    case 'ankle-side': await updateSettings(app, { injured_side: v as 'left' | 'right' }); return render();
     case 'ankle-set': await remember(app, 'ankle_status', v as AnkleStatus); au.notice = 'Stage updated.'; return render();
     case 'ankle-up': await remember(app, 'ankle_status', v as AnkleStatus); au.notice = 'Moved up. New exercises can now appear in your plan.'; return render();
     case 'paass-clear': {
@@ -213,14 +216,14 @@ root.addEventListener('click', async (ev) => {
       a.click(); URL.revokeObjectURL(a.href);
       return;
     }
-    case 'hr-toggle': await remember(app, 'settings', { ...app.learned.settings, heart_rate_device: !app.learned.settings.heart_rate_device }); return render();
-    case 'clothes-toggle': await remember(app, 'settings', { ...app.learned.settings, can_change_clothes: !app.learned.settings.can_change_clothes }); return render();
-    case 'bb-toggle': await remember(app, 'settings', { ...app.learned.settings, basketball_switch: !app.learned.settings.basketball_switch }); return render();
-    case 'day-default': await remember(app, 'settings', { ...app.learned.settings, day_defaults: { ...app.learned.settings.day_defaults, [i]: v as DayKind } }); return render();
+    case 'hr-toggle': await updateSettings(app, { heart_rate_device: !app.learned.settings.heart_rate_device }); return render();
+    case 'clothes-toggle': await updateSettings(app, { can_change_clothes: !app.learned.settings.can_change_clothes }); return render();
+    case 'bb-toggle': await updateSettings(app, { basketball_switch: !app.learned.settings.basketball_switch }); return render();
+    case 'day-default': await updateSettings(app, { day_defaults: { [i]: v as DayKind } }); return render();
     case 'heat-url-save': {
       const u = (val('heat-url')?.value ?? '').trim();
       if (u && !/^https:\/\//.test(u)) { su.notice = 'The link should start with https.'; return render(); }
-      await remember(app, 'settings', { ...app.learned.settings, heat_tool_url: u });
+      await updateSettings(app, { heat_tool_url: u });
       su.notice = u ? 'Link saved.' : 'Link removed.'; return render();
     }
     case 'bb-add': {

@@ -1,5 +1,5 @@
 import { CONFIG } from '../config';
-import type { MemoryItem, MemoryKey, Muscle, ScheduledGame, Settings, EquipmentInventory, AnkleStatus } from '../types';
+import type { DayKind, MemoryItem, MemoryKey, Muscle, ScheduledGame, Settings, EquipmentInventory, AnkleStatus } from '../types';
 import { DEFAULT_EQUIPMENT } from './equipment';
 
 /** Everything the app has learned or been told, read out of memory items. */
@@ -41,12 +41,13 @@ export const recoveryHoursFor = (m: Muscle, l: Learned) => l.recoveryHours[m] ??
 export function readLearned(items: MemoryItem[]): Learned {
   const out: Learned = {
     recoveryHours: {}, rirBias: {}, loads: {}, equipment: DEFAULT_EQUIPMENT,
-    settings: DEFAULT_SETTINGS, ankleStatus: 'unknown', ankleStepBackUntil: null, schedule: [], rtb: null,
+    settings: { ...DEFAULT_SETTINGS, day_defaults: { ...DEFAULT_SETTINGS.day_defaults } }, ankleStatus: 'unknown', ankleStepBackUntil: null, schedule: [], rtb: null,
   };
   for (const it of items) {
     const k = it.key as MemoryKey;
     const v = it.value as never;
-    if (k === 'settings') out.settings = { ...DEFAULT_SETTINGS, ...(v as Settings) };
+    if (k.startsWith('setting:day_default:')) out.settings.day_defaults[Number(k.slice(20))] = v as DayKind;
+    else if (k.startsWith('setting:')) (out.settings as unknown as Record<string, unknown>)[k.slice(8)] = v;
     else if (k === 'equipment') out.equipment = v as EquipmentInventory;
     else if (k === 'ankle_status') out.ankleStatus = v as AnkleStatus;
     else if (k === 'ankle_step_back_until') out.ankleStepBackUntil = new Date(v as string);

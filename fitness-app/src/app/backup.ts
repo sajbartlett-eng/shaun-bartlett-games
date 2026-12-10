@@ -27,10 +27,11 @@ export async function importMerge(app: App, file: ExportFile): Promise<{ logs: n
   return { logs, memory };
 }
 
+/** Reads a data file and brings an older one up to the current shape. */
 export const parseText = (text: string): ExportFile => {
   let raw: unknown;
   try { raw = JSON.parse(text); } catch { throw new Error('That file is not readable. It should be a .json file exported from this app.'); }
-  return parseExport(raw);
+  return migrate(parseExport(raw));
 };
 
 // ---------- daily snapshots, last 7 ----------
