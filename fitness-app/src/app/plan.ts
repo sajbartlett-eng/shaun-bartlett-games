@@ -2,13 +2,19 @@ import { library } from '../data/library';
 import {
   ankleBlockDue, ankleBlockStats, areaPriorities, areaTrends, buildPlan, buildScorecard, computeTrainingState, daysBelowMean,
   decideDeload, effectiveStage, exerciseHistory, gameStats, returnFactor, sessionsSinceFailureTest, spreadCompletion,
-  todaysReadiness, type Plan, type ReadinessResult, type Scorecard,
+  todaysReadiness, rtbStatus, type Plan, type ReadinessResult, type Scorecard,
 } from '../engine';
 import { CONFIG } from '../config';
 import type { BenchmarkResult, ReadinessLog } from '../types';
 import type { App, TodayPrefs } from './state';
 
 export interface TodayResult { plan: Plan; readiness: ReadinessResult | null }
+
+function contactBudget(rtb: { start: string; active: boolean } | null, stage: number, used: number, now: Date): number | null {
+  const st = rtbStatus(rtb, now, stage as 0 | 1 | 2 | 3 | 4);
+  if (st.state !== 'active' || !st.week) return null;
+  return Math.max(0, st.week.contacts[1] - used);
+}
 
 export const stageNow = (app: App, now = new Date()) =>
   effectiveStage(app.learned.ankleStatus, app.learned.ankleStepBackUntil, now);
@@ -38,6 +44,7 @@ export function planForToday(app: App, prefs: TodayPrefs, now = new Date()): Tod
     sessionsSinceFailureTest: sessionsSinceFailureTest(logs),
     spreadStillWorks: completion === null || completion >= CONFIG.spread.fallbackCompletionRate,
     gamesPlayedThisWeek: games.thisWeek, lastGameAt: games.lastAt,
+    contactBudget: contactBudget(learned.rtb, stageNow(app, now), state.jumpContacts7d, now),
   });
   return { plan, readiness };
 }

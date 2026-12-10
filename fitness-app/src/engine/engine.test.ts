@@ -399,3 +399,51 @@ describe('planner nudges', () => {
     expect(itemsOf(base).length).toBeGreaterThan(0);
   });
 });
+
+// ------------------------------------------------------------------ milestone 5
+import { RTB_WEEKS, nextJumpTarget, rtbStatus } from './rtb';
+
+describe('return to basketball', () => {
+  const start = new Date('2026-12-01T00:00:00Z');
+  const at = (days: number) => new Date(start.getTime() + days * 86_400_000);
+  const prog = { start: start.toISOString(), active: true };
+
+  it('is off until started', () => {
+    expect(rtbStatus(null, at(1), 4).state).toBe('off');
+    expect(rtbStatus({ ...prog, active: false }, at(1), 4).state).toBe('off');
+  });
+  it('blocks below stage 2', () => {
+    expect(rtbStatus(prog, at(1), 1).state).toBe('blocked');
+  });
+  it('follows the calendar when the ankle keeps up', () => {
+    const s = rtbStatus(prog, at(15), 4);
+    expect(s.week?.week).toBe(3);
+    expect(s.heldBack).toBe(false);
+  });
+  it('holds the week back when the ankle lags the calendar', () => {
+    const s = rtbStatus(prog, at(22), 2);
+    expect(s.week?.week).toBe(1);
+    expect(s.heldBack).toBe(true);
+    expect(s.message).toContain('stage 2');
+  });
+  it('finishes after four weeks at stage 4 only', () => {
+    expect(rtbStatus(prog, at(30), 4).state).toBe('finished');
+    expect(rtbStatus(prog, at(30), 3).state).toBe('active');
+  });
+  it('contacts rise 15 percent without a flare-up and hold with one, inside the range', () => {
+    const r = RTB_WEEKS[1]!.contacts;
+    expect(nextJumpTarget(60, true, r)).toBe(69);
+    expect(nextJumpTarget(60, false, r)).toBe(60);
+    expect(nextJumpTarget(98, true, r)).toBe(100);
+    expect(nextJumpTarget(0, true, r)).toBeGreaterThan(0);
+  });
+  it('planner keeps power jumps inside the weekly contact budget', () => {
+    const inp = input({ minutes: 60, learned: { ankleStatus: 'stage4' } });
+    inp.areaPriority = { power: 1 };
+    inp.contactBudget = 12;
+    const contacts = itemsOf(E.buildPlan(inp)).reduce((a, it) => a + (it.jump_contacts ?? 0), 0);
+    expect(contacts).toBeLessThanOrEqual(12);
+    inp.contactBudget = 4; // too little left: no power work at all
+    expect(itemsOf(E.buildPlan(inp)).some((i) => i.kind === 'power')).toBe(false);
+  });
+});

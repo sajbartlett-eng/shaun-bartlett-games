@@ -12,6 +12,7 @@ export interface Learned {
   ankleStatus: AnkleStatus;
   ankleStepBackUntil: Date | null;
   schedule: ScheduledGame[];
+  rtb: { start: string; active: boolean } | null;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -40,7 +41,7 @@ export const recoveryHoursFor = (m: Muscle, l: Learned) => l.recoveryHours[m] ??
 export function readLearned(items: MemoryItem[]): Learned {
   const out: Learned = {
     recoveryHours: {}, rirBias: {}, loads: {}, equipment: DEFAULT_EQUIPMENT,
-    settings: DEFAULT_SETTINGS, ankleStatus: 'unknown', ankleStepBackUntil: null, schedule: [],
+    settings: DEFAULT_SETTINGS, ankleStatus: 'unknown', ankleStepBackUntil: null, schedule: [], rtb: null,
   };
   for (const it of items) {
     const k = it.key as MemoryKey;
@@ -49,6 +50,7 @@ export function readLearned(items: MemoryItem[]): Learned {
     else if (k === 'equipment') out.equipment = v as EquipmentInventory;
     else if (k === 'ankle_status') out.ankleStatus = v as AnkleStatus;
     else if (k === 'ankle_step_back_until') out.ankleStepBackUntil = new Date(v as string);
+    else if (k === 'rtb_program') out.rtb = v as { start: string; active: boolean };
     else if (k === 'basketball_schedule') out.schedule = v as ScheduledGame[];
     else if (k.startsWith('recovery_hours:')) out.recoveryHours[k.slice(15) as Muscle] = v as number;
     else if (k.startsWith('rir_bias:')) out.rirBias[k.slice(9) as Muscle] = v as number;

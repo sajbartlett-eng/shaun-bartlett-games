@@ -54,3 +54,6 @@ button.link { background:none; border:none; color:var(--dim); text-decoration:un
 .pill { border-radius:999px; padding:2px 12px; font-size:.82rem; font-weight:600; background:#334155; }
 .p-on_track { background:#14532d; color:#bbf7d0; } .p-behind { background:#78350f; color:#fde68a; } .p-failing { background:#7f1d1d; color:#fecaca; }
 .p-building { background:#334155; } .p-locked { background:#1e293b; color:var(--dim); }
+.ok { color:#6fd08c; }
+.bad { color:#ff8a7a; }
+.tabs a { padding:12px 4px; font-size:.95rem; }

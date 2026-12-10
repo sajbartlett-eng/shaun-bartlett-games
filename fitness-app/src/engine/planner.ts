@@ -54,6 +54,7 @@ export interface PlanInput {
   gamesPlayedThisWeek?: number;
   lastGameAt?: Date | null;
   areaPriority?: Partial<Record<BenchmarkArea, number>>; // from benchmark trends (rules K nudge)
+  contactBudget?: number | null; // jump contacts left this week from the return program, if active
 }
 
 const ANKLE_LADDERS = ['ankle_mob', 'eversion', 'calf', 'balance', 'hop'];
@@ -406,13 +407,29 @@ function buildBlock(
   // 4. Power first (fresh), then strength
   const strengthItems: PlanItem[] = [];
   const includePower = stage >= CONFIG.ankle.sprintCutPlyoMinStage && bb.plyoAllowed && !bbNoLegs && mode === 'normal'
-    && inp.minutes >= 30 && !office && inp.state.jumpContacts7d < P.powerContactTarget7d * ((inp.areaPriority?.power ?? 0) > 0 ? 2 : 1);
+    && inp.minutes >= 30 && !office
+    && (inp.contactBudget != null ? inp.contactBudget >= 10 : inp.state.jumpContacts7d < P.powerContactTarget7d * ((inp.areaPriority?.power ?? 0) > 0 ? 2 : 1));
   let strengthBudget = strengthMin;
   if (includePower) {
     const cands = pool.filter((e) => e.type === 'power' && e.ankle_stage_min <= stage && !e.patterns.includes('cod'));
     cands.sort((a, b) => a.rung - b.rung);
     const ex = cands[0];
-    if (ex) { const it = powerItem(ex); strengthItems.push(it); strengthBudget -= it.est_min; }
+    if (ex) {
+      const it = powerItem(ex);
+      if (inp.contactBudget != null && it.jump_contacts > inp.contactBudget) {
+        // Return program: keep this week's jump contacts inside the range
+        let per = Math.max(1, it.reps?.[1] ?? 5);
+        if (per > inp.contactBudget) { // even one set is too many: shorten the set instead
+          per = Math.floor(inp.contactBudget);
+          it.reps = [Math.min(it.reps?.[0] ?? per, per), per];
+        }
+        it.sets = Math.max(1, Math.floor(inp.contactBudget / per));
+        it.jump_contacts = it.sets * per;
+        it.est_min = estimateMinutes(ex, it.sets, per, it.rest_s);
+        it.note = 'Jump count is capped by your return-to-basketball plan this week.';
+      }
+      strengthItems.push(it); strengthBudget -= it.est_min;
+    }
   }
   const skip = new Set<string>(ANKLE_LADDERS);
   const sel = pickStrength(inp, pool, {

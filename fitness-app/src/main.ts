@@ -5,12 +5,13 @@ import { cleanClipUrl } from './app/media';
 import { planForToday } from './app/plan';
 import { draftFromPlan, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
 import { pendingSoreness, skipSoreness, type SorenessAsk } from './app/soreness';
-import { learnFromSession } from './engine';
+import { checkStepBack, learnFromSession } from './engine';
 import { clipsView, exerciseView, todayView, type UiState } from './ui/views';
 import { sessionView } from './ui/session';
 import { progressView } from './ui/progress';
 import { checkView } from './ui/check';
-import type { AnkleStatus, BenchmarkResult, EquipmentInventory, MemoryKey, MemoryValueMap, ReadinessLog, SorenessLog } from './types';
+import { ankleView, returnView, type AnkleUi } from './ui/ankle';
+import type { AnkleGateEntry, AnkleStatus, BenchmarkResult, EquipmentInventory, MemoryKey, MemoryValueMap, ReadinessLog, SorenessLog } from './types';
 import { testById } from './engine';
 
 const root = document.getElementById('app')!;
@@ -21,6 +22,7 @@ let sore: SorenessAsk | null = null;
 const ui: UiState = { readinessDraft: {}, anklePain: null, editingReadiness: false, notice: null, sorenessDraft: {} };
 let frameTimer: number | undefined;
 let ankleSide: 'left' | 'right' | null = null;
+const au: AnkleUi = { scales: {}, swelling: null, yn: {}, notice: null };
 
 function render() {
   window.clearInterval(frameTimer);
@@ -29,9 +31,11 @@ function render() {
   else if (hash === '/clips') root.innerHTML = clipsView(app, prefs);
   else if (hash === '/session') root.innerHTML = sessionView(draft);
   else if (hash === '/progress') root.innerHTML = progressView(app);
+  else if (hash === '/ankle') root.innerHTML = ankleView(app, au);
+  else if (hash === '/return') root.innerHTML = returnView(app);
   else if (hash.startsWith('/check')) root.innerHTML = checkView(app, hash.endsWith('full') ? 'full' : 'quick');
   else root.innerHTML = todayView(app, prefs, ui, { draft, sore });
-  ui.notice = null;
+  ui.notice = null; au.notice = null;
   const demo = root.querySelector<HTMLElement>('.demo');
   if (demo?.dataset.frames) {
     const frames = JSON.parse(demo.dataset.frames) as string[];
@@ -146,6 +150,43 @@ root.addEventListener('click', async (ev) => {
       return render();
     }
     case 'sore-skip': await skipSoreness(app, sore!.session.id); ui.sorenessDraft = {}; await refreshSore(); return render();
+
+    // ---- ankle module
+    case 'ag-scale': au.scales[el.dataset.key!] = Number(v); return render();
+    case 'ag-swell': au.swelling = v as 'better' | 'same' | 'worse'; return render();
+    case 'ag-yn': au.yn[el.dataset.key!] = v === 'yes'; return render();
+    case 'ankle-side': await remember(app, 'settings', { ...app.learned.settings, injured_side: v as 'left' | 'right' }); return render();
+    case 'ankle-set': await remember(app, 'ankle_status', v as AnkleStatus); au.notice = 'Stage updated.'; return render();
+    case 'ankle-up': await remember(app, 'ankle_status', v as AnkleStatus); au.notice = 'Moved up. New exercises can now appear in your plan.'; return render();
+    case 'paass-clear': {
+      const ticks = [...root.querySelectorAll<HTMLInputElement>('input.paass')];
+      if (!ticks.length || !ticks.every((t) => t.checked)) { au.notice = 'Tick all five first. A full return needs every one.'; return render(); }
+      await remember(app, 'ankle_status', 'cleared'); au.notice = 'Ankle marked fully cleared. Keep the short ankle block going 2 to 3 times a week.'; return render();
+    }
+    case 'ankle-save': {
+      const pair = (k: string) => {
+        const o: Partial<Record<'left' | 'right', number>> = {};
+        for (const sd of ['left', 'right'] as const) { const x = val(`ag-${k}-${sd}`)?.value; if (x !== undefined && x !== '') o[sd] = Number(x); }
+        return o;
+      };
+      const now = new Date();
+      const rec: AnkleGateEntry = { id: uid(), created_at: now.toISOString(), kind: 'ankle_gate',
+        pain_during: au.scales['pain_during'] ?? null, pain_next_morning: au.scales['pain_next_morning'] ?? null, swelling: au.swelling,
+        knee_to_wall_cm: pair('ktw'), sl_calf_raises: pair('calf'), eyes_closed_balance_s: pair('bal'), hop_distance_cm: pair('hop'), side_hop_count: pair('side'),
+        hop_confident: au.yn['hop_confident'] ?? null, full_practice_ok: au.yn['full_practice_ok'] ?? null };
+      await addLog(app, rec);
+      const dec = checkStepBack(rec, now);
+      if (dec.stepBack && dec.until) {
+        await remember(app, 'ankle_step_back_until', dec.until.toISOString());
+        au.notice = `${dec.reason}. Your plan steps back one stage for 48 hours. That protects the ankle. It is not a setback.`;
+      } else au.notice = 'Check-in saved.';
+      au.scales = {}; au.swelling = null; au.yn = {};
+      return render();
+    }
+    case 'rtb-start': await remember(app, 'rtb_program', { start: new Date().toISOString(), active: true }); return render();
+    case 'rtb-stop':
+      if (confirm('Stop the return-to-basketball plan?')) { await remember(app, 'rtb_program', { start: app.learned.rtb?.start ?? new Date().toISOString(), active: false }); return render(); }
+      return;
 
     // ---- benchmark checks
     case 'check-save': {

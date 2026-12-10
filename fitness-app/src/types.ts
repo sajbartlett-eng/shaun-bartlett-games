@@ -194,6 +194,7 @@ type FixedMemory = {
   ankle_status: AnkleStatus;
   ankle_step_back_until: string; // ISO time, set when pain or swelling forces a step back
   basketball_schedule: ScheduledGame[];
+  rtb_program: { start: string; active: boolean }; // return-to-basketball program
 };
 type PerMuscleMemory =
   & { [M in Muscle as `recovery_hours:${M}`]: number }
