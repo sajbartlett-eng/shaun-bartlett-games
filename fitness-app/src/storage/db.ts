@@ -81,3 +81,41 @@ export async function getAllMemory(db: IDBDatabase): Promise<MemoryItem[]> {
 export async function putMeta(db: IDBDatabase, key: string, value: string): Promise<void> {
   await req(db.transaction('meta', 'readwrite').objectStore('meta').put({ key, value }));
 }
+
+// ---------- Backup, import and snapshots ----------
+
+/** Adds a log only if its id is new. Used by import and sync. */
+export async function putLogIfNew(db: IDBDatabase, record: LogRecord): Promise<boolean> {
+  const store = db.transaction('logs', 'readwrite').objectStore('logs');
+  if (await req(store.getKey(record.id))) return false;
+  await req(store.add(record));
+  return true;
+}
+
+/** Writes a memory item keeping its own updated_at, only if it is newer than what is saved. */
+export async function putMemoryIfNewer(db: IDBDatabase, item: MemoryItem): Promise<boolean> {
+  const store = db.transaction('memory', 'readwrite').objectStore('memory');
+  const cur = (await req(store.get(item.key))) as MemoryItem | undefined;
+  if (cur && Date.parse(cur.updated_at) >= Date.parse(item.updated_at)) return false;
+  await req(store.put(item));
+  return true;
+}
+
+export async function clearData(db: IDBDatabase): Promise<void> {
+  for (const s of ['logs', 'memory', 'snapshots'] as const) await req(db.transaction(s, 'readwrite').objectStore(s).clear());
+  await req(db.transaction('meta', 'readwrite').objectStore('meta').clear());
+}
+
+export interface Snapshot { day: string; saved_at: string; json: string }
+
+export async function putSnapshot(db: IDBDatabase, snap: Snapshot): Promise<void> {
+  await req(db.transaction('snapshots', 'readwrite').objectStore('snapshots').put(snap));
+  const all = (await req(db.transaction('snapshots').objectStore('snapshots').getAll())) as Snapshot[];
+  const old = all.sort((a, b) => b.day.localeCompare(a.day)).slice(CONFIG.storage.snapshotsKept);
+  for (const o of old) await req(db.transaction('snapshots', 'readwrite').objectStore('snapshots').delete(o.day));
+}
+
+export async function getSnapshots(db: IDBDatabase): Promise<Snapshot[]> {
+  const all = (await req(db.transaction('snapshots').objectStore('snapshots').getAll())) as Snapshot[];
+  return all.sort((a, b) => b.day.localeCompare(a.day));
+}

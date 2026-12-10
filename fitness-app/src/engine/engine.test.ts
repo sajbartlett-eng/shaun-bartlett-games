@@ -447,3 +447,45 @@ describe('return to basketball', () => {
     expect(itemsOf(E.buildPlan(inp)).some((i) => i.kind === 'power')).toBe(false);
   });
 });
+
+// ------------------------------------------------------------------ milestone 6
+import { mergeData, addsNothing, parseExport } from './merge';
+import { _b64 } from '../app/sync';
+import type { ExportFile } from '../types';
+
+describe('merge and import', () => {
+  const log = (id: string, at: string) => ({ id, created_at: at, kind: 'readiness', sleep: 3, soreness: 3, stress: 3, energy: 3, ankle_pain: null }) as ExportFile['logs'][number];
+  const file = (logs: ExportFile['logs'], memory: ExportFile['memory']): ExportFile => ({ schema_version: 1, exported_at: '', logs, memory });
+  const mem = (key: string, value: unknown, at: string) => ({ key, value, updated_at: at }) as ExportFile['memory'][number];
+
+  it('unions logs by id and never doubles them', () => {
+    const a = file([log('1', '2026-01-01T00:00:00Z'), log('2', '2026-01-02T00:00:00Z')], []);
+    const b = file([log('2', '2026-01-02T00:00:00Z'), log('3', '2026-01-03T00:00:00Z')], []);
+    const m = mergeData(a, b);
+    expect(m.logs.map((l) => l.id)).toEqual(['1', '2', '3']);
+  });
+  it('memory takes the newer updated_at in either direction', () => {
+    const a = file([], [mem('recovery_hours:quads', 60, '2026-02-01T00:00:00Z'), mem('ankle_status', 'stage2', '2026-01-01T00:00:00Z')]);
+    const b = file([], [mem('recovery_hours:quads', 54, '2026-01-15T00:00:00Z'), mem('ankle_status', 'stage3', '2026-03-01T00:00:00Z')]);
+    for (const m of [mergeData(a, b), mergeData(b, a)]) {
+      expect(m.memory.find((x) => x.key === 'recovery_hours:quads')!.value).toBe(60);
+      expect(m.memory.find((x) => x.key === 'ankle_status')!.value).toBe('stage3');
+    }
+  });
+  it('knows when the other side has nothing new', () => {
+    const a = file([log('1', '2026-01-01T00:00:00Z')], [mem('x', 1, '2026-01-01T00:00:00Z')]);
+    expect(addsNothing(a, file([], [mem('x', 0, '2025-01-01T00:00:00Z')]))).toBe(true);
+    expect(addsNothing(a, file([log('9', '2026-01-09T00:00:00Z')], []))).toBe(false);
+    expect(addsNothing(a, file([], [mem('x', 2, '2026-06-01T00:00:00Z')]))).toBe(false);
+  });
+  it('rejects damaged files with a plain message and accepts good ones', () => {
+    expect(() => parseExport(null)).toThrow(/data file/);
+    expect(() => parseExport({ schema_version: 1, logs: [{ id: 5 }], memory: [] })).toThrow(/damaged/);
+    expect(() => parseExport({ schema_version: 1, logs: [], memory: [{ key: 'a', updated_at: 'nope' }] })).toThrow(/damaged/);
+    expect(parseExport(file([log('1', '2026-01-01T00:00:00Z')], [])).logs).toHaveLength(1);
+  });
+  it('base64 round trips non-ASCII text for the GitHub file', () => {
+    const t = JSON.stringify({ n: 'café ✓ knee' });
+    expect(_b64.dec(_b64.enc(t))).toBe(t);
+  });
+});

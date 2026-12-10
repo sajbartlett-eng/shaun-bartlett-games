@@ -10,9 +10,14 @@ import { clipsView, exerciseView, todayView, type UiState } from './ui/views';
 import { sessionView } from './ui/session';
 import { progressView } from './ui/progress';
 import { checkView } from './ui/check';
+import { settingsView, statusLine, type SettingsData, type SettingsUi } from './ui/settings';
+import { dailySnapshot, exportAll, importMerge, listSnapshots, parseText, resetEverything, restoreSnapshot } from './app/backup';
+import { disconnect, getConnection, lastSynced, saveConnection, syncNow } from './app/sync';
+import { getMeta } from './storage/db';
 import { ankleView, returnView, type AnkleUi } from './ui/ankle';
-import type { AnkleGateEntry, AnkleStatus, BenchmarkResult, EquipmentInventory, MemoryKey, MemoryValueMap, ReadinessLog, SorenessLog } from './types';
+import type { AnkleGateEntry, AnkleStatus, DayKind, ScheduledGame, BenchmarkResult, EquipmentInventory, MemoryKey, MemoryValueMap, ReadinessLog, SorenessLog } from './types';
 import { testById } from './engine';
+import { esc } from './ui/words';
 
 const root = document.getElementById('app')!;
 let app: App;
@@ -22,6 +27,14 @@ let sore: SorenessAsk | null = null;
 const ui: UiState = { readinessDraft: {}, anklePain: null, editingReadiness: false, notice: null, sorenessDraft: {} };
 let frameTimer: number | undefined;
 let ankleSide: 'left' | 'right' | null = null;
+const su: SettingsUi = { notice: null, syncMsg: null, busy: false };
+let sdata: SettingsData = { lastSaved: null, lastSynced: null, syncRepo: null, snapshots: [] };
+async function refreshSettings() {
+  const c = await getConnection(app);
+  sdata = { lastSaved: (await getMeta(app.db, 'last_saved')) ?? null, lastSynced: (await lastSynced(app)) || null, syncRepo: c?.repo ?? null, snapshots: await listSnapshots(app) };
+  const el = document.getElementById('status');
+  if (el) el.textContent = statusLine(sdata, app.persistent);
+}
 const au: AnkleUi = { scales: {}, swelling: null, yn: {}, notice: null };
 
 function render() {
@@ -31,11 +44,14 @@ function render() {
   else if (hash === '/clips') root.innerHTML = clipsView(app, prefs);
   else if (hash === '/session') root.innerHTML = sessionView(draft);
   else if (hash === '/progress') root.innerHTML = progressView(app);
+  else if (hash === '/settings') root.innerHTML = settingsView(app, su, sdata);
   else if (hash === '/ankle') root.innerHTML = ankleView(app, au);
   else if (hash === '/return') root.innerHTML = returnView(app);
   else if (hash.startsWith('/check')) root.innerHTML = checkView(app, hash.endsWith('full') ? 'full' : 'quick');
   else root.innerHTML = todayView(app, prefs, ui, { draft, sore });
-  ui.notice = null; au.notice = null;
+  ui.notice = null; au.notice = null; su.notice = null;
+  root.insertAdjacentHTML('beforeend', `<p id="status" class="dim small statusline">${esc(statusLine(sdata, app.persistent))}</p>`);
+  void refreshSettings();
   const demo = root.querySelector<HTMLElement>('.demo');
   if (demo?.dataset.frames) {
     const frames = JSON.parse(demo.dataset.frames) as string[];
@@ -188,6 +204,71 @@ root.addEventListener('click', async (ev) => {
       if (confirm('Stop the return-to-basketball plan?')) { await remember(app, 'rtb_program', { start: app.learned.rtb?.start ?? new Date().toISOString(), active: false }); return render(); }
       return;
 
+    // ---- settings
+    case 'export': {
+      const blob = new Blob([JSON.stringify(exportAll(app), null, 1)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `daily-exercise-data-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click(); URL.revokeObjectURL(a.href);
+      return;
+    }
+    case 'hr-toggle': await remember(app, 'settings', { ...app.learned.settings, heart_rate_device: !app.learned.settings.heart_rate_device }); return render();
+    case 'clothes-toggle': await remember(app, 'settings', { ...app.learned.settings, can_change_clothes: !app.learned.settings.can_change_clothes }); return render();
+    case 'bb-toggle': await remember(app, 'settings', { ...app.learned.settings, basketball_switch: !app.learned.settings.basketball_switch }); return render();
+    case 'day-default': await remember(app, 'settings', { ...app.learned.settings, day_defaults: { ...app.learned.settings.day_defaults, [i]: v as DayKind } }); return render();
+    case 'heat-url-save': {
+      const u = (val('heat-url')?.value ?? '').trim();
+      if (u && !/^https:\/\//.test(u)) { su.notice = 'The link should start with https.'; return render(); }
+      await remember(app, 'settings', { ...app.learned.settings, heat_tool_url: u });
+      su.notice = u ? 'Link saved.' : 'Link removed.'; return render();
+    }
+    case 'bb-add': {
+      const date = val('bb-date')?.value;
+      const type = (document.getElementById('bb-type') as HTMLSelectElement).value as ScheduledGame['type'];
+      if (!date) { su.notice = 'Pick a date first.'; return render(); }
+      await remember(app, 'basketball_schedule', [...app.learned.schedule, { date, type }]);
+      return render();
+    }
+    case 'bb-remove': {
+      const sorted = [...app.learned.schedule].sort((a, c) => a.date.localeCompare(c.date));
+      sorted.splice(i, 1);
+      await remember(app, 'basketball_schedule', sorted); return render();
+    }
+    case 'bb-played': {
+      const sorted = [...app.learned.schedule].sort((a, c) => a.date.localeCompare(c.date));
+      const g = sorted.splice(i, 1)[0]!;
+      await addLog(app, { id: uid(), created_at: new Date().toISOString(), kind: 'game', date: g.date, type: g.type, duration_min: 60, legs_sore_next_morning: null, legs_sore_two_days: null });
+      await remember(app, 'basketball_schedule', sorted);
+      su.notice = 'Logged. Plans will treat your legs as worked.'; return render();
+    }
+    case 'sync-connect': {
+      try { await saveConnection(app, val('sync-repo')?.value ?? '', val('sync-token')?.value ?? ''); }
+      catch (e) { su.notice = (e as Error).message; return render(); }
+      su.busy = true; su.syncMsg = 'Syncing'; await refreshSettings(); render();
+      const r = await syncNow(app); su.busy = false; su.syncMsg = r.message;
+      if (!r.ok) { su.notice = 'Connected, but the first sync did not finish.'; }
+      prefs = await loadPrefs(app); await refreshSettings(); return render();
+    }
+    case 'sync-now': {
+      su.busy = true; su.syncMsg = 'Syncing'; render();
+      const r = await syncNow(app); su.busy = false; su.syncMsg = r.message;
+      prefs = await loadPrefs(app); await refreshSettings(); return render();
+    }
+    case 'sync-off': await disconnect(app); su.syncMsg = 'Disconnected. Your data stays on this device.'; await refreshSettings(); return render();
+    case 'snap-restore': {
+      const snap = sdata.snapshots.find((x) => x.day === v);
+      if (snap && confirm(`Replace what is on this device with the backup from ${v}? Anything newer than that is lost.`)) {
+        await restoreSnapshot(app, snap); prefs = await loadPrefs(app); su.notice = 'Backup restored.'; await refreshSettings(); return render();
+      }
+      return;
+    }
+    case 'reset':
+      if (confirm('Delete everything on this device? Logs, learned memory, settings and your sync connection.') && confirm('Really delete it all? This cannot be undone.')) {
+        await resetEverything(app); prefs = await loadPrefs(app); draft = null; sore = null; su.syncMsg = null; su.notice = 'Everything was reset.'; await refreshSettings(); return render();
+      }
+      return;
+
     // ---- benchmark checks
     case 'check-save': {
       const results: BenchmarkResult[] = [];
@@ -209,6 +290,15 @@ root.addEventListener('click', async (ev) => {
 
 root.addEventListener('change', async (ev) => {
   const el = ev.target as HTMLInputElement;
+  if (el.dataset.change === 'import') {
+    const f = el.files?.[0]; if (!f) return; const text = await f.text(); el.value = '';
+    try {
+      const r = await importMerge(app, parseText(text));
+      prefs = await loadPrefs(app);
+      su.notice = r.logs || r.memory ? `Imported. ${r.logs} new log entries and ${r.memory} newer learned items were added.` : 'Imported. Nothing was new, so nothing changed.';
+    } catch (e) { su.notice = (e as Error).message; }
+    await refreshSettings(); return render();
+  }
   if (el.dataset.change === 'minutes') {
     const n = Math.round(Number(el.value));
     if (n >= 5 && n <= 180) void setPrefs({ minutes: n });
@@ -223,7 +313,14 @@ root.addEventListener('change', async (ev) => {
   }
 });
 
-window.addEventListener('hashchange', async () => { await refreshSore(); render(); });
+window.addEventListener('hashchange', async () => { await refreshSore(); await refreshSettings(); render(); });
+
+async function autoSync() {
+  if (!sdata.syncRepo || !navigator.onLine) return;
+  const r = await syncNow(app);
+  su.syncMsg = r.message;
+  if (r.ok) { prefs = await loadPrefs(app); await refreshSettings(); if (!draft) render(); } else await refreshSettings();
+}
 
 async function start() {
   const problems = validateLibrary(library);
@@ -232,8 +329,11 @@ async function start() {
     prefs = await loadPrefs(app);
     draft = await loadDraft(app);
     await refreshSore();
+    await dailySnapshot(app);
+    await refreshSettings();
     if (problems.length) ui.notice = problems.join(' ');
     render();
+    void autoSync();
   } catch (err) {
     root.innerHTML = `<main><h1>Daily Exercise</h1><div class="card">Saving is not available here: ${(err as Error).message}</div></main>`;
   }

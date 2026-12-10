@@ -6,12 +6,13 @@ import { scorecardNow } from '../app/plan';
 import type { BenchmarkResult, Muscle } from '../types';
 import { esc, muscleWord } from './words';
 
-export const tabs = (active: 'today' | 'progress' | 'ankle' | 'clips') => `
+export const tabs = (active: 'today' | 'progress' | 'ankle' | 'clips' | 'settings') => `
   <nav class="tabs">
     <a href="#/" class="${active === 'today' ? 'on' : ''}">Today</a>
     <a href="#/progress" class="${active === 'progress' ? 'on' : ''}">Progress</a>
     <a href="#/ankle" class="${active === 'ankle' ? 'on' : ''}">Ankle</a>
-    <a href="#/clips" class="${active === 'clips' ? 'on' : ''}">Vet clips</a>
+    <a href="#/clips" class="${active === 'clips' ? 'on' : ''}">Clips</a>
+    <a href="#/settings" class="${active === 'settings' ? 'on' : ''}">Settings</a>
   </nav>`;
 
 const STATUS_WORD: Record<string, string> = { on_track: 'On track', behind: 'Behind', failing: 'Failing', building: 'Building', locked: 'Locked' };

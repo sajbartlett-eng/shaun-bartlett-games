@@ -75,6 +75,7 @@ export interface Settings {
   basketball_switch: boolean;
   heart_rate_device: boolean; // reveals hr fields when true
   heat_source: 'manual';
+  heat_tool_url?: string; // Sports Heat Tool link he pastes, shown beside the heat selector
   injured_side: Side | null;
   day_defaults: Record<number, DayKind>; // weekday 1 (Mon) to 7 (Sun)
   can_change_clothes: boolean;

@@ -8,6 +8,7 @@ import type { App, TodayPrefs } from '../app/state';
 import { tabs, verdictBanner } from './progress';
 import { scorecardNow } from '../app/plan';
 import { checkDue } from '../engine';
+import { HEAT_SEARCH_URL } from './settings';
 import type { Draft } from '../app/session';
 import { doneCounts } from '../app/session';
 import type { SorenessAsk } from '../app/soreness';
@@ -59,6 +60,7 @@ export function todayView(app: App, prefs: TodayPrefs, ui: UiState, extra: Today
 
       <h2>Heat today</h2>
       <div class="row">${(['low', 'moderate', 'high', 'extreme'] as const).map((h) => chip('heat', h, h[0]!.toUpperCase() + h.slice(1), prefs.heat === h)).join('')}</div>
+      <p class="dim small"><a href="${esc(app.learned.settings.heat_tool_url || HEAT_SEARCH_URL)}" target="_blank" rel="noopener">Check the Sports Heat Tool</a></p>
     </section>
 
     ${draftCard(extra.draft)}
