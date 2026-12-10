@@ -49,3 +49,32 @@ export function todaysReadiness(logs: LogRecord[], now: Date): ReadinessResult |
   return today ? assessReadiness(today, all, now) : null;
 }
 
+
+const REHAB_LADDERS = new Set(['ankle_mob', 'eversion', 'calf', 'balance', 'hop']);
+
+/** Ankle block history from session logs: blocks this calendar week and days since the last one. */
+export function ankleBlockStats(logs: LogRecord[], lib: { exercises: { id: string; ladder: string; type: string }[] }, now: Date) {
+  const rehab = new Set(lib.exercises.filter((e) => e.type === 'rehab' && REHAB_LADDERS.has(e.ladder)).map((e) => e.id));
+  const weekStart = startOfWeek(now);
+  let thisWeek = 0;
+  let last: Date | null = null;
+  for (const l of logs) {
+    if (l.kind !== 'session' || !l.sets.some((s) => s.done && rehab.has(s.exercise_id))) continue;
+    const at = new Date(l.created_at);
+    if (at >= weekStart) thisWeek++;
+    if (!last || at > last) last = at;
+  }
+  return { blocksThisWeek: thisWeek, daysSince: last ? (now.getTime() - last.getTime()) / DAY : null };
+}
+
+/** Share of planned bouts completed over the last 3 weeks, or null with no spread history. */
+export function spreadCompletion(logs: LogRecord[], now: Date): number | null {
+  let planned = 0, done = 0;
+  for (const l of logs) {
+    if (l.kind !== 'session' || l.format !== 'spread' || l.bouts_planned === null) continue;
+    if (now.getTime() - new Date(l.created_at).getTime() > 21 * DAY) continue;
+    planned += l.bouts_planned;
+    done += l.bouts_done ?? 0;
+  }
+  return planned === 0 ? null : done / planned;
+}

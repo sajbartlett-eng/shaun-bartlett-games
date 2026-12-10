@@ -133,15 +133,16 @@ function rehabItem(ex: Exercise, sets = 2): PlanItem {
 function cardioItem(ex: Exercise, minutes: number, effortCap: number | null, volumeFactor: number, heatNote: string | null): PlanItem {
   const it = baseItem(ex, 'cardio');
   const [rlo, rhi] = ex.rpe_target ?? [4, 5];
+  const capped = effortCap !== null && effortCap < rlo;
   const effort = effortCap !== null ? Math.min(rhi, effortCap) : Math.round((rlo + rhi) / 2);
   const dur = ex.duration_min ?? [10, 60];
-  const mins = Math.round(clamp(minutes * volumeFactor, dur[0] * volumeFactor, dur[1]));
+  const mins = Math.max(1, Math.round(Math.min(minutes * volumeFactor, dur[1])));
   it.unit = 'minutes';
   it.reps = null;
   it.minutes = mins;
   it.effort = effort;
-  it.effort_cue = effortCap !== null && effortCap < rlo ? `Brisk but not sweaty. Effort about ${effort} out of 10.` : `Effort about ${effort} out of 10.`;
-  it.talk_test = ex.talk_test ?? null;
+  it.effort_cue = capped ? 'Brisk but not sweaty.' : effort >= CONFIG.weekly.vigorousEffortMin ? 'Hard. You should only manage a few words.' : 'Easy and steady. You could chat in full sentences.';
+  it.talk_test = capped ? 'Short sentences' : ex.talk_test ?? null;
   it.rest_s = 0;
   it.est_min = mins;
   it.note = heatNote;
@@ -156,7 +157,7 @@ function buildAnkleItems(pool: Exercise[], stage: number, minutes: number): Plan
   const picks: Exercise[] = [];
   for (const ladder of ANKLE_LADDERS) {
     const cands = pool.filter((e) => e.ladder === ladder && (e.type === 'rehab' || e.type === 'mobility') && e.ankle_stage_min <= stage);
-    cands.sort((a, b) => b.ankle_stage_min - a.ankle_stage_min || b.rung - a.rung);
+    cands.sort((a, b) => b.ankle_stage_min - a.ankle_stage_min || a.rung - b.rung); // newest stage first, gentlest rung within it
     if (cands[0]) picks.push(cands[0]);
   }
   const items: PlanItem[] = [];
@@ -231,7 +232,8 @@ function chooseCardio(inp: PlanInput, pool: Exercise[], minutes: number, mode: P
   if (wantHard) {
     const four = byId('intervals_4x4');
     const tt = byId('intervals_30_30');
-    const pick = minutes >= 35 && four ? four : tt ?? four;
+    const fits = (e?: Exercise) => (e && minutes * heat.intervalVolumeFactor >= (e.duration_min?.[0] ?? 0) ? e : undefined);
+    const pick = (minutes >= 35 ? fits(four) : undefined) ?? fits(tt) ?? fits(four);
     if (pick) return cardioItem(pick, minutes, null, heat.intervalVolumeFactor, heatNote);
   }
   const order = office ? ['brisk_walk_snack', 'stairs_snack', 'walk_z2']
@@ -449,9 +451,11 @@ function buildSpread(
       const ex = pref.map((id) => snackCardio.find((e) => e.id === id)).find(Boolean) ?? snackCardio[0]!;
       const walkOnly = heat.outdoorOk === false && isOutdoor(ex);
       if (!walkOnly) {
-        const c = cardioItem(ex, boutMin, cap, 1, heat.notes[0] ?? null);
-        c.minutes = Math.round(boutMin); c.est_min = c.minutes;
-        blocks.push({ title: `Bout ${i + 1}: quick effort`, items: [c], est_min: c.est_min, vigorous: c.effort >= CONFIG.weekly.vigorousEffortMin });
+        const dur = ex.duration_min ?? [2, 3];
+        const c = cardioItem(ex, Math.min(dur[1], boutMin), cap, 1, heat.notes[0] ?? null);
+        const rounds = Math.max(1, Math.round((boutMin + 1) / ((c.minutes ?? 1) + 1)));
+        c.sets = rounds; c.est_min = rounds * (c.minutes ?? 1) + (rounds - 1);
+        blocks.push({ title: `Bout ${i + 1}: ${c.effort >= CONFIG.weekly.vigorousEffortMin ? 'hard effort' : c.effort <= 4 ? 'easy walk' : 'brisk effort'}`, items: [c], est_min: c.est_min, vigorous: c.effort >= CONFIG.weekly.vigorousEffortMin });
         continue;
       }
     }

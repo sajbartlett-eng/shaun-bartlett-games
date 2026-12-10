@@ -19,7 +19,7 @@ export const DEFAULT_SETTINGS: Settings = {
   heart_rate_device: CONFIG.defaults.heartRateDevice,
   heat_source: 'manual',
   injured_side: null,
-  day_defaults: { 1: 'home', 2: 'home', 3: 'gym', 4: 'home', 5: 'home', 6: 'home', 7: 'home' },
+  day_defaults: { 1: 'home', 2: 'home', 3: 'home', 4: 'home', 5: 'home', 6: 'home', 7: 'home' }, // he marks gym and office days
   can_change_clothes: false,
 };
 

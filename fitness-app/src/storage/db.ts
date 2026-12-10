@@ -73,3 +73,11 @@ export async function getMeta(db: IDBDatabase, key: string): Promise<string | un
   const row = (await req(db.transaction('meta').objectStore('meta').get(key))) as { value: string } | undefined;
   return row?.value;
 }
+
+export async function getAllMemory(db: IDBDatabase): Promise<MemoryItem[]> {
+  return req(db.transaction('memory').objectStore('memory').getAll());
+}
+
+export async function putMeta(db: IDBDatabase, key: string, value: string): Promise<void> {
+  await req(db.transaction('meta', 'readwrite').objectStore('meta').put({ key, value }));
+}

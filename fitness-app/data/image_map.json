@@ -1,0 +1,277 @@
+{
+ "goblet_squat": {
+  "id": "Goblet_Squat",
+  "n": 2
+ },
+ "heels_elevated_goblet_squat": null,
+ "bw_squat": {
+  "id": "Bodyweight_Squat",
+  "n": 2
+ },
+ "wall_sit": null,
+ "back_squat": {
+  "id": "Barbell_Squat",
+  "n": 2
+ },
+ "leg_press": {
+  "id": "Leg_Press",
+  "n": 2
+ },
+ "db_rdl": {
+  "id": "Stiff-Legged_Dumbbell_Deadlift",
+  "n": 2
+ },
+ "sl_rdl": null,
+ "barbell_rdl": {
+  "id": "Romanian_Deadlift",
+  "n": 2
+ },
+ "trap_bar_deadlift": {
+  "id": "Trap_Bar_Deadlift",
+  "n": 2
+ },
+ "hip_thrust": {
+  "id": "Barbell_Hip_Thrust",
+  "n": 2
+ },
+ "db_hip_thrust": {
+  "id": "Barbell_Hip_Thrust",
+  "n": 2
+ },
+ "glute_bridge": {
+  "id": "Butt_Lift_Bridge",
+  "n": 2
+ },
+ "sl_glute_bridge": {
+  "id": "Single_Leg_Glute_Bridge",
+  "n": 2
+ },
+ "bw_split_squat": {
+  "id": "Split_Squat_with_Dumbbells",
+  "n": 2
+ },
+ "reverse_lunge": {
+  "id": "Dumbbell_Rear_Lunge",
+  "n": 2
+ },
+ "step_up": {
+  "id": "Dumbbell_Step_Ups",
+  "n": 2
+ },
+ "rfe_split_squat": null,
+ "walking_lunge": {
+  "id": "Bodyweight_Walking_Lunge",
+  "n": 2
+ },
+ "step_down": null,
+ "incline_push_up": {
+  "id": "Incline_Push-Up",
+  "n": 2
+ },
+ "push_up": {
+  "id": "Pushups",
+  "n": 2
+ },
+ "deficit_push_up": null,
+ "db_bench_press": {
+  "id": "Dumbbell_Bench_Press",
+  "n": 2
+ },
+ "barbell_bench": {
+  "id": "Barbell_Bench_Press_-_Medium_Grip",
+  "n": 2
+ },
+ "machine_chest_press": {
+  "id": "Machine_Bench_Press",
+  "n": 2
+ },
+ "one_arm_db_row": {
+  "id": "One-Arm_Dumbbell_Row",
+  "n": 2
+ },
+ "chest_supported_db_row": {
+  "id": "Dumbbell_Incline_Row",
+  "n": 2
+ },
+ "cable_row": {
+  "id": "Seated_Cable_Rows",
+  "n": 2
+ },
+ "chest_supported_row_machine": null,
+ "doorframe_isometric_row": null,
+ "db_shoulder_press": {
+  "id": "Dumbbell_Shoulder_Press",
+  "n": 2
+ },
+ "barbell_ohp": {
+  "id": "Barbell_Shoulder_Press",
+  "n": 2
+ },
+ "landmine_press": null,
+ "pike_push_up": null,
+ "db_lateral_raise": {
+  "id": "Side_Lateral_Raise",
+  "n": 2
+ },
+ "pull_up": {
+  "id": "Pullups",
+  "n": 2
+ },
+ "lat_pulldown": {
+  "id": "Wide-Grip_Lat_Pulldown",
+  "n": 2
+ },
+ "db_pullover": {
+  "id": "Bent-Arm_Dumbbell_Pullover",
+  "n": 2
+ },
+ "suitcase_carry": null,
+ "farmer_carry": {
+  "id": "Farmers_Walk",
+  "n": 2
+ },
+ "plank": {
+  "id": "Plank",
+  "n": 2
+ },
+ "side_plank": {
+  "id": "Side_Bridge",
+  "n": 2
+ },
+ "dead_bug": {
+  "id": "Dead_Bug",
+  "n": 2
+ },
+ "bird_dog": null,
+ "renegade_row": {
+  "id": "Alternating_Renegade_Row",
+  "n": 2
+ },
+ "pallof_press": {
+  "id": "Pallof_Press",
+  "n": 2
+ },
+ "cable_chop": {
+  "id": "Standing_Cable_Wood_Chop",
+  "n": 2
+ },
+ "ab_wheel": {
+  "id": "Ab_Roller",
+  "n": 2
+ },
+ "double_calf_raise": {
+  "id": "Standing_Calf_Raises",
+  "n": 2
+ },
+ "sl_calf_raise_step": null,
+ "sl_calf_raise_bent": null,
+ "db_sl_calf_raise": {
+  "id": "Standing_Dumbbell_Calf_Raise",
+  "n": 2
+ },
+ "standing_calf_machine": {
+  "id": "Standing_Calf_Raises",
+  "n": 2
+ },
+ "seated_calf_raise": {
+  "id": "Seated_Calf_Raise",
+  "n": 2
+ },
+ "isometric_eversion_wall": null,
+ "banded_eversion": null,
+ "ankle_alphabet": {
+  "id": "Ankle_Circles",
+  "n": 2
+ },
+ "knee_to_wall": null,
+ "side_lying_er": {
+  "id": "External_Rotation",
+  "n": 2
+ },
+ "prone_ytw": null,
+ "wall_slides": null,
+ "face_pull": {
+  "id": "Face_Pull",
+  "n": 2
+ },
+ "db_curl": {
+  "id": "Dumbbell_Bicep_Curl",
+  "n": 2
+ },
+ "db_triceps_ext": {
+  "id": "Standing_Dumbbell_Triceps_Extension",
+  "n": 2
+ },
+ "cable_pushdown": {
+  "id": "Triceps_Pushdown",
+  "n": 2
+ },
+ "pogo_jumps": null,
+ "broad_jump": null,
+ "db_jump_squat": {
+  "id": "Weighted_Jump_Squat",
+  "n": 2
+ },
+ "db_push_press": {
+  "id": "Push_Press",
+  "n": 2
+ },
+ "med_ball_throw": {
+  "id": "Medicine_Ball_Scoop_Throw",
+  "n": 2
+ },
+ "trap_bar_jump": null,
+ "skips": null,
+ "sl_balance_open": null,
+ "sl_balance_closed": null,
+ "sl_balance_soft": null,
+ "sl_balance_catch": null,
+ "star_excursion": null,
+ "hop_forward_sl": {
+  "id": "Single-Leg_Hop_Progression",
+  "n": 2
+ },
+ "hop_lateral": {
+  "id": "Single-Leg_Lateral_Hop",
+  "n": 2
+ },
+ "side_hop_test": null,
+ "lateral_bound": {
+  "id": "Lateral_Bound",
+  "n": 2
+ },
+ "lateral_shuffle": null,
+ "cut_drill": null,
+ "deceleration_drill": null,
+ "hip_flexor_stretch": {
+  "id": "Kneeling_Hip_Flexor",
+  "n": 2
+ },
+ "thoracic_rotation": null,
+ "walk_z2": {
+  "id": "Walking_Treadmill",
+  "n": 2
+ },
+ "bike_z2": {
+  "id": "Recumbent_Bike",
+  "n": 2
+ },
+ "run_z2": {
+  "id": "Running_Treadmill",
+  "n": 2
+ },
+ "stairs_snack": null,
+ "brisk_walk_snack": null,
+ "intervals_4x4": {
+  "id": "Recumbent_Bike",
+  "n": 2
+ },
+ "intervals_30_30": null,
+ "threshold_2x10": null,
+ "sprint_intervals": null,
+ "rower_intervals": {
+  "id": "Rowing_Stationary",
+  "n": 2
+ },
+ "court_conditioning": null
+}

@@ -212,6 +212,14 @@ describe('planner', () => {
     }
     for (const b of p.blocks) expect(b.est_min).toBeLessThanOrEqual(9);
   });
+  it('plans never run over the time asked (small allowance), at every preset and place', () => {
+    for (const context of ['home', 'office', 'gym'] as const)
+      for (const format of ['block', 'spread'] as const)
+        for (const minutes of [10, 20, 30, 45, 60, 90]) {
+          const p = E.buildPlan(input({ context, format, minutes, learned: { ankleStatus: 'stage2' }, ankleBlockDue: true }));
+          expect(p.est_total_min, `${context} ${format} ${minutes}`).toBeLessThanOrEqual(minutes + 3);
+        }
+  });
   it('spread falls back to a block when completion has been low', () => {
     const p = E.buildPlan(input({ format: 'spread', spreadStillWorks: false }));
     expect(p.format).toBe('block');
