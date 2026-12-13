@@ -10,6 +10,9 @@ from common import (BOLD, GREY, NAVY, RED, REG, RULE, cut_line, fold_line,
 W, H = A4
 HALF = 420.9449
 CUT_STOP_X = 451  # where each vote-panel cut ends and the fold line begins
+SLOT_W = (W - CUT_STOP_X) / 7  # equal vote spaces; space 1 ends at the sheet edge
+FOOTER_H = 75.94488
+SECTION_H = (HALF - FOOTER_H) / 4  # equal round sections so old versions fold flat
 
 FOOTER = [
     "REWRITE  KEEP / BETTER / TWIST the visible version, then fold it behind.",
@@ -22,7 +25,8 @@ FOOTER = [
 
 
 def round_section(c, y0, k):
-    b = y0 + 400.9449 - 87 * (k - 1)
+    top = y0 + HALF - SECTION_H * (k - 1)
+    b = top - (SECTION_H - 64)  # section bottom sits at b - 64
     text(c, 17, b, f"ROUND {k}", BOLD, 10)
     text(c, 95, b, "Writer initials: ______", REG, 8.1)
     if k == 1:
@@ -46,15 +50,18 @@ def round_section(c, y0, k):
     text(c, 455, b - 12, "Initials = Back; X = reject.", REG, 6.7, GREY)
     text(c, 455, b - 23, "Rightmost open space; fold to hide.", REG, 6.3, GREY)
     for i in range(7):
-        x = 456 + 18.2 * i
+        x = CUT_STOP_X + SLOT_W * i
         c.setStrokeColor(RULE)
         c.setLineWidth(0.5)
-        c.line(x, b - 41, x + 15, b - 41)
-        text(c, x + 4, b - 54, str(7 - i), REG, 6.7, GREY)
-        if i < 6:
-            # fold line between vote spaces: dashed
-            fold_line(c, 473 + 18.2 * i, b - 59, 473 + 18.2 * i, b - 32,
-                      width=0.6, dash=(2.2, 1.6))
+        c.line(x + 3, b - 41, x + SLOT_W - 3, b - 41)
+        c.setFillColor(GREY)
+        c.setFont(REG, 6.7)
+        c.drawCentredString(x + SLOT_W / 2, b - 54, str(7 - i))
+        if i:
+            # fold line between vote spaces: dashed, every space equal width
+            # (kept below the panel text; a tick at the top edge lines the fold up)
+            fold_line(c, x, b - 64, x, b - 32, width=0.6, dash=(2.2, 1.6))
+            fold_line(c, x, top - 5, x, top, width=0.6, dash=(2.2, 1.6))
 
     # section boundary: dashed fold across the writing area,
     # solid cut under the vote panel from the right edge to the stop mark
@@ -62,7 +69,7 @@ def round_section(c, y0, k):
     fold_line(c, 0, y, CUT_STOP_X, y, width=0.5, dash=(3, 3))
     cut_line(c, CUT_STOP_X, W, y)
     stop_mark(c, CUT_STOP_X, y)
-    scissors(c, 587, y, size=7.5, direction=-1)
+    scissors(c, W - 7, y, size=7.5, direction=-1)
 
 
 def footer(c, y0):

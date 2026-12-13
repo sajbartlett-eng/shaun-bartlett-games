@@ -100,40 +100,47 @@ class VoteStrip(Flowable):
 
     def draw(self):
         c = self.canv
-        stop_x = 4
-        sx = stop_x + 5
-        step = 18.2
+        stop_x = 4                    # cut ends here; the panel stays attached
+        step = 18.2                   # every space is the same width
+        edge = stop_x + step * 7      # space 1 ends at the sheet edge
         base = 4                      # cut line height
-        right = sx + step * 7 - 2
-        # cut along the bottom: solid, scissors at the right edge, stop at left
-        cut_line(c, stop_x, right + 12, base)
+        # sheet edge
+        c.setStrokeColor(NAVY)
+        c.setLineWidth(0.9)
+        c.line(edge, base, edge, base + 32)
+        # cut along the bottom: solid, scissors at the sheet edge, stop at left
+        cut_line(c, stop_x, edge, base)
         stop_mark(c, stop_x, base, h=7, label=False)
-        scissors(c, right + 10, base, size=7, direction=-1)
+        scissors(c, edge - 4.5, base, size=7, direction=-1)
         for i in range(7):
-            x = sx + step * i
+            x = stop_x + step * i
             c.setStrokeColor(RULE)
             c.setLineWidth(0.5)
-            c.line(x, base + 23, x + 15, base + 23)
-            text(c, x + 4, base + 10, str(7 - i), REG, 6.7, GREY)
-            if i < 6:
-                fold_line(c, x + 17, base + 5, x + 17, base + 32, width=0.6, dash=(2.2, 1.6))
+            c.line(x + 2, base + 23, x + step - 2, base + 23)
+            c.setFillColor(GREY)
+            c.setFont(REG, 6.7)
+            c.drawCentredString(x + step / 2, base + 10, str(7 - i))
+            if i:
+                fold_line(c, x, base + 1, x, base + 32, width=0.6, dash=(2.2, 1.6))
         # slot 1 = AB (a Back), slot 2 = X (a reject)
-        text(c, sx + step * 6 + 1.5, base + 25, "AB", BOLD, 7.4, NAVY)
-        text(c, sx + step * 5 + 4.5, base + 25, "X", BOLD, 7.4, NAVY)
+        c.setFillColor(NAVY)
+        c.setFont(BOLD, 7.4)
+        c.drawCentredString(stop_x + step * 6.5, base + 25, "AB")
+        c.drawCentredString(stop_x + step * 5.5, base + 25, "X")
         # fills right to left
         ay = base + 35
-        arrow(c, sx + step * 6 + 10, ay, sx + step * 3, ay, color=NAVY, width=0.7, head=3)
-        text(c, sx + 1, ay - 2.3, "fills right to left", REG, 6.6, NAVY)
+        arrow(c, stop_x + step * 6.5, ay, stop_x + step * 3.5, ay, color=NAVY, width=0.7, head=3)
+        text(c, stop_x + 1, ay - 2.3, "fills right to left", REG, 6.6, NAVY)
         # fold behind: curved arrow from slot 1 round to the back
         c.setStrokeColor(RED)
         c.setLineWidth(0.8)
-        x_a = sx + step * 6 + 12
         p = c.beginPath()
-        p.moveTo(x_a, base + 34)
-        p.curveTo(x_a + 18, base + 38, x_a + 20, base + 16, x_a + 7, base + 15)
+        p.moveTo(edge - 3, base + 34)
+        p.curveTo(edge + 15, base + 38, edge + 17, base + 18, edge + 4, base + 17)
         c.drawPath(p, stroke=1, fill=0)
-        arrowhead(c, x_a + 4.5, base + 15.2, math.pi + 0.08, 3.0)
-        lx = right + 28
+        arrowhead(c, edge + 1.5, base + 17.2, math.pi + 0.08, 3.0)
+        right = edge
+        lx = right + 24
         text(c, lx, base + 22, "fold behind", BOLD, 6.8, RED)
         # key
         c.setStrokeColor(RED)
@@ -169,7 +176,7 @@ class FoldSide(Flowable):
         c.setLineWidth(1.8)
         r = (top - back) / 2
         c.arc(x_fold - r, back, x_fold + r, top, 90, 180)
-        c.line(x_fold, back, 118, back)
+        c.line(x_fold, back, 150, back)  # same length as the face-up section
         text(c, x_fold + 4, top + 5, "this round, face up", BOLD, 6.8, NAVY)
         text(c, 156, top + 5, "rounds to come", REG, 6.4, GREY)
         text(c, x_fold + 4, back - 9.5, "old version hidden behind", BOLD, 6.8, RED)
