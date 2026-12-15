@@ -1,0 +1,696 @@
+{
+ "ab_wheel": {
+  "suggest": {
+   "yt": "_BHKT60P6bc",
+   "title": "Strengthening the core: Ab Wheel",
+   "secs": 55
+  }
+ },
+ "ankle_alphabet": {
+  "suggest": {
+   "yt": "vHMJ0zgrsFU",
+   "title": "The \"alphabet exercise\" for foot and ankle strength",
+   "secs": 30
+  }
+ },
+ "back_squat": {
+  "video": {
+   "file": "demos/vid/back_squat.mp4",
+   "secs": 14,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "banded_eversion": {
+  "suggest": {
+   "yt": "QFgPY6oJWcA",
+   "title": "Ankle exercise - ankle eversion with band",
+   "secs": 27
+  }
+ },
+ "barbell_bench": {
+  "video": {
+   "file": "demos/vid/barbell_bench.mp4",
+   "secs": 9,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "barbell_ohp": {
+  "video": {
+   "file": "demos/vid/barbell_ohp.mp4",
+   "secs": 8,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "barbell_rdl": {
+  "video": {
+   "file": "demos/vid/db_rdl.mp4",
+   "secs": 13,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0",
+   "note": "Shows the same movement with dumbbells. Hold a barbell instead."
+  },
+  "suggest": {
+   "yt": "7j-2w4-P14I",
+   "title": "Romanian Deadlift | Nuffield Health",
+   "secs": 42
+  }
+ },
+ "bird_dog": {
+  "image": {
+   "file": "demos/img/bird_dog.jpg",
+   "credit": "Picture by Settebello via wger.de, CC BY-SA 4.0"
+  },
+  "suggest": {
+   "yt": "QABW99qPiNM",
+   "title": "Bird Dog Exercise | Improve Your Core and Balance",
+   "secs": 79
+  }
+ },
+ "brisk_walk_snack": {
+  "image_note": "Shows a treadmill. Any brisk walk works."
+ },
+ "broad_jump": {
+  "suggest": {
+   "yt": "7Du1KbwCdUk",
+   "title": "How To Do A BROAD JUMP | Exercise Demonstration Video and Guide",
+   "secs": 46
+  }
+ },
+ "bw_split_squat": {
+  "suggest": {
+   "yt": "hXpGSa5HYqY",
+   "title": "How to do a SPLIT SQUAT",
+   "secs": 25
+  }
+ },
+ "bw_squat": {
+  "suggest": {
+   "yt": "8uoaYwS6iFM",
+   "title": "Squat (Bodyweight) | Fit for the 500 | IU Health Sports Performance",
+   "secs": 70
+  }
+ },
+ "cable_chop": {
+  "suggest": {
+   "yt": "PCQCwP1Xy0g",
+   "title": "How to perform a Cable Wood Chop",
+   "secs": 63
+  }
+ },
+ "cable_pushdown": {
+  "video": {
+   "file": "demos/vid/cable_pushdown.mp4",
+   "secs": 7,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "cable_row": {
+  "video": {
+   "file": "demos/vid/cable_row.mp4",
+   "secs": 12,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "chest_supported_db_row": {
+  "suggest": {
+   "yt": "tZUYS7X50so",
+   "title": "Incline Dumbbell Row",
+   "secs": 18
+  }
+ },
+ "chest_supported_row_machine": {
+  "video": {
+   "file": "demos/vid/chest_supported_row_machine.mp4",
+   "secs": 6,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0",
+   "note": "Shows a seated row machine with a chest pad."
+  },
+  "image": {
+   "file": "demos/img/chest_supported_row_machine.jpg",
+   "credit": "Picture by barry via wger.de, CC BY-SA 4.0",
+   "note": "Shows a seated row machine."
+  }
+ },
+ "court_conditioning": {
+  "suggest": {
+   "yt": "6XYSqfInJFU",
+   "title": "Basketball Suicide Sprint Test",
+   "secs": 35
+  }
+ },
+ "cut_drill": {
+  "image_note": "Shows a sprint around a cone. Same plant and go.",
+  "suggest": {
+   "yt": "q5-rZQ2Fi-o",
+   "title": "North Carolina State 45º Cuts",
+   "secs": 82
+  }
+ },
+ "db_bench_press": {
+  "video": {
+   "file": "demos/vid/db_bench_press.mp4",
+   "secs": 11,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "db_curl": {
+  "video": {
+   "file": "demos/vid/db_curl.mp4",
+   "secs": 11,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "db_hip_thrust": {
+  "suggest": {
+   "yt": "29OfN4ztW_g",
+   "title": "Dumbbell Hip Thrust (FULL TUTORIAL) - Glute Exercises for Beginners",
+   "secs": 81
+  }
+ },
+ "db_jump_squat": {
+  "suggest": {
+   "yt": "XOTO2qWRy9U",
+   "title": "Dumbbell Jump Squat | Exercise Guide",
+   "secs": 65
+  }
+ },
+ "db_lateral_raise": {
+  "video": {
+   "file": "demos/vid/db_lateral_raise.mp4",
+   "secs": 18,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "db_pullover": {
+  "video": {
+   "file": "demos/vid/db_pullover.mp4",
+   "secs": 13,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "db_push_press": {
+  "suggest": {
+   "yt": "sElIkjcfyNY",
+   "title": "Dumbbell Push Press - How To",
+   "secs": 24
+  }
+ },
+ "db_rdl": {
+  "video": {
+   "file": "demos/vid/db_rdl.mp4",
+   "secs": 13,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "db_shoulder_press": {
+  "video": {
+   "file": "demos/vid/db_shoulder_press.mp4",
+   "secs": 8,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "db_sl_calf_raise": {
+  "suggest": {
+   "yt": "ElcvJ0kjt6c",
+   "title": "Single Leg Calf Raise Tutorial - Proper Form and Technique",
+   "secs": 31
+  }
+ },
+ "db_triceps_ext": {
+  "video": {
+   "file": "demos/vid/db_triceps_ext.mp4",
+   "secs": 17,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "dead_bug": {
+  "suggest": {
+   "yt": "GbSC02oU3To",
+   "title": "How to Do a Dead Bug: A Guide from Physical Therapists",
+   "secs": 73
+  }
+ },
+ "deceleration_drill": {
+  "suggest": {
+   "yt": "CRIgM8L5ObM",
+   "title": "Athletic Agility Series - Deceleration Drills (STOP ON A DIME)",
+   "secs": 50
+  }
+ },
+ "deficit_push_up": {
+  "suggest": {
+   "yt": "Yj469b23S70",
+   "title": "Deficit Pushups",
+   "secs": 27
+  }
+ },
+ "doorframe_isometric_row": {
+  "image_note": "Shows a bar row. In a doorframe, hold the frame and lean back, then hold still.",
+  "suggest": {
+   "yt": "r8NzhNe9Res",
+   "title": "Door Frame Rows",
+   "secs": 67
+  }
+ },
+ "double_calf_raise": {
+  "suggest": {
+   "yt": "Og5Sle5DEkc",
+   "title": "Double Leg Calf Raise Tutorial - Proper Form and Technique",
+   "secs": 29
+  }
+ },
+ "face_pull": {
+  "video": {
+   "file": "demos/vid/face_pull.mp4",
+   "secs": 9,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "farmer_carry": {
+  "suggest": {
+   "yt": "8OtwXwrJizk",
+   "title": "How To Do A Farmer's Walk (Farmer's Carry)",
+   "secs": 16
+  }
+ },
+ "glute_bridge": {
+  "suggest": {
+   "yt": "PhTDzR0TpZs",
+   "title": "How to Do a Glute Bridge Exercise: A Guide from Physical Therapists",
+   "secs": 54
+  }
+ },
+ "goblet_squat": {
+  "suggest": {
+   "yt": "RA6WYx10GCY",
+   "title": "Goblet Squat    Bodyweight",
+   "secs": 60
+  }
+ },
+ "heels_elevated_goblet_squat": {
+  "image_note": "Shows a flat-foot goblet squat. Put your heels on a plate or wedge.",
+  "suggest": {
+   "yt": "GPzRf3sfpbU",
+   "title": "Heels Elevated Goblet Squat",
+   "secs": 24
+  }
+ },
+ "hip_flexor_stretch": {
+  "suggest": {
+   "yt": "DXuStgWuJV8",
+   "title": "How to do a hip flexor stretch | Bupa Health",
+   "secs": 38
+  }
+ },
+ "hip_thrust": {
+  "video": {
+   "file": "demos/vid/hip_thrust.mp4",
+   "secs": 26,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "hop_forward_sl": {
+  "suggest": {
+   "yt": "qfXmAW44548",
+   "title": "Single Leg Forward Hop And Stick",
+   "secs": 7
+  }
+ },
+ "hop_lateral": {
+  "suggest": {
+   "yt": "bqbZqxqs8tY",
+   "title": "Lateral Hops",
+   "secs": 26
+  }
+ },
+ "incline_push_up": {
+  "suggest": {
+   "yt": "Me9bHFAxnCs",
+   "title": "How to do an Incline Pushup | Tiger Fitness",
+   "secs": 37
+  }
+ },
+ "intervals_30_30": {
+  "image_note": "Shows a bike. Use any cardio machine or run."
+ },
+ "isometric_eversion_wall": {
+  "suggest": {
+   "yt": "mFscuqXqovk",
+   "title": "Isometric ankle exercises",
+   "secs": 33
+  }
+ },
+ "knee_to_wall": {
+  "image": {
+   "file": "demos/img/knee_to_wall.jpg",
+   "credit": "Picture by Davidgj32 via wger.de, CC BY-SA 4.0"
+  },
+  "suggest": {
+   "yt": "DE3jJMtkk9g",
+   "title": "Knee to Wall Ankle Mobilization | Strength Training Form Video | Meggy in Motion",
+   "secs": 11
+  }
+ },
+ "landmine_press": {
+  "suggest": {
+   "yt": "qFXojXa-RCU",
+   "title": "Landmine Press for Shoulder health (DO THEM NOW)",
+   "secs": 72
+  }
+ },
+ "lat_pulldown": {
+  "video": {
+   "file": "demos/vid/lat_pulldown.mp4",
+   "secs": 19,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "lateral_bound": {
+  "suggest": {
+   "yt": "soqQy4dzEts",
+   "title": "How To Lateral Bound",
+   "secs": 9
+  }
+ },
+ "lateral_shuffle": {
+  "suggest": {
+   "yt": "mziPKITnPeQ",
+   "title": "How To Do a Lateral Shuffle",
+   "secs": 61
+  }
+ },
+ "leg_press": {
+  "video": {
+   "file": "demos/vid/leg_press.mp4",
+   "secs": 18,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "machine_chest_press": {
+  "video": {
+   "file": "demos/vid/machine_chest_press.mp4",
+   "secs": 25,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "med_ball_throw": {
+  "suggest": {
+   "yt": "Jo2on0-YBPM",
+   "title": "How to Do a Med Ball Chest Pass",
+   "secs": 35
+  }
+ },
+ "one_arm_db_row": {
+  "video": {
+   "file": "demos/vid/one_arm_db_row.mp4",
+   "secs": 23,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "pallof_press": {
+  "suggest": {
+   "yt": "nFspBRHke4w",
+   "title": "Pallof Press",
+   "secs": 28
+  }
+ },
+ "pike_push_up": {
+  "image": {
+   "file": "demos/img/pike_push_up.jpg",
+   "credit": "Picture via wger.de, CC BY-SA 4.0"
+  },
+  "suggest": {
+   "yt": "XckEEwa1BPI",
+   "title": "How to do a Pike Push-Up",
+   "secs": 17
+  }
+ },
+ "plank": {
+  "suggest": {
+   "yt": "pvIjsG5Svck",
+   "title": "Core Exercise: Plank",
+   "secs": 66
+  }
+ },
+ "pogo_jumps": {
+  "image_note": "Shows rope jumping. Same quick bounces, no rope needed.",
+  "suggest": {
+   "yt": "j0nl5dWuqN4",
+   "title": "Pogo Jumps Tutorial - Proper Form and Technique",
+   "secs": 28
+  }
+ },
+ "prone_ytw": {
+  "suggest": {
+   "yt": "QdGTI4Lshg4",
+   "title": "Prone Y T W",
+   "secs": 31
+  }
+ },
+ "pull_up": {
+  "video": {
+   "file": "demos/vid/pull_up.mp4",
+   "secs": 19,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "push_up": {
+  "suggest": {
+   "yt": "qusk7g3e2MM",
+   "title": "Perfect Push-up",
+   "secs": 120
+  }
+ },
+ "renegade_row": {
+  "suggest": {
+   "yt": "wTqlJ0aoJlM",
+   "title": "Renegade Row: Core & Back Builder",
+   "secs": 62
+  }
+ },
+ "reverse_lunge": {
+  "video": {
+   "file": "demos/vid/reverse_lunge.mp4",
+   "secs": 17,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0",
+   "note": "Shows a standing lunge stepping forward. Step backward instead."
+  }
+ },
+ "rfe_split_squat": {
+  "video": {
+   "file": "demos/vid/rfe_split_squat.mp4",
+   "secs": 19,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  },
+  "image": {
+   "file": "demos/img/rfe_split_squat.jpg",
+   "credit": "Picture by AlucardEvil40 via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "rower_intervals": {
+  "suggest": {
+   "yt": "4zWu1yuJ0_g",
+   "title": "Correct Rowing Machine Technique, Improve Your Rowing  | Concept2",
+   "secs": 114
+  }
+ },
+ "seated_calf_raise": {
+  "video": {
+   "file": "demos/vid/seated_calf_raise.mp4",
+   "secs": 21,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "side_hop_test": {
+  "image_note": "Shows two-foot hops over a cone. The test is on one leg over two lines.",
+  "suggest": {
+   "yt": "xHNAGaT_3ME",
+   "title": "Side Hop Test",
+   "secs": 69
+  }
+ },
+ "side_lying_er": {
+  "suggest": {
+   "yt": "v5bPOsQbq7g",
+   "title": "Side Lying External Rotation",
+   "secs": 42
+  }
+ },
+ "side_plank": {
+  "suggest": {
+   "yt": "N_s9em1xTqU",
+   "title": "Core Exercise: Side Plank",
+   "secs": 71
+  }
+ },
+ "skips": {
+  "suggest": {
+   "yt": "A7r6yCpmSrA",
+   "title": "How to Do A-Skip - B-Skip with Proper Form- Find Your Stride with Coach John Smith",
+   "secs": 70
+  }
+ },
+ "sl_balance_catch": {
+  "suggest": {
+   "yt": "Wqwk-kyH0po",
+   "title": "Balance Drill - Single Leg Throw & Catch 1 ball",
+   "secs": 26
+  }
+ },
+ "sl_balance_closed": {
+  "suggest": {
+   "yt": "zApChixB2MQ",
+   "title": "Balance exercise One leg stand eyes closed",
+   "secs": 37
+  }
+ },
+ "sl_balance_open": {
+  "suggest": {
+   "yt": "7SF7AYh2_Yw",
+   "title": "Single Leg Balance Exercise",
+   "secs": 57
+  }
+ },
+ "sl_balance_soft": {
+  "suggest": {
+   "yt": "T6Dc8ewTJ9A",
+   "title": "Single Leg Balance Progression",
+   "secs": 64
+  }
+ },
+ "sl_calf_raise_bent": {
+  "image": {
+   "file": "demos/img/sl_calf_raise_step.jpg",
+   "credit": "Picture by clafal via wger.de, CC BY-SA 4.0",
+   "note": "Shows both legs, knees straight. Do it on one leg with the knee bent."
+  },
+  "suggest": {
+   "yt": "NcMjGCO_-J0",
+   "title": "Bent Knee Calf Raise Exercise Tutorial - Proper Form and Technique",
+   "secs": 58
+  }
+ },
+ "sl_calf_raise_step": {
+  "image": {
+   "file": "demos/img/sl_calf_raise_step.jpg",
+   "credit": "Picture by clafal via wger.de, CC BY-SA 4.0",
+   "note": "Shows both legs on a step. Do it on one leg."
+  },
+  "suggest": {
+   "yt": "PGzcmhEsFdw",
+   "title": "Calf Raises - Importance of Straight and Bent Knee Versions!",
+   "secs": 113
+  }
+ },
+ "sl_glute_bridge": {
+  "suggest": {
+   "yt": "AVAXhy6pl7o",
+   "title": "Strengthening Exercise for ACL: Single Leg Bridge",
+   "secs": 27
+  }
+ },
+ "sl_rdl": {
+  "image": {
+   "file": "demos/img/sl_rdl.jpg",
+   "credit": "Picture by Tierrasverdes via wger.de, CC BY-SA 4.0"
+  },
+  "suggest": {
+   "yt": "SuNgD0x2U6U",
+   "title": "Single Leg Kettlebell Romanian Deadlift: Proper Form",
+   "secs": 63
+  }
+ },
+ "sprint_intervals": {
+  "suggest": {
+   "yt": "3Du0OiBJz0Y",
+   "title": "TOP 5 SPRINT MECHANIC DRILLS | SPEED TRAINING FOR ATHLETES",
+   "secs": 82
+  }
+ },
+ "stairs_snack": {
+  "image_note": "Shows a stair machine. Real stairs work the same."
+ },
+ "standing_calf_machine": {
+  "video": {
+   "file": "demos/vid/standing_calf_machine.mp4",
+   "secs": 17,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "star_excursion": {
+  "suggest": {
+   "yt": "UoMSMdMKfBY",
+   "title": "Star Excursion Balance Exercise",
+   "secs": 55
+  }
+ },
+ "step_down": {
+  "suggest": {
+   "yt": "SZXOPRVP1Oc",
+   "title": "Eccentric Step Downs",
+   "secs": 21
+  }
+ },
+ "step_up": {
+  "suggest": {
+   "yt": "7AtIjR-QqVA",
+   "title": "Dumbbell Step Ups - Leg Exercise - Bodybuilding.com",
+   "secs": 48
+  }
+ },
+ "suitcase_carry": {
+  "suggest": {
+   "yt": "3RKKnZhhelE",
+   "title": "How to Perform A Suitcase Carry",
+   "secs": 19
+  }
+ },
+ "thoracic_rotation": {
+  "suggest": {
+   "yt": "YMswmjk7Qj4",
+   "title": "Thoracic Rotation  Open Book",
+   "secs": 57
+  }
+ },
+ "threshold_2x10": {
+  "image_note": "Shows a bike. Use any cardio machine or run."
+ },
+ "trap_bar_deadlift": {
+  "suggest": {
+   "yt": "a7sQPZsmxvA",
+   "title": "Master Trap Bar Deadlifts with Perfect Form",
+   "secs": 119
+  }
+ },
+ "trap_bar_jump": {
+  "suggest": {
+   "yt": "rZGkx5PaZSM",
+   "title": "Trap Bar Jumps",
+   "secs": 21
+  }
+ },
+ "walking_lunge": {
+  "video": {
+   "file": "demos/vid/walking_lunge.mp4",
+   "secs": 14,
+   "credit": "Video by Goulart via wger.de, CC BY-SA 4.0"
+  }
+ },
+ "wall_sit": {
+  "image": {
+   "file": "demos/img/wall_sit.jpg",
+   "credit": "Picture by Tierrasverdes via wger.de, CC BY-SA 4.0"
+  },
+  "suggest": {
+   "yt": "cWTZ8Am1Ee0",
+   "title": "How to Do a Wall Sit Exercise | 30 Seconds | MedBridge",
+   "secs": 28
+  }
+ },
+ "wall_slides": {
+  "suggest": {
+   "yt": "tWDGEyMWv10",
+   "title": "Easy fix for rounded shoulders - Scapula Wall Slides #mobility",
+   "secs": 51
+  }
+ }
+}

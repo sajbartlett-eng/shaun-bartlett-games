@@ -15,7 +15,8 @@ export function swPlugin() {
     apply: 'build',
     configResolved(c) { outDir = c.build.outDir; },
     closeBundle() {
-      const files = walk(outDir).filter((f) => !f.endsWith('sw.js'));
+      // Demo videos are fetched only when tapped, so they stay out of the install download.
+      const files = walk(outDir).filter((f) => !f.endsWith('sw.js') && !f.endsWith('.mp4'));
       const hash = createHash('sha1');
       for (const f of files.sort()) { hash.update(relative(outDir, f)); hash.update(readFileSync(f)); }
       const urls = ['./', ...files.map((f) => relative(outDir, f).split(sep).join('/'))];

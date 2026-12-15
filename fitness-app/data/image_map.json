@@ -3,7 +3,10 @@
   "id": "Goblet_Squat",
   "n": 2
  },
- "heels_elevated_goblet_squat": null,
+ "heels_elevated_goblet_squat": {
+  "id": "Goblet_Squat",
+  "n": 2
+ },
  "bw_squat": {
   "id": "Bodyweight_Squat",
   "n": 2
@@ -98,7 +101,10 @@
   "n": 2
  },
  "chest_supported_row_machine": null,
- "doorframe_isometric_row": null,
+ "doorframe_isometric_row": {
+  "id": "Inverted_Row",
+  "n": 2
+ },
  "db_shoulder_press": {
   "id": "Dumbbell_Shoulder_Press",
   "n": 2
@@ -206,8 +212,14 @@
   "id": "Triceps_Pushdown",
   "n": 2
  },
- "pogo_jumps": null,
- "broad_jump": null,
+ "pogo_jumps": {
+  "id": "Rope_Jumping",
+  "n": 2
+ },
+ "broad_jump": {
+  "id": "Standing_Long_Jump",
+  "n": 2
+ },
  "db_jump_squat": {
   "id": "Weighted_Jump_Squat",
   "n": 2
@@ -221,7 +233,10 @@
   "n": 2
  },
  "trap_bar_jump": null,
- "skips": null,
+ "skips": {
+  "id": "Fast_Skipping",
+  "n": 2
+ },
  "sl_balance_open": null,
  "sl_balance_closed": null,
  "sl_balance_soft": null,
@@ -235,13 +250,19 @@
   "id": "Single-Leg_Lateral_Hop",
   "n": 2
  },
- "side_hop_test": null,
+ "side_hop_test": {
+  "id": "Lateral_Cone_Hops",
+  "n": 2
+ },
  "lateral_bound": {
   "id": "Lateral_Bound",
   "n": 2
  },
  "lateral_shuffle": null,
- "cut_drill": null,
+ "cut_drill": {
+  "id": "Single-Cone_Sprint_Drill",
+  "n": 2
+ },
  "deceleration_drill": null,
  "hip_flexor_stretch": {
   "id": "Kneeling_Hip_Flexor",
@@ -260,14 +281,26 @@
   "id": "Running_Treadmill",
   "n": 2
  },
- "stairs_snack": null,
- "brisk_walk_snack": null,
+ "stairs_snack": {
+  "id": "Stairmaster",
+  "n": 2
+ },
+ "brisk_walk_snack": {
+  "id": "Walking_Treadmill",
+  "n": 2
+ },
  "intervals_4x4": {
   "id": "Recumbent_Bike",
   "n": 2
  },
- "intervals_30_30": null,
- "threshold_2x10": null,
+ "intervals_30_30": {
+  "id": "Bicycling_Stationary",
+  "n": 2
+ },
+ "threshold_2x10": {
+  "id": "Bicycling_Stationary",
+  "n": 2
+ },
  "sprint_intervals": null,
  "rower_intervals": {
   "id": "Rowing_Stationary",

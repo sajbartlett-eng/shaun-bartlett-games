@@ -2,7 +2,7 @@ import './styles.css';
 import { registerServiceWorker } from './pwa';
 import { library, validateLibrary } from './data/library';
 import { addLog, loadApp, loadPrefs, remember, savePrefs, uid, updateSettings, type App, type TodayPrefs } from './app/state';
-import { cleanClipUrl } from './app/media';
+import { cleanClipUrl, suggestedClip } from './app/media';
 import { planForToday } from './app/plan';
 import { draftFromPlan, flatItems, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
 import { pendingSoreness, skipSoreness, type SorenessAsk } from './app/soreness';
@@ -119,6 +119,14 @@ root.addEventListener('click', async (ev) => {
       if (!url) { ui.notice = 'That does not look like a web link. Paste the full link starting with https.'; return render(); }
       await remember(app, `video_clip:${v}`, url);
       ui.notice = 'Clip saved.';
+      return render();
+    }
+
+    case 'clip-use': {
+      const s = suggestedClip(v);
+      if (!s) return;
+      await remember(app, `video_clip:${v}`, s.url);
+      ui.notice = 'Clip kept. It now shows as your clip.';
       return render();
     }
 

@@ -72,6 +72,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.hostname === IMAGE_HOST) return void event.respondWith(imageFirst(req));
   if (url.origin !== self.location.origin) return; // GitHub sync and anything else: straight to the network
+  if (url.pathname.endsWith('.mp4')) return; // demo videos stream from the network (range requests do not suit the cache)
   if (req.mode === 'navigate') return void event.respondWith(networkFirstPage(req));
   event.respondWith(cacheFirst(req));
 });

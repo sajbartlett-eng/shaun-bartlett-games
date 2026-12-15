@@ -2,7 +2,7 @@ import { byId, library } from '../data/library';
 import { CONFIG } from '../config';
 import type { Plan, PlanItem } from '../engine';
 import { usesDumbbell } from '../engine';
-import { imageUrls, plainSearch, shortDemoSearch } from '../app/media';
+import { clipLength, demoVideo, imageInfo, imageUrls, plainSearch, shortDemoSearch, suggestedClip } from '../app/media';
 import { planForToday } from '../app/plan';
 import type { App, TodayPrefs } from '../app/state';
 import { tabs, verdictBanner } from './progress';
@@ -193,15 +193,13 @@ function itemCard(it: PlanItem, showHr: boolean, _db: boolean, canSwap: boolean)
 export function exerciseView(app: App, id: string): string {
   const ex = byId.get(id);
   if (!ex) return `${nav('today')}<main><p>That exercise was not found.</p><a href="#/">Back</a></main>`;
-  const imgs = imageUrls(id);
   const clip = app.memory.get(`video_clip:${id}`)?.value as string | undefined;
   const muscles = [...ex.primary.map((m) => `<strong>${muscleWord(m)}</strong>`), ...ex.secondary.map(muscleWord)].join(', ');
   return `${nav('today')}
   <main>
     <p><a href="#/">&larr; Back to today</a></p>
     <h1>${esc(ex.name)}</h1>
-    ${imgs.length ? `<div class="demo" data-frames='${esc(JSON.stringify(imgs))}'><img src="${imgs[0]}" alt="${esc(ex.name)} demonstration" /></div>
-      <p class="dim small">Pictures from the free-exercise-db project.</p>` : '<div class="card dim">No picture for this one yet. Use the demo search below.</div>'}
+    ${demoMedia(id, ex.name) || '<div class="card dim">No picture for this one yet. Use the demo links below.</div>'}
     <section class="card">
       <p class="big">${esc(plain(id, ex.cue).what)}</p>
       ${plain(id, ex.cue).how.length ? `<h3>How to do it</h3><ol class="how">${plain(id, ex.cue).how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}
@@ -212,11 +210,32 @@ export function exerciseView(app: App, id: string): string {
     <section class="card">
       <h2>Short demo</h2>
       ${clip ? `<p><a class="btn" href="${esc(clip)}" target="_blank" rel="noopener">Watch your clip</a></p><p class="dim small">This is the clip you saved.</p>` : '<p class="dim">No clip saved yet.</p>'}
+      ${clip ? '' : suggestBlock(id)}
       <p><a class="btn" href="${shortDemoSearch(ex.video_query)}" target="_blank" rel="noopener">Find a short demo (under 4 min)</a></p>
       <p><a href="${plainSearch(ex.video_query)}" target="_blank" rel="noopener" class="small">Plain search if that list looks wrong</a></p>
       ${clipForm(id)}
     </section>
   </main>`;
+}
+
+/** Video if there is one, else the picture frames, with credit and any variation note. Shared with the guided session. */
+export function demoMedia(id: string, name: string): string {
+  const v = demoVideo(id);
+  const imgs = imageUrls(id);
+  const info = imageInfo(id);
+  if (v) return `<figure class="demo-video"><video src="${v.file}" poster="${v.poster}" controls muted loop playsinline preload="none" aria-label="${esc(name)} demonstration"></video>
+    <figcaption class="dim small">${v.secs ? `${v.secs} second clip. ` : ''}${v.note ? `<strong>${esc(v.note)}</strong> ` : ''}${esc(v.credit)}</figcaption></figure>`;
+  if (!imgs.length) return '';
+  return `<div class="demo" data-frames='${esc(JSON.stringify(imgs))}'><img src="${imgs[0]}" alt="${esc(name)} demonstration" /></div>
+    <p class="dim small">${info?.note ? `<strong>${esc(info.note)}</strong> ` : ''}${esc(info?.credit ?? '')}</p>`;
+}
+
+function suggestBlock(id: string): string {
+  const s = suggestedClip(id);
+  if (!s) return '';
+  return `<div class="suggest"><p><a class="btn" href="${s.url}" target="_blank" rel="noopener">Suggested clip (${clipLength(s.secs)})</a></p>
+    <p class="dim small">"${esc(s.title)}". Picked automatically, not checked by you. If it is good, keep it.</p>
+    <button class="chip" data-action="clip-use" data-val="${id}">Keep this clip</button></div>`;
 }
 
 function clipForm(id: string): string {
@@ -238,6 +257,7 @@ export function clipsView(app: App, prefs: TodayPrefs): string {
     <p class="dim">${saved} of ${library.exercises.length} exercises have a clip you saved. Pick short ones that get to the movement fast. Clips in today's plan come first.</p>
     ${missing.map((e) => `<div class="card">
       <strong>${esc(e.name)}</strong>${todayIds.has(e.id) ? ' <span class="tag">in today\'s plan</span>' : ''}
+      ${suggestBlock(e.id)}
       <p><a href="${shortDemoSearch(e.video_query)}" target="_blank" rel="noopener">Search for a short demo</a></p>
       ${clipForm(e.id)}</div>`).join('') || '<p>Every exercise has a clip.</p>'}
   </main>`;

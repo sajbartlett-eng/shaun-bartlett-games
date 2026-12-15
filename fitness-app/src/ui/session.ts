@@ -1,6 +1,6 @@
 import { byId } from '../data/library';
 import { plain, repWord } from '../data/plain';
-import { imageUrls } from '../app/media';
+import { demoMedia } from './views';
 import { doneCounts, flatItems, itemDone, type Draft, type DraftItem } from '../app/session';
 import { esc, restWords } from './words';
 
@@ -71,7 +71,6 @@ function guided(d: Draft): string {
   const it = d.blocks[pos.b]!.items[pos.i]!;
   const blk = d.blocks[pos.b]!;
   const p = plain(it.exercise_id, byId.get(it.exercise_id)?.cue ?? '');
-  const imgs = imageUrls(it.exercise_id);
   const last = step === flat.length - 1;
   const done = itemDone(it);
   const cardio = it.kind === 'cardio';
@@ -80,7 +79,7 @@ function guided(d: Draft): string {
     <div class="progressbar"><div style="width:${Math.round((step / flat.length) * 100)}%"></div></div>
     <h1>${esc(it.name)}</h1>
     <p class="what">${esc(p.what)}</p>
-    ${imgs.length ? `<div class="demo" data-frames='${esc(JSON.stringify(imgs))}'><img src="${imgs[0]}" alt="${esc(it.name)} demonstration" /></div>` : ''}
+    ${demoMedia(it.exercise_id, it.name)}
     ${p.how.length ? `<section class="card"><h2>How to do it</h2><ol class="how">${p.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>
       <p class="dim small"><a href="#/exercise/${it.exercise_id}">More help and a video link</a></p></section>` : ''}
     ${cardio ? `<section class="card"><h2>Your target</h2><p class="big">${esc(it.dose ?? it.planned)}</p>

@@ -1,0 +1,1 @@
+Pictures in img/, clips in vid/ and stills in poster/ come from wger.de (wger.de/en/exercise/overview), shared under CC BY-SA. They were resized and trimmed of sound for this app and stay under the same licence. Each one is credited on its exercise page.
