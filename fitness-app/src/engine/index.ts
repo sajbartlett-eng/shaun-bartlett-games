@@ -20,3 +20,4 @@ export * from './scorecard';
 export * from './learnSession';
 export * from './rtb';
 export * from './merge';
+export * from './explain';

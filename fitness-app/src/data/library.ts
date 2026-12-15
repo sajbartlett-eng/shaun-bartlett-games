@@ -1,7 +1,11 @@
 import seed from '../../data/exercises_seed.json';
+import plainWords from '../../data/plain_words.json';
 import type { Exercise, ExerciseLibrary } from '../types';
 
-export const library = seed as unknown as ExerciseLibrary;
+const sides = plainWords as Record<string, { side?: boolean }>;
+const base = seed as unknown as ExerciseLibrary;
+// One-sided moves take twice as long per set, so time estimates stay honest.
+export const library: ExerciseLibrary = { ...base, exercises: base.exercises.map((e) => (sides[e.id]?.side ? { ...e, per_side: true } : e)) };
 
 /** Checks the seed for broken references. Returns a list of plain-words problems. */
 export function validateLibrary(lib: ExerciseLibrary): string[] {

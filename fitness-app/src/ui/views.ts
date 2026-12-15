@@ -1,9 +1,9 @@
 import { byId, library } from '../data/library';
 import { CONFIG } from '../config';
-import type { Plan, PlanItem } from '../engine';
+import type { Plan, PlanExplanation, PlanItem } from '../engine';
 import { usesDumbbell } from '../engine';
 import { clipLength, demoVideo, imageInfo, imageUrls, plainSearch, shortDemoSearch, suggestedClip } from '../app/media';
-import { planForToday } from '../app/plan';
+import { explainToday, planForToday } from '../app/plan';
 import type { App, TodayPrefs } from '../app/state';
 import { tabs, verdictBanner } from './progress';
 import { scorecardNow } from '../app/plan';
@@ -35,7 +35,8 @@ const chip = (action: string, val: string | number, label: string, on: boolean) 
 
 export function todayView(app: App, prefs: TodayPrefs, ui: UiState, extra: TodayExtra): string {
   const { learned } = app;
-  const { plan, readiness } = planForToday(app, prefs);
+  const today = planForToday(app, prefs);
+  const { plan, readiness } = today;
   const needsEquipment = prefs.context === 'home' && !learned.equipment.confirmed;
   const needsAnkle = learned.ankleStatus === 'unknown';
   const custom = !CONFIG.defaults.timePresets.includes(prefs.minutes as never);
@@ -45,9 +46,11 @@ export function todayView(app: App, prefs: TodayPrefs, ui: UiState, extra: Today
   <main>
     <h1>Today</h1><p class="dim">${esc(dateLabel)}</p>
     ${ui.notice ? `<div class="card notice">${esc(ui.notice)}</div>` : ''}
+    ${draftCard(extra.draft)}
     ${verdictBanner(scorecardNow(app))}
 
     <section class="card">
+      ${extra.draft ? '<p class="note">You have a workout in progress. Changing these settings only changes the next plan, not the workout you started.</p>' : ''}
       <h2>Where are you?</h2>
       <div class="row">${(['home', 'office', 'gym'] as const).map((c) => chip('context', c, { home: 'Home', office: 'Office', gym: 'Gym' }[c], prefs.context === c)).join('')}</div>
       <p class="dim small">${{ home: 'Dumbbells only.', office: 'No equipment, no sweating through your clothes.', gym: 'Full equipment.' }[prefs.context]}</p>
@@ -64,20 +67,52 @@ export function todayView(app: App, prefs: TodayPrefs, ui: UiState, extra: Today
       <p class="dim small"><a href="${esc(app.learned.settings.heat_tool_url || HEAT_SEARCH_URL)}" target="_blank" rel="noopener">Check the Sports Heat Tool</a></p>
     </section>
 
-    ${draftCard(extra.draft)}
     ${sorenessCard(extra.sore, ui)}
     ${checkCard(app)}
     ${needsAnkle ? ankleCard() : ''}
     ${needsEquipment ? equipmentCard() : ''}
     ${readinessCard(app, ui, readiness?.band ?? null)}
-    ${planView(plan, app, prefs, !extra.draft)}
+    ${planView(plan, app, prefs, !extra.draft, explainToday(app, today))}
   </main>`;
 }
 
 function draftCard(d: Draft | null): string {
   if (!d) return '';
   const c = doneCounts(d);
-  return `<section class="card notice"><h2>Session in progress</h2><p>${c.done} of ${c.total} done.</p><a class="btn" href="#/session">Continue session</a></section>`;
+  const started = new Date(d.started_at);
+  const old = started.toDateString() !== new Date().toDateString();
+  const when = started.toLocaleString('en-AU', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  return `<section class="card notice"><h2>Workout in progress</h2>
+    <p>${c.done} of ${c.total} sets done. Started ${esc(when)}. Everything you ticked is saved.</p>
+    ${old ? '<p>This was started on an earlier day. Finish it to save what you did, or discard it to start fresh.</p>' : ''}
+    <a class="btn primary" href="#/session">Continue workout</a></section>`;
+}
+
+/** Plain bar showing where the minutes go. */
+function splitBar(x: PlanExplanation): string {
+  if (!x.split.length) return '';
+  return `<div class="splitbar">${x.split.map((p) => `<span class="sb-${p.key}" style="flex:${p.min}"></span>`).join('')}</div>
+    <div class="splitkey">${x.split.map((p) => `<span><i class="sb-${p.key}"></i>${esc(p.label)} ${p.min} min</span>`).join('')}</div>`;
+}
+
+function whyCard(x: PlanExplanation): string {
+  const word = (r: PlanExplanation['week'][number]) => `<span class="pill p-${r.word === 'behind' ? 'behind' : r.word === 'okay' ? 'building' : 'on_track'}">${r.word}</span>`;
+  const c = x.cardio;
+  return `<div class="why">
+    <h3>Why this plan</h3>
+    <p class="big">${esc(x.headline)}</p>
+    <h4>Where your time goes</h4>
+    ${splitBar(x)}
+    ${x.ankle ? `<p>${esc(x.ankle)}</p>` : ''}
+    <h4>Your week after today</h4>
+    ${x.week.map((r) => `<div class="reg"><span>${r.name}${r.today ? ' <span class="dim small">(trained today)</span>' : ''}</span>${word(r)}</div>`).join('')}
+    <div class="reg"><span>Cardio</span><span class="dim small">${c.before + c.today} of ${c.target} min this week</span></div>
+    ${x.advice.length ? `<h4>What to do about it</h4><ul class="advice">${x.advice.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    <details><summary>How the app chose this</summary>
+      ${x.how.map((h) => `<p class="small">${esc(h)}</p>`).join('')}
+      <p class="small dim">Hard sets in the last 7 days, before and after today: ${x.week.map((r) => `${r.name.toLowerCase()} ${r.before} to ${r.after}`).join(', ')}. Target about ${CONFIG.dose.weeklySetsTarget} each.</p>
+    </details>
+  </div>`;
 }
 
 function checkCard(app: App): string {
@@ -149,7 +184,7 @@ function readinessCard(app: App, ui: UiState, band: string | null): string {
 
 // ------------------------------------------------------------ plan
 
-function planView(plan: Plan, app: App, prefs: TodayPrefs, canSwap: boolean): string {
+function planView(plan: Plan, app: App, prefs: TodayPrefs, canSwap: boolean, x: PlanExplanation): string {
   const hr = app.learned.settings.heart_rate_device;
   const dumbbellsKnown = app.learned.equipment.confirmed;
   const blocks = plan.blocks.map((b) => `
@@ -160,10 +195,12 @@ function planView(plan: Plan, app: App, prefs: TodayPrefs, canSwap: boolean): st
     <p class="mode">${esc(modeWords[plan.mode]!)}</p>
     <p class="reason">${esc(plan.reason)}</p>
     ${plan.notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}
+    ${plan.blocks.length ? whyCard(x) : ''}
     ${blocks || '<p>Nothing fits those settings. Try more time or a different place.</p>'}
     <p class="dim small">About ${plan.est_total_min} min in total.${canSwap && plan.blocks.length ? ' Not feeling one? Tap Swap and the plan picks something else for the same job.' : ''}</p>
     ${prefs.swapped?.length ? '<p><button class="chip" data-action="swap-undo">Put swapped exercises back</button></p>' : ''}
-    ${plan.blocks.length ? '<button class="primary wide" data-action="start-session">Start session</button>' : ''}
+    ${!plan.blocks.length ? '' : canSwap ? '<button class="primary wide" data-action="start-session">Start session</button>'
+      : '<a class="btn primary wide" href="#/session">Continue your workout in progress</a><p class="dim small">This plan is a preview. To start it instead, finish or discard the workout in progress first.</p>'}
   </section>`;
 }
 
@@ -184,6 +221,7 @@ function itemCard(it: PlanItem, showHr: boolean, _db: boolean, canSwap: boolean)
   return `<div class="itemrow"><a class="item" href="#/exercise/${it.exercise_id}">
     <div class="ih"><strong>${esc(it.name)}</strong><span class="dose">${esc(doseWords(it))}</span></div>
     <div class="whatline">${esc(plain(it.exercise_id, ex.cue).what)}</div>
+    ${it.why ? `<div class="whyline">Why: ${esc(it.why)}</div>` : ''}
     <div class="lines">${lines.map((l) => `<div>${l}</div>`).join('')}</div></a>
     ${canSwap ? `<button class="chip swap" data-action="swap" data-val="${it.exercise_id}">Swap this exercise</button>` : ''}</div>`;
 }

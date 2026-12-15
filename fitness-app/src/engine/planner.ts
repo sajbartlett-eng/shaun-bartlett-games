@@ -5,6 +5,7 @@ import { basketballConstraints, type BasketballConstraints } from './basketball'
 import type { DeloadDecision } from './deload';
 import { exerciseScore, gapGroupsOf, isTooFreshForHard, patternGaps, recoveryFactor } from './due';
 import { allowed, availablePool, isLowerStrength, isOutdoor, substitute, type FilterCtx } from './filter';
+import { itemWhy } from './explain';
 import { heatAdjust, type HeatAdjustment } from './heat';
 import type { Learned } from './learned';
 import type { ReturnFactor } from './missed';
@@ -356,6 +357,7 @@ export function buildPlan(inp: PlanInput): Plan {
     for (const it of blocks.flatMap((b) => b.items)) it.effort = Math.min(it.effort, CONFIG.spread.officeEffortCap);
 
   const all = blocks.flatMap((b) => b.items);
+  for (const it of all) it.why = itemWhy(it, inp.lib.exercises.find((e) => e.id === it.exercise_id), inp.state, stage);
   const hasCardio = all.some((i) => i.kind === 'cardio');
   return {
     format, context: inp.context, mode, minutes_requested: inp.minutes,

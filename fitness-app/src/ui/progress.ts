@@ -1,6 +1,5 @@
 import { library } from '../data/library';
-import { CONFIG } from '../config';
-import { AREA_LABEL, areaTrends, checkDue, coverageWord, computeTrainingState, recoveryPrior, type AreaRow, type Scorecard } from '../engine';
+import { AREA_LABEL, REGIONS, areaTrends, coverWord, regionSets, checkDue, coverageWord, computeTrainingState, recoveryPrior, type AreaRow, type Scorecard } from '../engine';
 import type { App } from '../app/state';
 import { scorecardNow } from '../app/plan';
 import type { BenchmarkResult, Muscle } from '../types';
@@ -35,12 +34,6 @@ const rowHtml = (r: AreaRow) => `
     ${r.details.length ? `<details><summary>Numbers</summary>${r.details.map((d) => `<div class="dim small">${esc(d)}</div>`).join('')}</details>` : ''}
   </div>`;
 
-const REGIONS: { name: string; muscles: Muscle[] }[] = [
-  { name: 'Legs', muscles: ['quads', 'glutes', 'hamstrings', 'calves', 'adductors'] },
-  { name: 'Pushing', muscles: ['chest', 'front_delts', 'side_delts', 'triceps'] },
-  { name: 'Pulling', muscles: ['upper_back_lats', 'rear_delts', 'biceps'] },
-  { name: 'Core', muscles: ['trunk'] },
-];
 
 export function progressView(app: App): string {
   const now = new Date();
@@ -52,8 +45,7 @@ export function progressView(app: App): string {
     : due === 'full' ? 'A full benchmark check is due (about 15 minutes).' : due === 'quick' ? 'A 2 minute quick check is due.' : 'Your next check is not due yet.';
 
   const regions = REGIONS.map((r) => {
-    const avg = r.muscles.reduce((a, m) => a + (state.setsDone7d[m] ?? 0), 0) / r.muscles.length;
-    const word = avg >= CONFIG.dose.weeklySetsTarget * 0.8 ? 'well covered' : avg >= CONFIG.dose.minSets ? 'okay' : 'behind';
+    const word = coverWord(regionSets(state.setsDone7d, r.muscles));
     return `<div class="reg"><span>${r.name}</span><span class="pill p-${word === 'behind' ? 'behind' : word === 'okay' ? 'building' : 'on_track'}">${word}</span></div>`;
   }).join('');
   const muscleRows = library.muscles.filter((m) => !['rotator_cuff', 'forearms_grip', 'tibialis_peroneals'].includes(m))

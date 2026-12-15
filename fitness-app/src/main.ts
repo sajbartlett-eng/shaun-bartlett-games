@@ -4,7 +4,7 @@ import { library, validateLibrary } from './data/library';
 import { addLog, loadApp, loadPrefs, remember, savePrefs, uid, updateSettings, type App, type TodayPrefs } from './app/state';
 import { cleanClipUrl, suggestedClip } from './app/media';
 import { planForToday } from './app/plan';
-import { draftFromPlan, flatItems, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
+import { doneCounts, draftFromPlan, flatItems, loadDraft, saveDraft, sessionFromDraft, type Draft } from './app/session';
 import { pendingSoreness, skipSoreness, type SorenessAsk } from './app/soreness';
 import { checkStepBack, learnFromSession } from './engine';
 import { clipsView, exerciseView, todayView, type UiState } from './ui/views';
@@ -50,6 +50,11 @@ function render() {
   else if (hash === '/return') root.innerHTML = returnView(app);
   else if (hash.startsWith('/check')) root.innerHTML = checkView(app, hash.endsWith('full') ? 'full' : 'quick');
   else root.innerHTML = todayView(app, prefs, ui, { draft, sore });
+  // A workout in progress stays one tap away from every screen
+  if (draft && hash !== '/session' && hash !== '/') {
+    const c = doneCounts(draft);
+    root.querySelector('main')?.insertAdjacentHTML('afterbegin', `<a class="resumebar" href="#/session">Workout in progress: ${c.done} of ${c.total} sets done. Tap to continue.</a>`);
+  }
   ui.notice = null; au.notice = null; su.notice = null;
   root.insertAdjacentHTML('beforeend', `<p id="status" class="dim small statusline">${esc(statusLine(sdata, app.persistent))}</p>`);
   void refreshSettings();
@@ -135,6 +140,7 @@ root.addEventListener('click', async (ev) => {
 
     // ---- session logging
     case 'start-session': {
+      if (draft) return go('#/session');
       draft = draftFromPlan(planForToday(app, prefs).plan, prefs);
       await persistDraft();
       return go('#/session');
@@ -324,15 +330,34 @@ root.addEventListener('change', async (ev) => {
     const n = Math.round(Number(el.value));
     if (n >= 5 && n <= 180) void setPrefs({ minutes: n });
   } else if (el.dataset.change === 'field' && draft) {
-    const it = draft.blocks[Number(el.dataset.b)]!.items[Number(el.dataset.i)]!;
-    const n = el.value === '' ? null : Number(el.value);
-    const f = el.dataset.f;
-    if (f === 'minutes') it.minutes = n;
-    else if (f === 'effort') it.effort = n;
-    else { const set = it.sets[Number(el.dataset.s)]!; if (f === 'reps') set.reps = n; else if (f === 'load') set.load = n; else if (f === 'rir') set.rir = n; }
+    applyField(el);
     await persistDraft();
   }
 });
+
+/** Copies one logging box into the workout draft. */
+function applyField(el: HTMLInputElement) {
+  if (!draft) return;
+  const it = draft.blocks[Number(el.dataset.b)]?.items[Number(el.dataset.i)];
+  if (!it) return;
+  const n = el.value === '' ? null : Number(el.value);
+  const f = el.dataset.f;
+  if (f === 'minutes') it.minutes = n;
+  else if (f === 'effort') it.effort = n;
+  else { const set = it.sets[Number(el.dataset.s)]; if (!set) return; if (f === 'reps') set.reps = n; else if (f === 'load') set.load = n; else if (f === 'rir') set.rir = n; }
+}
+
+// Save while typing too, so leaving the screen mid-edit never loses a number
+let typingTimer = 0;
+root.addEventListener('input', (ev) => {
+  const el = ev.target as HTMLInputElement;
+  if (el.dataset.change !== 'field' || !draft) return;
+  applyField(el);
+  window.clearTimeout(typingTimer);
+  typingTimer = window.setTimeout(() => void persistDraft(), 400);
+});
+// Last chance when the app is hidden or closed
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && draft) void persistDraft(); });
 
 window.addEventListener('hashchange', async () => { await refreshSore(); await refreshSettings(); render(); });
 

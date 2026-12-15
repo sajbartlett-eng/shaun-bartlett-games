@@ -25,6 +25,7 @@ export interface PlanItem {
   jump_contacts: number;
   to_failure_last_set: boolean; // learning aid for his RIR rating, safe exercises only
   note: string | null;
+  why?: string; // one plain sentence: what this exercise is doing for him today
 }
 
 export function effortFromRir(rir: number): number {
@@ -49,7 +50,7 @@ export function restSeconds(ex: Exercise): number {
 
 /** Minutes for sets of an exercise: work plus rest, no rest after the last set. */
 export function estimateMinutes(ex: Exercise, sets: number, repsMid: number, restS: number): number {
-  const work = isTimed(ex) ? repsMid : CONFIG.planner.workSetSec;
+  const work = (isTimed(ex) ? repsMid : CONFIG.planner.workSetSec) * (ex.per_side ? 2 : 1);
   const total = sets * work + Math.max(0, sets - 1) * restS;
   return Math.round((total / 60) * 2) / 2 || 0.5;
 }

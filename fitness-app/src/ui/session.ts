@@ -79,6 +79,7 @@ function guided(d: Draft): string {
     <div class="progressbar"><div style="width:${Math.round((step / flat.length) * 100)}%"></div></div>
     <h1>${esc(it.name)}</h1>
     <p class="what">${esc(p.what)}</p>
+    ${it.why ? `<p class="whyline">Why this one: ${esc(it.why)}</p>` : ''}
     ${demoMedia(it.exercise_id, it.name)}
     ${p.how.length ? `<section class="card"><h2>How to do it</h2><ol class="how">${p.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>
       <p class="dim small"><a href="#/exercise/${it.exercise_id}">More help and a video link</a></p></section>` : ''}

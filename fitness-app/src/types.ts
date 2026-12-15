@@ -40,6 +40,7 @@ export interface Exercise {
   image_ref: string | null; // free-exercise-db id, mapped later
   video_url: string | null; // only ever set from a clip the user pasted
   video_query: string;
+  per_side?: boolean; // done one side then the other, so a set takes twice as long (filled from the plain-words data)
   // Cardio and interval entries only
   rpe_target?: [number, number];
   talk_test?: string;

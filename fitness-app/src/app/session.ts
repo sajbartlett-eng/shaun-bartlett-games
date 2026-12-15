@@ -13,7 +13,7 @@ export interface DraftItem {
   to_failure_last_set: boolean; jump_per_set: number; est_min: number;
   // Plain-words help carried from the plan. Optional so a draft saved by an older version still opens.
   dose?: string; effort_cue?: string | null; talk?: string | null; tempo?: string | null; rest_s?: number;
-  has_load?: boolean; rir_input?: boolean;
+  has_load?: boolean; rir_input?: boolean; why?: string;
 }
 export interface DraftBlock { title: string; items: DraftItem[] }
 export interface Draft {
@@ -44,7 +44,7 @@ export function draftFromPlan(plan: Plan, prefs: TodayPrefs): Draft {
           est_min: it.est_min,
           dose: doseWords(it), effort_cue: it.effort_cue, talk: it.talk_test, tempo: it.tempo, rest_s: it.rest_s,
           has_load: it.load_kg !== null || (!!byId.get(it.exercise_id) && usesDumbbell(byId.get(it.exercise_id)!)),
-          rir_input: it.kind === 'strength' && it.unit === 'reps',
+          rir_input: it.kind === 'strength' && it.unit === 'reps', why: it.why,
         };
       }),
     })),

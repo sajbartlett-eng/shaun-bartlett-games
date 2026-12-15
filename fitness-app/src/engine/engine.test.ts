@@ -576,3 +576,26 @@ describe('plain words', () => {
     if (hold) expect(doseWords(hold)).toMatch(/seconds each side/);
   });
 });
+
+// ------------------------------------------------------------------ plan explanation
+describe('plan explanation', () => {
+  it('gives every item a plain why and splits the minutes', () => {
+    const inp = input({ minutes: 45, ankleBlockDue: true, learned: { ankleStatus: 2 as never } });
+    const p = E.buildPlan(inp);
+    expect(itemsOf(p).every((i) => typeof i.why === 'string' && i.why.length > 10)).toBe(true);
+    const x = E.explainPlan(p, inp.state, library, 2, true);
+    expect(x.split.find((s) => s.key === 'ankle')!.pct).toBeLessThan(40);
+    expect(x.ankle).toMatch(/stage 2 of 4/);
+    expect(x.week).toHaveLength(4);
+    expect(x.headline.length).toBeGreaterThan(10);
+    expect(JSON.stringify(x)).not.toMatch(new RegExp(String.fromCharCode(0x2014)));
+  });
+  it('advises moving the ankle block on a short day', () => {
+    const inp = input({ minutes: 20, ankleBlockDue: true, learned: { ankleStatus: 1 as never } });
+    const x = E.explainPlan(E.buildPlan(inp), inp.state, library, 1, true);
+    expect(x.advice.join(' ')).toMatch(/ankle block/);
+  });
+  it('counts one-sided moves as taking twice as long', () => {
+    expect(E.estimateMinutes(ex('bw_split_squat'), 2, 10, 60)).toBeGreaterThan(E.estimateMinutes(ex('bw_squat'), 2, 10, 60));
+  });
+});
