@@ -67,9 +67,8 @@ MAST_CAP = pdfmetrics.getFont(ANTON).face.capHeight / 1000 * MAST_SIZE
 
 QUOTE_TEXT = ("A lie can travel halfway around the world while the truth is putting on its shoes.”")
 INTRO_TEXT = ("<b>Every Top Creator starts with the truth.</b> Write something you believe, then "
-              "release it to the whims and ridicule of your friends. Each round, reshape whatever "
-              "lands in front of you to win the most votes. Status goes to whoever reads the "
-              "table best.")
+              "release it to the whims and ridicule of your friends. Each round after that "
+              "you get someone else's headline and rewrite it to win the most votes.")
 
 
 RULE_TAKE = 8.0   # taken from the 9pt gap under the quote row
@@ -171,7 +170,12 @@ def page1(c, doc):
     aw = W - MARGIN - ax
     tw = text(c, ax, y["twain"], "MARK TWAIN", LABEL_SB, 9.5, GREY, 1.4)
     mark(c, "strike", ax - 3, y["twain"] - 1, tw + 8, 8)
-    mark(c, "swift_note", ax, y["twain"] - 54, aw, 46, size=13.5)
+    # the note: three lines, each its own mark so each can be a different hand
+    size = min(13.5, (aw - 6) / max(width(s, hand.HANDF, 1) for s in hand.NOTE.values()))
+    lead = size * 1.12
+    for i, key in enumerate(hand.NOTE):
+        mark(c, key, ax + i * 1.5, y["twain"] - 8 - size * 0.75 - i * lead - 4, aw - i * 1.5, lead,
+             size=size, base=4)
     c.setStrokeColor(LIGHT)
     c.setLineWidth(0.7)
     c.line(MARGIN, y["quote_rule"], W - MARGIN, y["quote_rule"])
@@ -528,15 +532,16 @@ class InBrief(Flowable):
 
     def __init__(self):
         super().__init__()
-        self.para = Paragraph("In 1932, soldiers with Lewis guns tried to cull emus in Australia. "
-                              "The emus are remembered as the winners.",
+        self.para = Paragraph("In 1932 the army sent a major, two soldiers, two Lewis guns and "
+                              "10,000 rounds to Western Australia to cull rampant emus. The "
+                              "major compared the emus to tanks and retreated.",
                               ParagraphStyle("ib", parent=BODY, spaceAfter=0))
-        self.spaceBefore = 10
+        self.spaceBefore = 8
 
     def wrap(self, aw, ah):
         self.aw = aw
         _, self.ph = self.para.wrap(aw, ah)
-        self.h = self.ph + 36
+        self.h = self.ph + 30.5
         return aw, self.h
 
     def draw(self):
@@ -545,8 +550,8 @@ class InBrief(Flowable):
         c.setLineWidth(0.9)
         c.line(0, self.h, self.aw, self.h)
         c.line(0, 0, self.aw, 0)
-        text(c, 0, self.h - 16, "A TRUE STORY", LABEL, 9.5, RED, 1.3)
-        self.para.drawOn(c, 0, 10)
+        text(c, 0, self.h - 14.5, "A TRUE STORY", LABEL, 9.5, RED, 1.3)
+        self.para.drawOn(c, 0, 6.5)
 
 
 # ---------------------------------------------------------------- story
@@ -568,8 +573,8 @@ def story():
         Kicker("ROUND 1: PLANT A TRUTH"),
         P("Write your initials beside Round 1. Write a headline you believe is true. "
           "Phrase it to earn votes. When everyone is ready, pass left."),
-        P("Stuck? Try animals, food, history, the internet, sport, money, space, your country, "
-          "the ocean, or the human body. Nobody keeps their truth for long."),
+        P("Stuck? Try a snake you've met, something your nan swears by, what's in a sausage "
+          "roll, why your team lost, or the one octopus fact you tell everyone."),
         InBrief(),
     ]
     p1_right = [
@@ -611,12 +616,12 @@ def story():
         P("Score Round 4. Pass sheets left until each returns to its Round 1 writer. Each "
           "Round 1 writer reads the original headline and the final headline aloud, then lays "
           "the sheet open so everyone can see the steps in between. Add the scores. Highest "
-          "total wins; tied players share the win. Enjoy the damage."),
+          "total wins; tied players share the win."),
     ]
     return p1_left, p1_right, p2_left, p2_right
 
 
-REAL_GAME_CAPTION = "Four players, one dugite selfie, one surprise baby."
+REAL_GAME_CAPTION = "Four players discuss snake safety."
 # round, writer initials, headline (as the players wrote them), votes, crosses
 REAL_GAME_TRANSCRIPT = [
     (1, "ST", "Taking a selfie with a dugite is a bad idea.", 2, 1),
@@ -658,6 +663,8 @@ class RealGame(Flowable):
         c.setStrokeColor(GREY)
         c.setLineWidth(0.6)
         c.rect(0, 0, iw, ih, stroke=1, fill=0)
+        if path:       # the sheet in the photo carries older instructions
+            text(c, iw, h - 20, "Early prototype sheet", LABEL_SB, 8, GREY, 0.1, anchor="right")
         cx = iw + 16
         cw = w - cx
         cap = P(REAL_GAME_CAPTION, ParagraphStyle("cap", parent=BODY, fontName=SERIF_I,
@@ -731,7 +738,12 @@ def build(path, report=False):
 
 
 if __name__ == "__main__":
-    pages = build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_Rulebook24.pdf",
+    args = sys.argv[1:]
+    if "--by-hand" in args:        # leave the handwritten marks off, to write on the print
+        args.remove("--by-hand")
+        hand.LEAVE_OFF = hand.BY_HAND
+        args = args or ["AustraliaDoesntExist_Rulebook27_WriteOn.pdf"]
+    pages = build(args[0] if args else "AustraliaDoesntExist_Rulebook27.pdf",
                   report=True)
     print("pages:", pages)
     print("hand marks:", ", ".join(f"{k}={v}" for k, v in sorted(hand.USED.items())))

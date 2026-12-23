@@ -6,6 +6,11 @@ The scan is scaled to fit the same box the stand-in uses, keeping its shape.
 Until a scan exists, a stand-in is drawn: Caveat lettering or an uneven
 hand-like stroke.
 
+Easiest way to make the scans: print the handwriting sheet
+(build_handwriting_sheet.py), write in its boxes, photograph it, then run
+    python3 import_handwriting.py photo.jpg
+which cuts out every filled-in box and saves it here under the right name.
+
     mark                 file                         ink    where it goes
     -------------------  ---------------------------  -----  ------------------------------------
     ab                   hand/ab.png                  navy   rulebook vote strip, slot 1
@@ -24,7 +29,11 @@ hand-like stroke.
                                                              (label and loop arrow together)
     next_round           hand/next_round.png          red    rulebook round loop, on the return arrow
     strike               hand/strike.png              red    rulebook quote, through MARK TWAIN
-    swift_note           hand/swift_note.png          red    rulebook quote, the three-line note
+    never_said_it        hand/never_said_it.png       red    rulebook quote, note line 1
+    swift_did            hand/swift_did.png           red    rulebook quote, note line 2
+    not_taylor           hand/not_taylor.png          red    rulebook quote, note line 3
+                                                             (the strike and each line can come
+                                                             from different people)
     scribble             hand/scribble.png            navy   rulebook fold diagram, Round 1 strip
     stamp_unverified     hand/stamp_unverified.png    red    rulebook masthead, the UNVERIFIED stamp
     map_slash            hand/map_slash.png           red    play sheet and score sheet map logo
@@ -62,13 +71,30 @@ HAND_MARKS = {
     "round_the_table": ("round_the_table.png", RED),
     "next_round": ("next_round.png", RED),
     "strike": ("strike.png", RED),
-    "swift_note": ("swift_note.png", RED),
+    "never_said_it": ("never_said_it.png", RED),
+    "swift_did": ("swift_did.png", RED),
+    "not_taylor": ("not_taylor.png", RED),
     "scribble": ("scribble.png", NAVY),
     "stamp_unverified": ("stamp_unverified.png", RED),
     "map_slash": ("map_slash.png", RED),
 }
 
 PHOTOS = {"real_game": ("real_game.png", "real_game.jpg")}
+
+# marks left off the page so they can be written on a print by hand
+LEAVE_OFF = set()
+# the note under MARK TWAIN, one person correcting the last
+NOTE = {"never_said_it": "never said it.", "swift_did": "Swift did, sort of, in 1710.",
+        "not_taylor": "(Jonathan, not Taylor!)"}
+BY_HAND = {"ab", "x", "fold_it_back", "fills_right_to_left", "circle", "underline", "exact_noun",
+           "one_more", "arrow_return", "round_the_table", "next_round", "strike", *NOTE}
+
+# scans are cropped to the ink, so these need breathing room inside their slot
+# hand/map_slash.png is a square covering the map plus this much each side, so
+# a cross, scribble or strike lands on the map exactly where it was drawn
+MAP_PAD = 0.08
+
+SCAN_FIT = {"ab": 0.78, "x": 0.72, "never_said_it": 0.92, "swift_did": 0.96, "not_taylor": 0.96}
 
 USED = {}          # mark -> "scan" or "stand-in", filled in as pages are drawn
 _cache = {}
@@ -90,7 +116,7 @@ def _scan(key):
         out = Image.new("RGBA", src.size, (r, g, b, 255))
         out.putalpha(alpha)
         bbox = alpha.getbbox()
-        if bbox:
+        if bbox and key != "map_slash":    # keeps its place on the map, see MAP_PAD
             out = out.crop(bbox)
         _cache[key] = out
     return _cache[key]
@@ -98,6 +124,8 @@ def _scan(key):
 
 def mark(c, key, x, y, w, h, rotate=0.0, alpha=1.0, **opts):
     """Draw mark `key` in the box with lower-left corner (x, y), size w x h."""
+    if key in LEAVE_OFF:
+        return
     ink = HAND_MARKS[key][1]
     c.saveState()
     c.translate(x + w / 2, y + h / 2)
@@ -110,7 +138,15 @@ def mark(c, key, x, y, w, h, rotate=0.0, alpha=1.0, **opts):
     if img is not None:
         USED[key] = "scan"
         iw, ih = img.size
-        s = min(w / iw, h / ih)
+        s = min(w / iw, h / ih) * SCAN_FIT.get(key, 1)
+        if key == "map_slash":             # slot is 1.12 map widths, centred across the map
+            size = w / 1.12
+            side = size * (1 + 2 * MAP_PAD)
+            c.drawImage(ImageReader(img), -side / 2, -side / 2, side, side, mask="auto")
+            c.restoreState()
+            return
+        if key in NOTE:                    # note lines start at the left
+            c.translate((iw * s - w) / 2, 0)
         c.drawImage(ImageReader(img), -iw * s / 2, -ih * s / 2, iw * s, ih * s, mask="auto")
     else:
         USED[key] = "stand-in"
@@ -215,9 +251,9 @@ def _underline(c, w, h, ink, **o):
     stroke(c, [(0, h * 0.55), (w * 0.35, h * 0.35), (w * 0.7, h * 0.3), (w, h * 0.55)], ink, 1.2, seed=9)
 
 
-def _label(s):
-    def draw(c, w, h, ink, size=None, **o):
-        hand_text(c, s, w, h, ink, size=size, rotate=o.get("rotate", 0))
+def _label(s, tilt=0):
+    def draw(c, w, h, ink, size=None, base=None, **o):
+        hand_text(c, s, w + 20, h, ink, size=size, y=base, rotate=tilt)
     return draw
 
 
@@ -255,14 +291,6 @@ def _round_the_table(c, w, h, ink, size=10, **o):
 
 def _strike(c, w, h, ink, **o):
     stroke(c, [(-2, h * 0.42), (w * 0.3, h * 0.55), (w * 0.7, h * 0.5), (w + 3, h * 0.62)], ink, 1.3, seed=17)
-
-
-def _swift_note(c, w, h, ink, size=13, lines=None, **o):
-    lines = lines or ["never said it.", "Swift did, sort of, in 1710.", "(Jonathan, not Taylor!)"]
-    size = min(size, (w - 6) / max(width(s, HANDF, 1) for s in lines))   # one size for all lines
-    lead = size * 1.12
-    for i, s in enumerate(lines):
-        hand_text(c, s, w + 20, h, ink, size=size, x=i * 1.5, y=h - size * 0.75 - i * lead, rotate=-2)
 
 
 def _scribble(c, w, h, ink, **o):
@@ -337,7 +365,7 @@ STAND_INS = {
     "round_the_table": _round_the_table,
     "next_round": _label("next round"),
     "strike": _strike,
-    "swift_note": _swift_note,
+    **{k: _label(s, -2) for k, s in NOTE.items()},
     "scribble": _scribble,
     "stamp_unverified": _stamp,
     "map_slash": _map_slash,

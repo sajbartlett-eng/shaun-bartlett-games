@@ -24,7 +24,7 @@ FOOTER = [
              "Vote for one sheet per round (two at 6-8). No take-backs."),
     ("TWIST", "Keep two elements, one exact noun. Only votes uphold the rules."),
     ("SCORE", "Most votes wins; tied tops all win. Writer +2, each voter +1."),
-    ("RETURN", "R1-3: count, score, pass left. R4: count, score, then read first and last."),
+    ("RETURN", "R1-3: count, score, pass left. R4: count, score, pass left to the Round 1 writer, who reads first and last."),
 ]
 
 
@@ -124,4 +124,4 @@ def build(path):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_FoldPlaySheet15.pdf")
+    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_FoldPlaySheet16.pdf")
