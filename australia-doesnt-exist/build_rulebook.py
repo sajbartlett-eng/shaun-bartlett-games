@@ -554,14 +554,16 @@ class InBrief(Flowable):
 def story():
     p1_left = [
         Kicker("SET UP"),
-        P("1. Print one play sheet page per two players at actual size (100%, not \u201cfit to page\u201d). Cut each "
-          "page in half. Then cut each solid red line from the right edge in to its stop mark."),
+        P("1. Print one play sheet page per two players at actual size (100%, not \u201cfit to "
+          "page\u201d). If your printer adds a margin, trim the top and right edges to the grey "
+          "lines. Cut each page in half. Then cut each solid red line from the right edge in to "
+          "its stop mark."),
         P("Tip: stack pages and cut them together. A guillotine does the halves; sharp "
           "scissors take a few vote strips at once.",
           ParagraphStyle("tip", parent=BODY, fontName=SERIF_I, fontSize=8.6, leading=12.2,
                          leftIndent=width("1. ", SERIF, 9.6))),
-        P("2. Give each player one half-sheet and pen. Choose one player to keep score and give them "
-          "the score sheet."),
+        P("2. Give each player one half-sheet and pen. Choose a scorekeeper and give them the "
+          "score sheet."),
         P("3. Sit in a circle and choose unique two-letter initials. Pass left throughout the game."),
         Kicker("ROUND 1: PLANT A TRUTH"),
         P("Write your initials beside Round 1. Write a headline you believe is true. "
@@ -729,7 +731,7 @@ def build(path, report=False):
 
 
 if __name__ == "__main__":
-    pages = build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_Rulebook23.pdf",
+    pages = build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_Rulebook24.pdf",
                   report=True)
     print("pages:", pages)
     print("hand marks:", ", ".join(f"{k}={v}" for k, v in sorted(hand.USED.items())))

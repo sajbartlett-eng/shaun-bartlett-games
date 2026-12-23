@@ -112,9 +112,16 @@ def build(path):
     c.setFillColor(WHITE)
     c.rect(W / 2 - lw_ / 2 - 6, HALF - 5.5, lw_ + 12, 11, stroke=0, fill=1)
     text(c, W / 2, HALF - 2.6, "CUT IN HALF", LABEL, 7.4, GREY, 1.4, anchor="centre")
+    # trim lines on the true page edge: at 100% they fall off the paper; if a
+    # printer shrinks the page to add margins, trimming to them squares it up
+    c.setStrokeColor(GREY)
+    c.setLineWidth(0.6)
+    c.setDash()
+    c.line(0, H - 0.3, W, H - 0.3)
+    c.line(W - 0.3, 0, W - 0.3, H)
     c.showPage()
     c.save()
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_FoldPlaySheet14.pdf")
+    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_FoldPlaySheet15.pdf")
