@@ -46,20 +46,6 @@ def build(path):
         for x in (305, 355, 405, 455, 509):
             c.line(x, bot, x, top)
 
-    # check row: each round's votes counted, part of scoring
-    row_top, row_bot = 700 - 29 * 8, 700 - 29 * 9
-    c.setStrokeColor(NAVY)
-    c.setLineWidth(1.5)
-    c.line(39, row_top, 557, row_top)            # heavier rule: this is a check row, not a player
-    text(c, 39, row_bot + 11, "VOTES COUNTED", LABEL, 8.5, NAVY, 0.8)
-    c.setStrokeColor(LIGHT)
-    c.setLineWidth(0.8)
-    c.line(39, row_bot, 509, row_bot)             # TOTAL cell stays blank, no border
-    for x in (305, 355, 405, 455, 509):
-        c.line(x, row_bot, x, row_top)
-    text(c, 39, row_bot - 11, "Each round's votes counted should equal the number of players "
-         "(x2 at 6-8).", LABEL_SB, 7.4, GREY, 0.2)
-
     w_ = text(c, 39, 404, "WINNING HEADLINES OR WRITERS", LABEL, 10, NAVY, 1.2)
     text(c, 39 + w_ + 8, 404, "OPTIONAL", LABEL_SB, 8.5, RED, 1.2)
     text(c, 39, 389, "A record for your group, not part of the score. Use initials when several "
@@ -91,4 +77,4 @@ def build(path):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_ScoreSheet11.pdf")
+    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_ScoreSheet12.pdf")

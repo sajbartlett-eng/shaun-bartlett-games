@@ -19,12 +19,12 @@ M = 14.17                      # 5mm: home printers cannot print closer to the e
 VOTE_R = W - M                 # printed vote lines stop here; slot 1 still runs to the paper edge
 
 FOOTER = [
-    ("REWRITE", "KEEP / BETTER / TWIST the visible version, then fold it behind."),
+    ("REWRITE", "Read the visible version. Write yours below it (KEEP / BETTER / TWIST), then fold the old one behind."),
     ("VOTE", "Cut each solid red line from the right edge in to its stop mark. "
              "Vote for one sheet per round (two at 6-8). No take-backs."),
     ("TWIST", "Keep two elements, one exact noun. Only votes uphold the rules."),
     ("SCORE", "Most votes wins; tied tops all win. Writer +2, each voter +1."),
-    ("RETURN", "R1-3: count, winners read, pass left. R4: count, then read first and last."),
+    ("RETURN", "R1-3: count, score, pass left. R4: count, score, then read first and last."),
 ]
 
 
@@ -35,18 +35,19 @@ def round_section(c, y0, k):
     round_label(c, 17, hb, k, 11)
     text(c, 95, hb, "Writer initials: ______", LABEL_SB, 8.5, NAVY, 0.3)
     if k == 1:
-        text(c, 246, hb, "Write a headline you believe is true.", SERIF_I, 8.8)
+        text(c, 184, hb, "Write a headline you believe is true.", SERIF_I, 8.8)
     else:
-        text(c, 246, hb, "Write the next version.", SERIF_I, 8.8)
-        text(c, 246, hb - 13, "Keep, improve, or twist the visible headline.", SERIF_I, 7.3, GREY)
+        # one line, so the space above the first writing line stays clear
+        pw = text(c, 184, hb, "Write the next version.", SERIF_I, 8.8)
+        text(c, 184 + pw + 6, hb, "Keep, improve, or twist the visible headline.", SERIF_I, 7.3, GREY)
 
     c.setStrokeColor(LIGHT)
     c.setLineWidth(0.5)
     c.line(17, b - 30, 445, b - 30)
     c.line(17, b - 48, 445, b - 48)
 
-    text(c, 17, b - 59, "FOLD BACK", LABEL, 7.5, RED, 0.6)
-    if k < 4:
+    if k < 4:       # Round 4 is never folded back
+        text(c, 17, b - 59, "FOLD BACK", LABEL, 7.5, RED, 0.6)
         text(c, 105, b - 59, "NEXT WRITER: KEEP, BETTER OR TWIST. THEN FOLD THIS BEHIND.",
              LABEL, 7.5, NAVY, 0.4)
 
@@ -116,4 +117,4 @@ def build(path):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_FoldPlaySheet11.pdf")
+    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_FoldPlaySheet14.pdf")

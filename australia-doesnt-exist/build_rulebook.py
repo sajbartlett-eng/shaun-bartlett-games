@@ -356,7 +356,7 @@ def rewrite_entries():
 # ---------------------------------------------------------------- fold diagram
 
 class FoldPanels(Flowable):
-    """Two panels: the pass arrives, then Round 1 is folded back."""
+    """Two panels: read Round 1 and write Round 2 below it, then fold Round 1 back."""
     H = 108
     SH = 84            # sheet height in each panel
     LS = 9.5           # label size
@@ -392,14 +392,15 @@ class FoldPanels(Flowable):
         lx, rx = 0, self.aw - pw
         y0 = 3
         h = sh / 2
-        # left panel: the pass arrives
-        text(c, lx, y0 + sh + 11, "Pass arrives", LABEL, self.CS, NAVY, 0.5)
+        # left panel: read the headline, write yours in the next space below it
+        text(c, lx, y0 + sh + 11, "Read, then write", LABEL, self.CS, NAVY, 0.5)
         c.setStrokeColor(NAVY)
         c.setLineWidth(1.0)
         c.rect(lx, y0, pw, sh, stroke=1, fill=0)
         self.strip(lx, y0 + h, pw, h, "ROUND 1")
         mark(c, "scribble", lx + 6, y0 + h + 14, pw - 12, 10)
         self.strip(lx, y0, pw, h, "ROUND 2")
+        mark(c, "scribble", lx + 6, y0 + 12, pw - 34, 10)     # your new headline
         self.pen(lx + pw - 22, y0 + 5)
         fold_line(c, lx, y0 + h, lx + pw, y0 + h, lw=1.1, dash=(3.6, 2.6))
         text(c, lx + pw - 5, y0 + h + 3.5, "FOLD BACK", LABEL, ls, RED, 0.4, anchor="right")
@@ -411,9 +412,9 @@ class FoldPanels(Flowable):
         hand.stroke(c, [(gx0 + 1, y0 + h + 12), (mid - 9, y0 + sh + 9), (mid + 15, y0 + sh + 6),
                         (gx1 - 4, y0 + h + 6)], RED, 1.3, seed=41)
         hand.hand_head(c, gx1 - 3.5, y0 + h + 1.5, -math.pi / 2 + 0.45, RED, 6)
-        # right panel: now you write. Round 2 is the only strip face up;
-        # Round 1 shows as a grey sliver behind its top edge.
-        text(c, rx, y0 + sh + 11, "Now you write", LABEL, self.CS, NAVY, 0.5)
+        # right panel: after writing, Round 1 is folded back. Round 2 is the only
+        # strip face up, ready to pass; Round 1 shows as a grey sliver behind it.
+        text(c, rx, y0 + sh + 11, "Fold, then pass", LABEL, self.CS, NAVY, 0.5)
         s_bot, s_top, off = y0 + 3, y0 + 3 + h, 6.5
         c.setFillColor(LIGHT)
         c.rect(rx - off, s_bot + off, pw, h, stroke=0, fill=1)     # Round 1, folded behind
@@ -422,7 +423,7 @@ class FoldPanels(Flowable):
         c.setFillColor(WHITE)
         c.rect(rx, s_bot, pw, h, stroke=1, fill=1)
         self.strip(rx, s_bot, pw, h, "ROUND 2")
-        self.pen(rx + pw - 22, s_bot + 5)
+        mark(c, "scribble", rx + 6, s_bot + 12, pw - 12, 10)  # your headline, face up
         lab_y = s_top + off + 22                              # upper line of the label
         text(c, rx + 10, lab_y, "hidden until", LABEL_SB, ls, GREY, 0.1)
         text(c, rx + 10, lab_y - 11.5, "the final reveal", LABEL_SB, ls, GREY, 0.1)
@@ -553,10 +554,10 @@ class InBrief(Flowable):
 def story():
     p1_left = [
         Kicker("SET UP"),
-        P("1. Print the play sheets at actual size (100%, not \u201cfit to page\u201d). Cut each "
+        P("1. Print one play sheet page per two players at actual size (100%, not \u201cfit to page\u201d). Cut each "
           "page in half. Then cut each solid red line from the right edge in to its stop mark."),
-        P("Tip: stack your pages and cut them together. A guillotine handles the halves; sharp "
-          "scissors will take a few layers of vote strips at once.",
+        P("Tip: stack pages and cut them together. A guillotine does the halves; sharp "
+          "scissors take a few vote strips at once.",
           ParagraphStyle("tip", parent=BODY, fontName=SERIF_I, fontSize=8.6, leading=12.2,
                          leftIndent=width("1. ", SERIF, 9.6))),
         P("2. Give each player one half-sheet and pen. Choose one player to keep score and give them "
@@ -571,7 +572,7 @@ def story():
     ]
     p1_right = [
         Kicker("HOW EACH ROUND WORKS"),
-        P(f"{lab('1 VOTE.')} Read each headline as it reaches you. Decide immediately: put your "
+        P(f"{lab('VOTE.')} Read each headline as it reaches you. Decide immediately: put your "
           "initials in the rightmost open space to vote for it, or X to reject it. Fold your mark "
           "behind the sheet and pass left. Keep passing until every sheet is back with its writer.",
           ParagraphStyle("v", parent=BODY, spaceAfter=4)),
@@ -579,12 +580,12 @@ def story():
         P("Vote for exactly one sheet each round (two different sheets at 6-8 players) and reject "
           "the rest. If the sheets left equal the votes you still hold, you must vote for each of "
           "them. You never vote on the version you wrote. A marked vote cannot change. Table "
-          "talk is allowed, but do not reveal a headline before it is read.",
+          "talk is allowed, but do not reveal a headline before it is read. Keep sheets flat on the "
+          "table and never look at the back.",
           ParagraphStyle("v2", parent=BODY, spaceBefore=8)),
-        P(f"{lab('2 RETURN.')} When the sheet you wrote comes home, open only this round's votes "
-          "and announce its vote count. The scorekeeper adds up the counts as a check. Then the "
-          "writers of the winning headlines read them aloud."),
-        P(f"{lab('3 SCORE.')} The headline with the most votes wins; equal-top headlines all "
+        P(f"{lab('RETURN.')} When the sheet you wrote comes home, open only this round's votes "
+          "and check your count. The table quickly works out which headline got the most votes."),
+        P(f"{lab('SCORE.')} The headline with the most votes wins; equal-top headlines all "
           "win. The scorekeeper gives each winning writer 2. Each winning writer then reads out the "
           "initials in their vote strip, and the scorekeeper gives each of those players 1."),
     ]
@@ -728,7 +729,7 @@ def build(path, report=False):
 
 
 if __name__ == "__main__":
-    pages = build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_Rulebook20.pdf",
+    pages = build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_Rulebook23.pdf",
                   report=True)
     print("pages:", pages)
     print("hand marks:", ", ".join(f"{k}={v}" for k, v in sorted(hand.USED.items())))
