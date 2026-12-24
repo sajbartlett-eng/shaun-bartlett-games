@@ -48,8 +48,7 @@ def build(path):
 
     w_ = text(c, 39, 404, "WINNING HEADLINES OR WRITERS", LABEL, 10, NAVY, 1.2)
     text(c, 39 + w_ + 8, 404, "OPTIONAL", LABEL_SB, 8.5, RED, 1.2)
-    text(c, 39, 389, "A record for your group, not part of the score. Use initials when several "
-         "headlines tie.", SERIF_I, 8.2, GREY)
+    text(c, 39, 389, "Use initials when several headlines tie.", SERIF_I, 8.2, GREY)
 
     first_top, last_bot = 376, 100                  # boxes share this span evenly
     pitch = (first_top - last_bot + 15) / 4
@@ -77,4 +76,4 @@ def build(path):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_ScoreSheet12.pdf")
+    build(sys.argv[1] if len(sys.argv) > 1 else "AustraliaDoesntExist_ScoreSheet13.pdf")

@@ -68,7 +68,8 @@ MAST_CAP = pdfmetrics.getFont(ANTON).face.capHeight / 1000 * MAST_SIZE
 QUOTE_TEXT = ("A lie can travel halfway around the world while the truth is putting on its shoes.”")
 INTRO_TEXT = ("<b>Every Top Creator starts with the truth.</b> Write something you believe, then "
               "release it to the whims and ridicule of your friends. Each round after that "
-              "you get someone else's headline and rewrite it to win the most votes.")
+              "you inherit someone else's headline and manipulate it as needed to win over the "
+              "most votes from your table.")
 
 
 RULE_TAKE = 8.0   # taken from the 9pt gap under the quote row
@@ -216,7 +217,7 @@ def footer(c, credit):
     text(c, MARGIN, FOOT_RULE - 24, "© 2026 Shaun Bartlett. All rights reserved.",
          LABEL_SB, 7.6, GREY, 0.3)
     if credit:
-        text(c, W - MARGIN, FOOT_RULE - 24, "Sources: BuzzFeed News (2017); National Museum of Australia; a mate, probably.",
+        text(c, W - MARGIN, FOOT_RULE - 24, "Sources: BuzzFeed News (2017); National Museum of Australia; TikTok... probably?",
              LABEL_SB, 7.6, GREY, 0.3, anchor="right")
 
 
@@ -560,9 +561,8 @@ def story():
     p1_left = [
         Kicker("SET UP"),
         P("1. Print one play sheet page per two players at actual size (100%, not \u201cfit to "
-          "page\u201d). If your printer adds a margin, trim the top and right edges to the grey "
-          "lines. Cut each page in half. Then cut each solid red line from the right edge in to "
-          "its stop mark."),
+          "page\u201d). Trim any margin at the top and right to the grey lines. Cut each page in "
+          "half. Then cut each solid red line in to its stop mark."),
         P("Tip: stack pages and cut them together. A guillotine does the halves; sharp "
           "scissors take a few vote strips at once.",
           ParagraphStyle("tip", parent=BODY, fontName=SERIF_I, fontSize=8.6, leading=12.2,
@@ -571,8 +571,8 @@ def story():
           "score sheet."),
         P("3. Sit in a circle and choose unique two-letter initials. Pass left throughout the game."),
         Kicker("ROUND 1: PLANT A TRUTH"),
-        P("Write your initials beside Round 1. Write a headline you believe is true. "
-          "Phrase it to earn votes. When everyone is ready, pass left."),
+        P("Write your initials beside Round 1. Write a headline you believe is true, "
+          "tailored to grab the attention of the people at your table. When everyone is ready, pass left."),
         P("Stuck? Use that trivia category you ace. That weird history fact from your holiday. "
           "Your nan's longevity life hack. Or what's really in a sausage roll."),
         InBrief(),
@@ -587,11 +587,12 @@ def story():
         P("Vote for exactly one sheet each round (two different sheets at 6-8 players) and reject "
           "the rest. If the sheets left equal the votes you still hold, you must vote for each of "
           "them. You never vote on the version you wrote. A marked vote cannot change. Table "
-          "talk is allowed, but do not reveal a headline before it is read. Keep sheets flat on the "
-          "table and never look at the back.",
+          "talk is allowed, but do not reveal a headline before it is read. Keep sheets flat and "
+          "never look at the back.",
           ParagraphStyle("v2", parent=BODY, spaceBefore=8)),
         P(f"{lab('RETURN.')} When the sheet you wrote comes home, open only this round's votes "
-          "and check your count. The table quickly works out which headline got the most votes."),
+          "and check your count. The table quickly works out which headlines did well, then who got "
+          "the most votes, then who voted for the winning headline/s."),
         P(f"{lab('SCORE.')} The headline with the most votes wins; equal-top headlines all "
           "win. The scorekeeper gives each winning writer 2. Each winning writer then reads out the "
           "initials in their vote strip, and the scorekeeper gives each of those players 1."),
@@ -608,8 +609,8 @@ def story():
         P("Only votes have the power to uphold the rewrite rules.",
           ParagraphStyle("o", parent=BODY_B, fontSize=10.5, leading=14.5, spaceBefore=10,
                          spaceAfter=3)),
-        P("There is no referee. If a rewrite breaks the rules, the table decides whether to vote "
-          "for it anyway."),
+        P("There is no referee. If a TWIST breaks the rules, the table only cares through how "
+          "it votes."),
     ]
     p2_right = [
         Kicker("AFTER ROUND 4"),
@@ -621,7 +622,7 @@ def story():
     return p1_left, p1_right, p2_left, p2_right
 
 
-REAL_GAME_CAPTION = "Four players discuss snake safety."
+REAL_GAME_CAPTION = "A real playtest game."
 # round, writer initials, headline (as the players wrote them), votes, crosses
 REAL_GAME_TRANSCRIPT = [
     (1, "ST", "Taking a selfie with a dugite is a bad idea.", 2, 1),
@@ -742,8 +743,8 @@ if __name__ == "__main__":
     if "--by-hand" in args:        # leave the handwritten marks off, to write on the print
         args.remove("--by-hand")
         hand.LEAVE_OFF = hand.BY_HAND
-        args = args or ["AustraliaDoesntExist_Rulebook29_WriteOn.pdf"]
-    pages = build(args[0] if args else "AustraliaDoesntExist_Rulebook29.pdf",
+        args = args or ["AustraliaDoesntExist_Rulebook30_WriteOn.pdf"]
+    pages = build(args[0] if args else "AustraliaDoesntExist_Rulebook30.pdf",
                   report=True)
     print("pages:", pages)
     print("hand marks:", ", ".join(f"{k}={v}" for k, v in sorted(hand.USED.items())))
