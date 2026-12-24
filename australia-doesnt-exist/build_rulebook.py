@@ -68,8 +68,8 @@ MAST_CAP = pdfmetrics.getFont(ANTON).face.capHeight / 1000 * MAST_SIZE
 QUOTE_TEXT = ("A lie can travel halfway around the world while the truth is putting on its shoes.”")
 INTRO_TEXT = ("<b>Every Top Creator starts with the truth.</b> Write something you believe, then "
               "release it to the whims and ridicule of your friends. Each round after that "
-              "you inherit someone else's headline and manipulate it as needed to win over the "
-              "most votes from your table.")
+              "you inherit someone else's headline and do what you need to win the most "
+              "votes.")
 
 
 RULE_TAKE = 8.0   # taken from the 9pt gap under the quote row
@@ -217,7 +217,7 @@ def footer(c, credit):
     text(c, MARGIN, FOOT_RULE - 24, "© 2026 Shaun Bartlett. All rights reserved.",
          LABEL_SB, 7.6, GREY, 0.3)
     if credit:
-        text(c, W - MARGIN, FOOT_RULE - 24, "Sources: BuzzFeed News (2017); National Museum of Australia; TikTok... probably?",
+        text(c, W - MARGIN, FOOT_RULE - 24, "Sources: BuzzFeed News (2017); National Museum of Australia; TikTok, probably.",
              LABEL_SB, 7.6, GREY, 0.3, anchor="right")
 
 
@@ -270,7 +270,7 @@ class BarEntry(Flowable):
     """Rule entry marked by a thick left bar (no box)."""
     BAR, PAD = 3.2, 11
     EX_SIZE, EX_LEAD = 9.2, 12.8
-    CPAD = 3.5                     # extra word space either side of the circled word
+    CPAD = 5.5                     # extra word space either side of the circled word
     BAND = 13                      # room above an example line for hand notes
 
     def __init__(self, label, rule, example, bar=NAVY, notes=None):
@@ -286,7 +286,7 @@ class BarEntry(Flowable):
         sp = width(" ", SERIF_I, self.EX_SIZE)
         for w, kind in self.example:
             ww = width(w, SERIF_I, self.EX_SIZE) + (2 * self.CPAD if kind == "circle" else 0)
-            add = ww if (not cur or kind == "glue") else sp + ww
+            add = ww if (not cur or kind == "glue" or cur[-1][0] == "“") else sp + ww
             if cur and cw + add > iw:
                 lines.append(cur)
                 cur, cw = [(w, kind)], ww
@@ -318,16 +318,16 @@ class BarEntry(Flowable):
             base = y - self.EX_SIZE
             x = self.PAD
             for i, (w, kind) in enumerate(line):
-                if i and kind != "glue":
+                if i and kind != "glue" and line[i - 1][0] != "“":
                     x += sp
                 if kind == "circle":
                     x += self.CPAD
                 ww = width(w, SERIF_I, self.EX_SIZE)
                 text(c, x, base, w, SERIF_I, self.EX_SIZE, GREY)
                 if kind == "circle":
-                    mark(c, "circle", x - 2.2, base - 3.8, ww + 4.4, self.EX_SIZE + 5.6)
+                    mark(c, "circle", x - 4.2, base - 3.8, ww + 8.4, self.EX_SIZE + 5.6)
                 elif kind == "underline":
-                    mark(c, "underline", x - 1, base - 5.5, ww + 4, 4.5)
+                    mark(c, "underline", x - 1, base - 5.5, ww - 0.5, 4.5)
                 if w in self.notes:
                     key = self.notes[w]
                     nw = width({"exact_noun": "exact noun", "one_more": "+ one more"}[key],
@@ -352,9 +352,9 @@ def rewrite_entries():
         BarEntry("TWIST", "Change the claim. You must carry forward two identifiable elements "
                           "from the previous version. One must be a noun copied word for word. "
                           "The other may be a noun, a description, or a connected idea.",
-                 words("“The") + [("emus", "circle")] + words("were never fighting the")
-                 + [("army", "underline"), (".", "glue")] + words("They were guarding something.”"),
-                 bar=RED, notes={"emus": "exact_noun", "army": "one_more"}),
+                 [("“", "plain"), ("Emus", "circle")] + words("who defeated the Australian")
+                 + [("army", "underline")] + words("fall in love with the enemy.”"),
+                 bar=RED, notes={"Emus": "exact_noun", "army": "one_more"}),
     ]
 
 
@@ -535,7 +535,8 @@ class InBrief(Flowable):
         super().__init__()
         self.para = Paragraph("In 1932 the army sent a major, two soldiers, two Lewis guns and "
                               "10,000 rounds to Western Australia to cull rampant emus. The "
-                              "major compared the emus to tanks and retreated.",
+                              "minister ordered a retreat, then the major compared the emus to "
+                              "tanks.",
                               ParagraphStyle("ib", parent=BODY, spaceAfter=0))
         self.spaceBefore = 8
 
@@ -609,8 +610,8 @@ def story():
         P("Only votes have the power to uphold the rewrite rules.",
           ParagraphStyle("o", parent=BODY_B, fontSize=10.5, leading=14.5, spaceBefore=10,
                          spaceAfter=3)),
-        P("There is no referee. If a TWIST breaks the rules, the table only cares through how "
-          "it votes."),
+        P("There is no referee. If a TWIST breaks the rules and still gets the most votes, "
+          "it wins."),
     ]
     p2_right = [
         Kicker("AFTER ROUND 4"),
@@ -622,7 +623,6 @@ def story():
     return p1_left, p1_right, p2_left, p2_right
 
 
-REAL_GAME_CAPTION = "A real playtest game."
 # round, writer initials, headline (as the players wrote them), votes, crosses
 REAL_GAME_TRANSCRIPT = [
     (1, "ST", "Taking a selfie with a dugite is a bad idea.", 2, 1),
@@ -668,12 +668,7 @@ class RealGame(Flowable):
             text(c, iw, h - 20, "Early prototype sheet", LABEL_SB, 8, GREY, 0.1, anchor="right")
         cx = iw + 16
         cw = w - cx
-        cap = P(REAL_GAME_CAPTION, ParagraphStyle("cap", parent=BODY, fontName=SERIF_I,
-                                                  spaceAfter=0))
-        _, chh = cap.wrap(cw, ih)
-        y = ih - chh
-        cap.drawOn(c, cx, y)
-        y -= 6
+        y = ih
         lab_w = max(width(f"{r} \u00b7 {i}", LABEL, 10.2, 0) for r, i, *_ in REAL_GAME_TRANSCRIPT) + 8
         st = ParagraphStyle("tr", parent=BODY, fontSize=9.2, leading=12.8, spaceAfter=0)
         cnt_w = 58
@@ -709,8 +704,9 @@ def feature(gap):
 def build(path, report=False):
     p1l, p1r, p2l, p2r = story()
     top1 = LAYOUT["cols_top"]
-    f1 = [Frame(x, COL_BOTTOM, COL_W, top1 - COL_BOTTOM, 0, 0, 0, 0, id=f"a{i}")
-          for i, x in enumerate((LEFT_X, RIGHT_X))]
+    drop = 13.5      # A TRUE STORY uses some of the space above the footer
+    f1 = [Frame(x, COL_BOTTOM - d, COL_W, top1 - COL_BOTTOM + d, 0, 0, 0, 0, id=f"a{i}")
+          for i, (x, d) in enumerate(((LEFT_X, drop), (RIGHT_X, 0)))]
     def col_h(col):
         return sum(f.wrap(COL_W, 1000)[1] + f.getSpaceBefore() + f.getSpaceAfter() for f in col)
 
@@ -743,8 +739,8 @@ if __name__ == "__main__":
     if "--by-hand" in args:        # leave the handwritten marks off, to write on the print
         args.remove("--by-hand")
         hand.LEAVE_OFF = hand.BY_HAND
-        args = args or ["AustraliaDoesntExist_Rulebook30_WriteOn.pdf"]
-    pages = build(args[0] if args else "AustraliaDoesntExist_Rulebook30.pdf",
+        args = args or ["AustraliaDoesntExist_Rulebook31_WriteOn.pdf"]
+    pages = build(args[0] if args else "AustraliaDoesntExist_Rulebook31.pdf",
                   report=True)
     print("pages:", pages)
     print("hand marks:", ", ".join(f"{k}={v}" for k, v in sorted(hand.USED.items())))
