@@ -573,8 +573,8 @@ def story():
         Kicker("ROUND 1: PLANT A TRUTH"),
         P("Write your initials beside Round 1. Write a headline you believe is true. "
           "Phrase it to earn votes. When everyone is ready, pass left."),
-        P("Stuck? Try a snake you've met, something your nan swears by, what's in a sausage "
-          "roll, why your team lost, or the one octopus fact you tell everyone."),
+        P("Stuck? Use that trivia category you ace. That weird history fact from your holiday. "
+          "Your nan's longevity life hack. Or what's really in a sausage roll."),
         InBrief(),
     ]
     p1_right = [
@@ -742,8 +742,8 @@ if __name__ == "__main__":
     if "--by-hand" in args:        # leave the handwritten marks off, to write on the print
         args.remove("--by-hand")
         hand.LEAVE_OFF = hand.BY_HAND
-        args = args or ["AustraliaDoesntExist_Rulebook27_WriteOn.pdf"]
-    pages = build(args[0] if args else "AustraliaDoesntExist_Rulebook27.pdf",
+        args = args or ["AustraliaDoesntExist_Rulebook29_WriteOn.pdf"]
+    pages = build(args[0] if args else "AustraliaDoesntExist_Rulebook29.pdf",
                   report=True)
     print("pages:", pages)
     print("hand marks:", ", ".join(f"{k}={v}" for k, v in sorted(hand.USED.items())))
